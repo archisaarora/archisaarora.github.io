@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 60" preserveAspectRatio="none">
+  <defs>
+    <filter id="grain" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence baseFrequency=".08 .45" numOctaves="3" seed="12" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="rose" x2="1" y2=".35">
+      <stop stop-color="#cc7375"/>
+      <stop offset=".3" stop-color="#a43c54"/>
+      <stop offset=".75" stop-color="#8d3447"/>
+      <stop offset="1" stop-color="#bf5868"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#grain)">
+    <path fill="#db8189" opacity=".55" d="M9 12 Q116 2 251 6 L245 47 Q124 59 5 52 L15 39Z"/>
+    <path fill="url(#rose)" d="M18 8 Q104 10 241 4 L235 9 255 11 244 17 252 21 247 38 254 42 233 44 247 49 Q157 55 17 51 L24 47 5 45 12 32 7 20 21 17 10 14Z"/>
+    <path fill="#682437" opacity=".22" d="M13 20 Q45 9 199 11 L249 16 Q99 12 13 26ZM12 40 Q95 50 250 34 L241 47 36 51Z"/>
+    <path fill="none" stroke="#ad455b" opacity=".65" d="M6 16L94 5M98 55L246 50M9 49L86 53M183 6L254 8"/>
+  </g>
+</svg>

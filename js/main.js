@@ -19,20 +19,49 @@
 
   const note = h("div.hl-note", { id:"highlight-note", "aria-live":"polite", "aria-atomic":"true" });
   const highlights = H.highlights.map((item, i) => h("button.hl", {
-    type:"button", "aria-controls":note.id, onclick:() => selectHighlight(i)
+    type:"button", "aria-label":item.big + " " + item.small, "aria-controls":note.id, onclick:() => selectHighlight(i)
   }, h("b", { text:item.big }), h("span.hl-vine", {"aria-hidden":"true"}), mark(), h("span", { text:item.small })));
 
   function selectHighlight(index) {
+    if (highlights[index].getAttribute("aria-pressed") === "true") return;
     highlights.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
     const item = H.highlights[index];
-    note.replaceChildren(h("p", {text:item.note}), h("a", { href:item.href, text:item.link }));
+    note.replaceChildren(h("div", null, h("p", {text:item.note}),
+      h("a", { href:item.href, text:item.link })));
   }
   $("highlights").append(...highlights, note);
   selectHighlight(0);
 
   if (!reduced) {
+    // Share the flower stagger and keep the accessible labels at their final values.
+    const counters = highlights.map((button, i) => {
+      const label = H.highlights[i].big;
+      const delay = i * 240;
+      button.style.setProperty("--delay", delay + "ms");
+      return { el:button.querySelector("b"), label, delay, target:Number(label.match(/\d+/)[0]) };
+    });
+    let frame;
     const bloom = new IntersectionObserver(([entry]) => {
-      $("highlights").classList.toggle("blooming", entry.intersectionRatio >= .25);
+      const visible = entry.intersectionRatio >= .25;
+      $("highlights").classList.toggle("blooming", visible);
+      cancelAnimationFrame(frame);
+      if (!visible) {
+        counters.forEach(({el, label}) => el.textContent = label);
+        return;
+      }
+      const start = performance.now();
+      function count(now) {
+        let pending = false;
+        for (const {el, label, delay, target} of counters) {
+          const t = Site.clamp((now - start - delay) / 680, 0, 1);
+          const value = Math.floor(target * (1 - (1 - t) ** 2));
+          const text = t === 1 ? label : String(value);
+          if (el.textContent !== text) el.textContent = text;
+          if (t < 1) pending = true;
+        }
+        if (pending) frame = requestAnimationFrame(count);
+      }
+      count(start);
     }, {threshold:.25});
     bloom.observe($("highlights"));
   }

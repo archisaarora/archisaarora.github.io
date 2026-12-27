@@ -94,6 +94,7 @@
   }
 
   function rotateDeck() {
+    clearWheel();
     cancelAnimationFrame(animation);
     const start = position, delta = wrap(current - start);
     if (reduced || Math.abs(delta) < .001) return renderDeck(current);
@@ -107,8 +108,32 @@
     animation = requestAnimationFrame(snap);
   }
 
+  // macOS sends momentum as a tail of wheel events. Follow those deltas
+  // directly, then snap once after the gesture (including inertia) ends.
+  let wheelTimer = 0;
+  function clearWheel() {
+    clearTimeout(wheelTimer);
+    wheelTimer = 0;
+  }
+  tabsEl.addEventListener("wheel", e => {
+    if (pointer || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const horizontal = Math.abs(e.deltaX);
+    if (!horizontal || horizontal <= Math.abs(e.deltaY) * 1.35) return;
+    if (e.cancelable) e.preventDefault();
+    cancelAnimationFrame(animation);
+    const width = sheets[0].tab.offsetWidth;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? width : 1;
+    renderDeck(position + e.deltaX * unit / width);
+    clearWheel();
+    wheelTimer = setTimeout(() => {
+      show(Math.round(position));
+      if (tabsEl.contains(document.activeElement)) sheets[current].tab.focus({preventScroll:true});
+    }, 105);
+  }, {passive:false});
+
   tabsEl.addEventListener("pointerdown", e => {
     if (pointer || !e.isPrimary || e.button !== 0) return;
+    if (wheelTimer) rotateDeck();
     dragged = false;
     pointer = {id:e.pointerId, x:e.clientX, y:e.clientY, last:e.clientX,
       time:e.timeStamp, speed:0, width:sheets[0].tab.offsetWidth};

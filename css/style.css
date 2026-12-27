@@ -394,7 +394,7 @@ body { background-image:url(../assets/paper.svg); }
 .sheet-links { gap:12px 22px; }
 #sheet-slot-bert .scores li { margin:8px 0; }
 #sheet-slot-bert .demo-stage { padding:clamp(14px,2vw,32px); }
-#path { display:grid; grid-template-columns: .9fr 1.1fr; gap:7vw; align-items:start; background:transparent; overflow:visible; }
+#path { display:grid; grid-template-columns: 1.18fr 1fr; gap:5vw; align-items:start; background:transparent; overflow:visible; }
 #path .band-head { position:sticky; top:85px; mix-blend-mode:multiply; }
 #path-h { font-size:clamp(42px,5vw,80px); }
 #path img { display:block; width:100%; margin:auto; }
@@ -412,7 +412,7 @@ body { background-image:url(../assets/paper.svg); }
 @media(max-width:899px) {
   #path { grid-template-columns:1fr; }
   #path .band-head { position:static; margin:0; }
-  #path img { max-width:480px; }
+  #path img { max-width:none; }
   #path .hero-facts { margin-bottom:0; }
 }
 @media(max-width:850px) {
@@ -425,7 +425,7 @@ body { background-image:url(../assets/paper.svg); }
 
 /* Sketchbook spreads share the same paper, with ink and brick accents. */
 :root { --wine:#65372e; --wine-soft:#81453c; --cherry:#a13e48; --hot:#d4777d; --blossom:#efb5ac; --paper:#fffaf2; }
-#skills, .foot { display:grid; grid-template-columns:1fr 1fr; gap:5vw; align-items:center; }
+#skills, .foot { display:grid; grid-template-columns:1fr 1.35fr; gap:5vw; align-items:center; }
 #skills .band-head { order:2; margin:0; mix-blend-mode:multiply; }
 #skills .skill-box { grid-template-columns:1fr; gap:8px; padding:14px 0; }
 .painting { aspect-ratio:3/2; background:url(../assets/philadelphia.webp) center top/100% auto no-repeat; }
@@ -449,21 +449,10 @@ body { background-image:url(../assets/paper.svg); }
 }
 
 /* Paint the scene as one layer so its foreground and background stay registered. */
-.campus { position:relative; max-width:480px; margin:24px auto; aspect-ratio:3/2; }
+.campus { position:relative; max-width:none; margin:24px auto; aspect-ratio:3/2; }
 @media(min-width:900px) { .campus { max-width:none; } }
 .painting { position:relative; overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
-  .unpainted { opacity:0; }
-  .painting.develop,.campus.develop {
-    mask-image:url(../assets/wash.svg);
-    mask-size:100% 300%;
-    mask-repeat:no-repeat;
-    animation:paint-in 1.55s cubic-bezier(.36,.18,.42,.94) both;
-  }
-  @keyframes paint-in {
-    from { mask-position:0 100%; filter:saturate(.32); }
-    to { mask-position:0 0; filter:saturate(1); }
-  }
   .sky { position:absolute; inset:0; clip-path:polygon(19% 8%,74% 8%,74% 36%,19% 36%); }
   .bird { line-height:0; position:absolute; width:4.5%; overflow:visible; animation:cross 13s linear infinite; }
   .bird path { fill:none; stroke:#563f37; stroke-width:1.7; stroke-linecap:round;
@@ -474,9 +463,17 @@ body { background-image:url(../assets/paper.svg); }
     53%,100% { left:76%; translate:0 20%; }
   }
   @keyframes flap { to { transform:scaleY(-.55); } }
-  .sprig { position:absolute; width:12%; transform-origin:0 80%;
-    animation:sway 4s ease-in-out infinite alternate; rotate:var(--breeze,0deg); }
-  @keyframes sway { from { transform:rotate(-4deg); } to { transform:rotate(5deg); } }
+  .campus::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:url(../assets/campus.webp) center/100% 100% no-repeat;
+    mask-image:radial-gradient(ellipse 37% 24% at 26% 12%,black 60%,transparent);
+    transform-origin:7% 30%;
+    animation:canopy 5s ease-in-out infinite alternate;
+  }
+  @keyframes canopy {
+    from { transform:rotate(-.7deg); }
+    to { transform:rotate(.75deg) translateX(.15%); }
+  }
   .drifter { transition:opacity .25s; position:fixed; top:0; left:0; z-index:16; width:clamp(14px,1.6vw,26px); }
   .water { position:absolute; inset:0; clip-path:polygon(29% 61%,93% 61%,94% 64%,67% 64%,67% 71%,92% 71%,90% 82%,66% 79%,45% 71%,30% 65%); }
   .glint {
@@ -494,7 +491,7 @@ body { background-image:url(../assets/paper.svg); }
   .river .glint { translate:var(--drift,0px) 0; }
   .glint:nth-child(even) { height:1px; background:#bb765d; box-shadow:none; }
 }
-@media(prefers-reduced-motion:reduce) { .water,.sky,.sprig,.drifter { display:none; } }
+@media(prefers-reduced-motion:reduce) { .water,.sky,.drifter { display:none; } }
 
 /* Interactive project pages */
 .sheet .demo, #sheet-slot-bert .demo { background:#fffbf4; color:#452e27; border:1px solid #decab9; border-radius:12px; }
@@ -560,4 +557,39 @@ body { background-image:url(../assets/paper.svg); }
   .demo .tm-phases { display:flex; flex-wrap:wrap; }
   .demo .tm-phases li { flex:auto; }
   .demo .d-field { flex-wrap:wrap; }
+}
+
+/* Narrow landscapes between the larger sketchbook spreads. */
+.panorama {
+  width:min(95%,1600px); aspect-ratio:8/1; margin:clamp(22px,4vw,70px) auto 0;
+  background:url(../assets/panoramas.webp) center 80% / 100% auto no-repeat;
+  mix-blend-mode:multiply;
+}
+.skyline { background-position:center 19%; }
+#path .band-head,#skills .band-head { max-width:none; }
+#path .band-head { position:static; }
+#path,#skills { padding-top:clamp(24px,3vw,48px); }
+.foot { display:flex; flex-direction:column; gap:18px; align-items:center; }
+.foot .river { width:min(94vw,1080px,115svh); margin:0; }
+.foot h2,.foot-links { align-self:center; }
+.foot-links { justify-content:center; margin:0; }
+.vines {
+  position:absolute; left:40%; top:-5px; width:min(15vw,21svh); flex-direction:row-reverse; aspect-ratio:2/3;
+  display:flex; mix-blend-mode:multiply; pointer-events:none;
+}
+@media(min-width:851px) and (max-width:960px) { .vines { left:32%; width:13vw; } }
+.vines i { width:33.333%; background:url(../assets/vines.webp) left top/300% auto no-repeat; transform-origin:50% top; }
+.vines i:nth-child(2) { background-position:center top; }
+.vines i:last-child { background-position:right top; }
+@media(prefers-reduced-motion:no-preference) {
+  .vines i { animation:trail 5.2s ease-in-out infinite alternate; }
+  .vines i:nth-child(2) { animation-delay:-3s; animation-duration:4.4s; }
+  .vines i:last-child { animation-delay:-1s; animation-duration:5.7s; }
+  @keyframes trail { from { rotate:-1.6deg; } to { rotate:1.8deg; } }
+}
+@media(max-width:850px) {
+  .vines { left:13%; width:21vw; flex-direction:row; }
+  .vines i:not(:first-child) { display:none; }
+  .panorama { width:100%; }
+  .foot { padding-block:36px; }
 }

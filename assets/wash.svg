@@ -1,15 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1200" preserveAspectRatio="none">
-  <defs>
-    <filter id="edge" x="-10%" width="120%" y="-30%" height="160%">
-      <feTurbulence baseFrequency=".016 .04" numOctaves="3" seed="9" result="grain"/>
-      <feDisplacementMap in="SourceGraphic" in2="grain" scale="70" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="4"/>
-    </filter>
-  </defs>
-  <rect width="600" height="480" fill="white"/>
-  <g filter="url(#edge)" fill="white">
-    <path d="M-60 425H660V518Q450 651 290 589T-60 620Z"/>
-    <path opacity=".68" d="M-60 559Q120 530 280 624T660 540V610Q500 745 290 650T-60 702Z"/>
-    <path opacity=".32" d="M-60 636Q140 570 310 667T660 600V665Q475 790 280 684T-60 765Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+  <filter id="grain" x="-15%" y="-50%" width="130%" height="200%">
+    <feTurbulence baseFrequency=".025 .21" numOctaves="3" seed="9" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="29" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="2 1"/>
+  </filter>
+  <g filter="url(#grain)" fill="white">
+    <path d="M-60 -12H515L587 13 553 29 637 43 586 59 617 79 561 90 587 124H-60Z"/>
+    <path opacity=".52" d="M480 8L658 16 580 28 675 39 606 52 670 65 595 76 641 100 500 117Z"/>
+    <path opacity=".3" d="M530 25L681 30 566 42 686 58 597 66 663 88 528 99Z"/>
   </g>
 </svg>

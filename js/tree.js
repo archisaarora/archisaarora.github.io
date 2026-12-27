@@ -92,18 +92,6 @@ if (!Site.reduced) {
     parent.append(el);
     return el;
   };
-  const campus = document.querySelector(".campus");
-  // Separate small branches pivot at their stems without moving the painted buildings.
-  for (const [x,y,flip] of [[32,12,1],[44,17,1],[16,28,1],[85,42,-1]]) {
-    const sprig = layer(campus,"sprig");
-    Object.assign(sprig.style,{left:x+"%",top:y+"%",scale:String(flip)+" 1",animationDelay:-rand()*5+"s"});
-    sprig.innerHTML = '<svg viewBox="0 0 90 50"><path d="M0 40 Q29 12 83 21 M42 21L63 8 M57 20L69 33" fill="none" stroke="#824934" stroke-width="1.6"/>' +
-      [[63,8],[81,21],[68,32],[45,19]].map(([cx,cy]) =>
-        `<g transform="translate(${cx} ${cy})">${[0,72,144,216,288].map(a=>
-          `<ellipse transform="rotate(${a})" cy="-5" rx="4.4" ry="5.3" fill="${rand()>.5?"#f7a9ab":"#fac4bf"}" opacity=".89"/>`).join("")}<circle r="2.4" fill="#b65c53"/></g>`
-      ).join("") + '</svg>';
-  }
-
   const sky = layer(document.querySelector(".desk"),"sky");
   for (let i=0;i<3;i++) {
     const bird = layer(sky,"bird");
@@ -124,25 +112,38 @@ if (!Site.reduced) {
     });
   }
 
-  // Reveal each scene once. Never rewind a half-painted image on a small scroll back.
-  const reveal = new IntersectionObserver(entries => {
+  // The overlapping passes share a single timeline. Reverse it in place
+  // when a scene leaves so a change of direction never restarts the wash.
+  const washes = new WeakMap();
+  const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const el = entry.target;
-      reveal.unobserve(el);
-      const img = el.querySelector("img");
-      const paint = () => el.classList.replace("unpainted","develop");
-      if (img && !img.complete) img.addEventListener("load",paint,{once:true});
-      else paint();
+      const wash = washes.get(entry.target);
+      if (entry.intersectionRatio >= .38 && wash.playbackRate < 0) wash.reverse();
+      else if (entry.intersectionRatio < .22 && wash.playbackRate > 0) wash.reverse();
     }
-  }, {threshold:.04});
-  document.querySelectorAll(".campus,.painting").forEach(el=>{
-    el.addEventListener("animationend",e=>{
-      if (e.animationName==="paint-in") el.classList.remove("develop");
+  }, {threshold:[0,.22,.38], rootMargin:"-68px 0px -3% 0px"});
+
+  if (CSS.supports("mask-image","linear-gradient(black,transparent)")) {
+    document.querySelectorAll(".campus,.painting,.panorama").forEach(el=>{
+      const strips = el.classList.contains("panorama") ? 2 : 6;
+      const rows = Array.from({length:strips},(_,i)=>i);
+      const positions = progress => rows.map(i=>{
+        const t = Site.clamp(progress-i);
+        return (100*(1-t))+"% "+(100*i/(strips-1))+"%";
+      }).join(",");
+      el.style.maskImage = rows.map(()=>"url(assets/wash.svg)").join(",");
+      el.style.maskRepeat = "no-repeat";
+      el.style.maskSize = "240% "+(125/strips)+"%";
+      const wash = el.animate(Array.from({length:strips+1},(_,i)=>({
+        maskPosition:positions(i), filter:"saturate("+(.5+.5*i/strips)+")"
+      })),{duration:strips===2 ? 780 : 1450,fill:"both",easing:"ease-in-out"});
+      wash.pause();
+      wash.currentTime = 0;
+      wash.playbackRate = -1;
+      washes.set(el,wash);
+      observer.observe(el);
     });
-    el.classList.add("unpainted");
-    reveal.observe(el);
-  });
+  }
 
   // A small pool of petals follows scroll distance rather than an endless timer.
   const drifting = Array.from({length:7},(_,i)=>({

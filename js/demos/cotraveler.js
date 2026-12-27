@@ -15,11 +15,18 @@ Site.registerDemo("cotraveler", function (root) {
   const stat = (label) => { const b = h("b", { text: "0" }); return { el: h("div.d-stat", null, b, h("span", { text: label })), b }; };
   const sPings = stat("pings processed"), sSave = stat("fewer comparisons than brute force"), sFound = stat("pairs flagged / real pairs"), sPrec = stat("precision"), sRec = stat("recall");
   const distOut = h("output", { text: dist + " m" }), minOut = h("output", { text: minOverlap });
-  root.append(canvas,
+  let paused = Site.reduced;
+  const play = h("button.d-btn.solid", {type:"button", text:paused ? "Play" : "Pause", onclick:()=>{
+    paused = !paused;
+    play.textContent = paused ? "Play" : "Pause";
+  }});
+  root.append(h("h4",{text:"Who’s walking together?"}),
+    h("p",{text:"Increase the distance or lower the score to see how often strangers get paired. Each nearby ping adds one point. Time apart subtracts one."}),
+    canvas, h("p.key",{text:"Berry rings mark detected pairs. Dashed amber rings flag false matches."}),
     h("div.d-row", null,
-      h("label.d-field", null, "Distance", h("input", { type: "range", min: 10, max: 90, step: 5, value: dist, oninput: (e) => { dist = +e.target.value; distOut.textContent = dist + " m"; clearCounts(); } }), distOut),
-      h("label.d-field", null, "Score needed", h("input", { type: "range", min: 2, max: 40, value: minOverlap, oninput: (e) => { minOverlap = +e.target.value; minOut.textContent = minOverlap; clearCounts(); } }), minOut),
-      h("button.d-btn", { type: "button", text: "New crowd", onclick: () => { seed++; reset(); } })),
+      h("label.d-field", null, "Distance", h("input", { type: "range", min: 10, max: 90, step: 5, value: dist, oninput: (e) => { dist = +e.target.value; distOut.textContent = dist + " m"; preview(); } }), distOut),
+      h("label.d-field", null, "Score needed", h("input", { type: "range", min: 2, max: 40, value: minOverlap, oninput: (e) => { minOverlap = +e.target.value; minOut.textContent = minOverlap; preview(); } }), minOut),
+      play, h("button.d-btn", { type: "button", text: "New crowd", onclick: () => { seed++; preview(); } })),
     h("div.d-stats", null, sPings.el, sSave.el, sFound.el, sPrec.el, sRec.el));
 
   const corner = () => ({ x: Math.round(rand() * (W / BLOCK)) * BLOCK, y: Math.round(rand() * (H / BLOCK)) * BLOCK });
@@ -83,6 +90,7 @@ Site.registerDemo("cotraveler", function (root) {
 
   function draw() {
     const { ctx, w, h: hh } = fit(canvas);
+    ctx.setLineDash([]);
     const s = Math.min(w / (W + 60), hh / (H + 60)), ox = (w - W * s) / 2, oy = (hh - H * s) / 2;
     const X = (x) => ox + x * s, Y = (y) => oy + y * s;
     ctx.clearRect(0, 0, w, hh);
@@ -90,18 +98,19 @@ Site.registerDemo("cotraveler", function (root) {
     for (let x = 0; x <= W; x += BLOCK) { ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), Y(H)); }
     for (let y = 0; y <= H; y += BLOCK) { ctx.moveTo(X(0), Y(y)); ctx.lineTo(X(W), Y(y)); }
     ctx.stroke();
-    const hot = new Set();
+    const hot = new Set(), falseMatches = new Set();
     for (const k of flagged) {
       const a = walkers[Math.floor(k / 1000)], b = walkers[k % 1000], real = truth.has(k);
-      ctx.strokeStyle = real ? colors.blossom : "rgba(255,156,138,.7)"; ctx.lineWidth = 2; ctx.setLineDash(real ? [] : [4, 4]);
+      ctx.strokeStyle = real ? colors.blossom : "#af621b"; ctx.lineWidth = 2; ctx.setLineDash(real ? [] : [4, 4]);
       ctx.beginPath(); ctx.moveTo(X(a.x), Y(a.y)); ctx.lineTo(X(b.x), Y(b.y)); ctx.stroke();
+      if (!real) { falseMatches.add(a.id); falseMatches.add(b.id); }
       hot.add(a.id); hot.add(b.id);
     }
     ctx.setLineDash([]);
     for (const p of walkers) {
       const on = hot.has(p.id);
       ctx.fillStyle = on ? colors.blossom : colors.dim; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), on ? 4.5 : 2.5, 0, 6.3); ctx.fill();
-      if (on) { ctx.strokeStyle = "rgba(243,188,200,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 9, 0, 6.3); ctx.stroke(); }
+      if (on) { ctx.setLineDash(falseMatches.has(p.id) ? [3,2] : []); ctx.strokeStyle = falseMatches.has(p.id) ? "#af621b" : "rgba(168,61,73,.5)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 9, 0, 6.3); ctx.stroke(); }
     }
   }
 
@@ -114,16 +123,27 @@ Site.registerDemo("cotraveler", function (root) {
     sRec.b.textContent = Math.round((100 * tp) / truth.size) + "%";
   }
 
-  reset();
+  // Replay the same seeded minute sequence for each threshold comparison.
+  function preview() {
+    reset();
+    acc = 0;
+    for (let i=0; i<60; i++) {
+      for (const w of walkers) walk(w,TICK);
+      detect();
+    }
+    draw();
+    stats();
+  }
+  preview();
   const SPEED = 40;                         /* simulated seconds per real second */
   const run = loop((dt) => {
+    if (paused) return;
     const simDt = dt * SPEED;
     for (const w of walkers) walk(w, simDt);
     acc += simDt;
     while (acc >= TICK) { acc -= TICK; detect(); }
     draw(); stats();
   });
-  draw();
-  if (Site.reduced) { for (let i = 0; i < 600; i++) { for (const w of walkers) walk(w, TICK); detect(); } draw(); stats(); return {}; }
+  new ResizeObserver(draw).observe(canvas);
   return run;
 });

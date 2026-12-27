@@ -58,7 +58,7 @@
 
   window.Site = {
     h, fit, rng, loop, clamp, ease, reduced,
-    colors: { wine: "#4A0D1E", deep: "#2B0610", cream: "#F6EDDD", blossom: "#F3BCC8", cherry: "#D4728A", dim: "rgba(246,237,221,.45)", faint: "rgba(246,237,221,.14)" },
+    colors: { wine: "#4A0D1E", deep: "#2B0610", cream: "#F6EDDD", blossom: "#a23d52", cherry: "#D4728A", dim: "#67473e", faint: "#e4d3c5" },
     /* A demo is a function (root) -> { start(), stop() }. */
     registerDemo(id, mount) { demos[id] = mount; },
     getDemo(id) { return demos[id]; }

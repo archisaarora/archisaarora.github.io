@@ -88,12 +88,18 @@ Site.registerDemo("telemetry", function (root) {
   const stat = (label) => { const b = h("b", { text: "0" }); return { el: h("div.d-stat", null, b, h("span", { text: label })), b }; };
   const sAlt = stat("altitude"), sVel = stat("vertical speed"), sGot = stat("packets decoded"), sLost = stat("lost in the air"), sBad = stat("failed the CRC check"), sRssi = stat("signal strength");
   const pastNote = h("p.tm-past");
+  let frozen = false;
+  const freeze = h("button.d-btn",{type:"button",text:"Pause", onclick:()=>{
+    frozen = !frozen;
+    freeze.textContent = frozen ? "Resume" : "Pause";
+  }});
+  const peak = h("strong");
   root.append(h("div.tm", null,
-    h("div", null, phaseRow, chart, h("div.d-stats", null, sAlt.el, sVel.el, sGot.el, sLost.el, sBad.el, sRssi.el),
-      h("div.d-row", null, h("button.d-btn.solid", { type: "button", text: "Launch again", onclick: relaunch }), pastNote)),
-    h("div.tm-side", null, h("p.tm-cap", { text: "Latest packet off the radio: 41 bytes" }), hex, h("p.tm-cap", { text: "Decoded" }), fields)));
+    h("div", null, h("h4",{text:"Altitude over time"}), phaseRow, chart, h("p.key",null,peak," · Berry line = estimate · Dots = barometer"), h("div.d-stats", null, sAlt.el, sVel.el, sGot.el, sLost.el, sBad.el, sRssi.el),
+      h("div.d-row", null, !Site.reduced ? freeze : null, h("button.d-btn.solid", { type: "button", text: "Launch again", onclick: relaunch }), pastNote)),
+    h("div.tm-side", null, h("h4", { text: "Packet inspector" }), fields,h("details",null,h("summary",{text:"Inspect 41 raw bytes"}),hex))));
 
-  function relaunch() { if (trace && trace.t.length > 20) { past.unshift(trace); past.length = Math.min(past.length, 3); } newFlight(); pause = 0; }
+  function relaunch() { if (trace && trace.t.length > 20) { past.unshift(trace); past.length = Math.min(past.length, 3); } newFlight(); pause = 0; frozen = false; freeze.textContent = "Pause"; if (Site.reduced) finish(); }
 
   /* ---------- drawing ---------- */
   function draw() {
@@ -103,13 +109,14 @@ Site.registerDemo("telemetry", function (root) {
     ctx.font = "10px IBM Plex Mono, monospace"; ctx.lineWidth = 1;
     for (let k = 0; k <= 4; k++) { const a = aMax * k / 4; ctx.strokeStyle = colors.faint; ctx.beginPath(); ctx.moveTo(44, Y(a)); ctx.lineTo(w - 12, Y(a)); ctx.stroke(); ctx.fillStyle = colors.dim; ctx.fillText(Math.round(a) + " m", 4, Y(a) + 3); }
     for (let t = 0; t <= tMax; t += 10) ctx.fillText(t + " s", X(t) - 8, hh - 6);
-    ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(246,237,221,.5)"; ctx.beginPath(); ctx.moveTo(44, Y(DEPLOY_ALT)); ctx.lineTo(w - 12, Y(DEPLOY_ALT)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = "#958766"; ctx.beginPath(); ctx.moveTo(44, Y(DEPLOY_ALT)); ctx.lineTo(w - 12, Y(DEPLOY_ALT)); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = colors.dim; ctx.fillText("main chute " + DEPLOY_ALT + " m", w - 120, Y(DEPLOY_ALT) - 5);
     const line = (tr, key, color, width) => { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); tr.t.forEach((t, i) => i ? ctx.lineTo(X(t), Y(tr[key][i])) : ctx.moveTo(X(t), Y(tr[key][i]))); ctx.stroke(); };
-    if (prev) line(prev, "alt", "rgba(246,237,221,.28)", 1.5);
-    ctx.fillStyle = "rgba(246,237,221,.45)"; trace.t.forEach((t, i) => ctx.fillRect(X(t) - 1, Y(trace.baro[i]) - 1, 2, 2));
+    if (prev) line(prev, "alt", "#bb9979", 1.5);
+    ctx.fillStyle = "#72816a"; trace.t.forEach((t, i) => ctx.fillRect(X(t) - 1, Y(trace.baro[i]) - 1, 2, 2));
     line(trace, "alt", colors.blossom, 2);
 
+    peak.textContent = "Peak altitude " + Math.round(trace.apogee) + " m";
     const p = lastPkt;
     [...phaseRow.children].forEach((li, i) => { li.toggleAttribute("aria-current", !!p && i === p.phase); li.classList.toggle("done", !!p && i < p.phase); });
     sAlt.b.textContent = p ? p.alt.toFixed(0) + " m" : "n/a"; sVel.b.textContent = p ? (p.vel >= 0 ? "+" : "") + p.vel.toFixed(0) + " m/s" : "n/a";
@@ -126,9 +133,12 @@ Site.registerDemo("telemetry", function (root) {
   }
 
   newFlight();
-  if (Site.reduced) { while (sim.phase < 4) stepSim(0.02); draw(); return {}; }
+  function finish() { while (sim.phase < 4) stepSim(0.02); stepSim(.21); draw(); }
+  new ResizeObserver(draw).observe(chart);
+  if (Site.reduced) { finish(); return {}; }
   let paint = 0;
   return loop((dt) => {
+    if (frozen) return;
     if (sim.phase === 4 && sim.done > 1) { pause += dt; if (pause > 5) relaunch(); }        /* next flight starts on its own */
     else { acc += dt * SPEED; while (acc >= 0.02) { acc -= 0.02; stepSim(0.02); } }
     paint += dt; if (paint > 0.08) { paint = 0; draw(); }

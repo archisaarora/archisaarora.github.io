@@ -70,8 +70,8 @@ window.PORTFOLIO = {
         { text: "5-minute video", href: "https://youtu.be/MqnseM76ZJ8" },
         { text: "Code & results", href: "https://github.com/archisaarora/slot-bert-video-segmentation" }
       ],
-      demo: "slot-bert", demoLabel: "Reported results · 606 held-out synthetic MOVi-A videos",
-      demoNote: "Video-level mean best overlap (mBO-V) rewards accurate outlines and consistent object IDs across frames. Brackets show 95% confidence intervals."
+      demo: "slot-bert", demoLabel: "Video segmentation · MOVi-A sample",
+      demoNote: "Video-level mean best overlap (mBO-V) rewards accurate outlines and consistent object IDs across frames."
     },
     {
       id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Full-stack web app", resume: true,
@@ -129,8 +129,8 @@ window.PORTFOLIO = {
         ["Raspberry Pi", "runs the lock and drives the servos"]
       ],
       links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/SecureSafe" }],
-      demo: "securesafe", demoLabel: "How it works: a walkthrough, not the real app",
-      demoNote: "The real system is a physical door. This replays its four steps so you can see the flow."
+      demo: "securesafe", demoLabel: "Two-factor entry · Hardware simulation",
+      demoNote: "The servo turns a gear that retracts the bolt. No email or biometric data leaves this page."
     },
     {
       id: "cotraveler", name: "Co-traveler detection", tag: "Research", status: "Research, shown on synthetic data",
@@ -148,7 +148,7 @@ window.PORTFOLIO = {
         ["NetworkX", "co-travel graph"]
       ],
       links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/Archisa-Cotraveler-Algorithm" }],
-      demo: "cotraveler", demoLabel: "The detector running on simulated walkers",
+      demo: "cotraveler", demoLabel: "Pair detection · 80 simulated walkers",
       demoNote: "The research data isn't public, so the walkers are simulated with a few hidden groups. Precision and recall are computed against that ground truth."
     },
     {
@@ -174,8 +174,8 @@ window.PORTFOLIO = {
         { text: "Dashboard on GitHub", href: "https://github.com/UPennRocketry/live-telemetry-dashboard-v2" },
         { text: "Flight computer and ground station on GitHub", href: "https://github.com/UPennRocketry/flightcomputer-v3-rtos" }
       ],
-      demo: "telemetry", demoLabel: "A simulated flight sent through the real packet format",
-      demoNote: "The flight is invented. Each packet uses the same 41-byte layout and CRC-16 as the real system, crosses a lossy pretend radio, and is decoded and plotted here. The playback illustrates the packet format and runs independently of the live sensor stream."
+      demo: "telemetry", demoLabel: "Flight replay · Simulated radio link",
+      demoNote: "Simulated flight data passes through the 41-byte packet format. The receiver checks CRC-16 and rejects corrupted packets."
     },
   ],
 

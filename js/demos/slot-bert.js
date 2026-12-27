@@ -16,35 +16,38 @@ Site.registerDemo("slot-bert", function (root) {
       h("span", null, h("strong", { text: score }), " [" + ci + "]"),
       h("div.track", { "aria-hidden": "true" }, h("i", { style: "width:" + score + "%" }))));
   }
-  const toggle = h("button.compare", { type: "button", "aria-pressed": "false", text: "Compare top two" });
-  toggle.onclick = () => {
-    const comparing = toggle.getAttribute("aria-pressed") !== "true";
-    toggle.setAttribute("aria-pressed", String(comparing));
-    for (const row of list.children) row.hidden = comparing && !row.classList.contains("best");
-    toggle.textContent = comparing ? "Show all methods" : "Compare top two";
-  };
-  // Use aligned strips from the published overlays figure, without resampling.
-  const strip = (row, cls) => h("img."+cls, {
-    src:"assets/segmentation.png", alt:"", style:"top:"+(-row*100)+"%"
-  });
-  const overlay = strip(5,"overlay");
-  const frames = h("div.frames",{"role":"img","aria-label":"MOVi-A frames 0, 8, 16 and 23. A purple ball and a yellow block change position across the four frames."},
-    strip(0,"raw"),overlay);
-  const method = h("select",{"aria-label":"Segmentation method"},
-    [["Temporal K-means",5],["Learned memory",7],["Per-frame K-means",2],["Full model",9]]
-      .map(([text,value]) => h("option",{text,value})));
-  method.onchange = () => overlay.style.top = (-100*Number(method.value))+"%";
-  method.onchange();
-  const reveal = h("button.compare",{type:"button",text:"Show segments","aria-pressed":"false",onclick:()=>{
-    const visible = frames.classList.toggle("revealed");
-    reveal.textContent = visible ? "Show original" : "Show segments";
-    reveal.setAttribute("aria-pressed",String(visible));
-  }});
-  liquid(frames,overlay);
-  root.append(h("figure.study",null,h("figcaption",null,method,reveal),frames,
-    h("p",{text:"Frames 0, 8, 16 and 23. Each color marks a segment. If an object changes color, the method lost track of it."})));
-  root.append(h("figure", null,
-    h("figcaption", null, "mBO-V · 0–100 · Higher is better", toggle), list,
-    h("p", { text: "Temporal K-means led the best learned model by 7.8 points." })));
+  // Pixel bounds of the four columns and three rows in the paper's overlays figure.
+  const frames = [0, 8, 16, 23];
+  const left = [40, 221, 401, 582];
+  // Center of the cylinder in each original frame, as percentages of the crop.
+  const centers = [[62,35],[40,57],[30,65],[31,65]];
+  const views = [["Original", 42], ["Per-frame", 418], ["Temporal", 981]];
+  const tiles = views.map(([label, y]) => h("figure", null,
+    h("div.sample", null, h("img", {src:"assets/segmentation.png", alt:"",
+      style:"top:" + (-100*y/170) + "%"})), h("figcaption", {text:label})));
+  const observation = h("p.observation", {"aria-live":"polite"});
+  const notes = [
+    "Find the circled cylinder. Per-frame K-means starts over every frame. Temporal K-means remembers where the clusters were.",
+    "The cylinder drops lower in the scene. Per-frame K-means assigns fresh IDs each time it starts over.",
+    "The cylinder moves left. Its temporal prediction is still burgundy, even as its position changes.",
+    "The temporal method keeps the cylinder burgundy. Per-frame clustering changes its color and loses its identity."
+  ];
+  const steps = frames.map((n,i) => h("button", {type:"button",text:"Frame "+n,onclick:()=>show(i)}));
+  function show(i) {
+    steps.forEach((step,k)=>step.setAttribute("aria-pressed",String(i===k)));
+    tiles.forEach(tile => {
+      tile.querySelector("img").style.left = (-100*left[i]/170)+"%";
+      tile.style.setProperty("--x",centers[i][0]+"%");
+      tile.style.setProperty("--y",centers[i][1]+"%");
+    });
+    observation.textContent = notes[i];
+  }
+  show(0);
+  root.append(h("h4", {text:"Can you follow the purple cylinder?"}),
+    h("p", {text:"Step through one synthetic video. Each color labels a segment. A good tracker keeps the same color on a moving object."}),
+    h("div.filmstrip", null, tiles),
+    h("div.frame-picker", {role:"group","aria-label":"Choose a video frame"},steps), observation,
+    h("details.results", null, h("summary",{text:"Compare all six scores on 606 videos"}),
+      h("p",{text:"mBO-V · 0–100 · Higher is better · 95% confidence intervals in brackets"}),list));
   return {};
 });

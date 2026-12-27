@@ -18,12 +18,18 @@ Site.registerDemo("swipemeet", function (root) {
   }
   select.onchange = suggest;
   const submit = h("button.d-btn.solid",{type:"submit",text:"Propose meal →"});
-  const form = h("form.meal",null,h("label",null,"Guest and dining hall",select),quote,
-    h("label",null,"Meal time (your local time)",date),submit);
+  const message = h("input",{type:"text",placeholder:"Want to grab lunch together?",maxlength:120});
+  const steps = h("ol.meal-steps",null,["Choose a guest","Review request","Calendar"].map(text=>h("li",{text})));
+  function step(index) {
+    [...steps.children].forEach((item,i)=>item.toggleAttribute("aria-current",i===index));
+  }
+  const form = h("form.meal",null,h("h4",{text:"Share a guest swipe"}),h("label",null,"Guest and dining hall",select),quote,
+    h("label",null,"Meal time (your local time)",date), h("label",null,"Your message (optional)",message),submit);
   const review = h("div.meal",{"aria-live":"polite"});
   function edit() {
     date.min = local(new Date());
     review.replaceChildren();
+    step(0);
     form.hidden = false;
     select.focus({preventScroll:true});
   }
@@ -32,8 +38,10 @@ Site.registerDemo("swipemeet", function (root) {
     e.preventDefault();
     const [name,hall] = guests[select.selectedIndex];
     const start = new Date(date.value);
+    step(1);
     form.hidden = true;
     const accept = h("button.d-btn.solid",{type:"button",text:"Accept as "+name,onclick:() => {
+      step(2);
       const utc = d => d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
       const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SwipeMeet//Demo//EN","BEGIN:VEVENT",
         "UID:"+Date.now()+"@swipemeet.demo","DTSTAMP:"+utc(new Date()),"DTSTART:"+utc(start),
@@ -45,12 +53,13 @@ Site.registerDemo("swipemeet", function (root) {
       accept.replaceWith(h("strong",{text:"Meal confirmed"}),link);
       link.focus({preventScroll:true});
     }});
-    review.replaceChildren(h("blockquote",{text:"You and "+name+" at "+hall}),
+    review.replaceChildren(h("h4",{text:"You and "+name+" at "+hall}), h("blockquote",{text:message.value.trim() || "Let’s meet for a meal!"}),
       h("p",{text:start.toLocaleString()}),accept,h("button.d-btn",{type:"button",text:"Change plans",onclick:edit}));
     accept.focus({preventScroll:true});
   };
   date.min = local(new Date());
-  root.append(form,review);
+  root.append(steps,form,review);
+  step(0);
   suggest();
   return {};
 });

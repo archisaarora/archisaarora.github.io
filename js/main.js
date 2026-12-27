@@ -20,15 +20,22 @@
   const note = h("div.hl-note", { id:"highlight-note", "aria-live":"polite", "aria-atomic":"true" });
   const highlights = H.highlights.map((item, i) => h("button.hl", {
     type:"button", "aria-controls":note.id, onclick:() => selectHighlight(i)
-  }, h("b", { text:item.big }), mark(), h("span", { text:item.small })));
+  }, h("b", { text:item.big }), h("span.hl-vine", {"aria-hidden":"true"}), mark(), h("span", { text:item.small })));
 
   function selectHighlight(index) {
     highlights.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
     const item = H.highlights[index];
-    note.replaceChildren(h("p", null, item.note, " ", h("a", { href:item.href, text:item.link })));
+    note.replaceChildren(h("p", {text:item.note}), h("a", { href:item.href, text:item.link }));
   }
   $("highlights").append(...highlights, note);
   selectHighlight(0);
+
+  if (!reduced) {
+    const bloom = new IntersectionObserver(([entry]) => {
+      $("highlights").classList.toggle("blooming", entry.intersectionRatio >= .25);
+    }, {threshold:.25});
+    bloom.observe($("highlights"));
+  }
 
   /* ---------- Skills: plain boxes, sorted by type ---------- */
   D.skills.forEach((g) => $("skill-grid").append(h("div.skill-box", null, h("h3", { text: g.group }), h("ul.chips.chips-ink", null, g.items.map((t) => h("li", { text: t }))))));

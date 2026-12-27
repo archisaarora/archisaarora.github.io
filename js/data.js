@@ -22,14 +22,14 @@ window.PORTFOLIO = {
       "Co-director of Penn Aerospace Club"
     ],
     highlights: [
-      { big: "180+", small: "Penn Aerospace members", href: "#resume-leadership", link: "Leadership",
+      { big: "180+", small: "Penn Aerospace members", href: "#resume-leadership", link: "View leadership roles",
         note: "I co-direct four teams building rockets, aircraft, weather balloons and jet engines across 18 project groups." },
-      { big: "3rd", small: "Trading challenge", href: "#resume-awards", link: "Awards",
+      { big: "3rd", small: "Trading challenge", href: "#resume-awards", link: "View all awards",
         note: "I placed third in the Interactive Trading Challenge at Penn, hosted by Citadel and Citadel Securities." },
-      { big: "Top 6", small: "NYC Tech Week", href: "#resume-awards", link: "Awards",
+      { big: "Top 6", small: "NYC Tech Week", href: "#resume-awards", link: "View all awards",
         note: "I was a finalist at the a16z NYC Tech Week hackathon with Lightning AI and The Sentience Company." },
-      { big: "200+", small: "Hack4Impact members", href: "#p-swipemeet", link: "Explore SwipeMeet",
-        note: "I built SwipeMeet for Penn’s Hack4Impact community. Students scheduled at least ten meals through the app." }
+      { big: "200+", small: "Students I built for", href: "#p-swipemeet", link: "Explore SwipeMeet",
+        note: "I built SwipeMeet for Penn’s 200+ member Hack4Impact community. Students used it to share dining swipes and schedule at least ten meals." }
     ]
   },
 

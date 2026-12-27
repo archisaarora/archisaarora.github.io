@@ -100,8 +100,8 @@ window.PORTFOLIO = {
         ["Playwright", "end-to-end tests"]
       ],
       links: [],
-      demo: "swipemeet", demoLabel: "A small stand-in for the request flow",
-      demoNote: "Made-up posts, to show how a Swiper browses and sends a request."
+      demo: "swipemeet", demoLabel: "Plan a Penn dining hall meetup",
+      demoNote: "Local simulation with fictional students. You play both sides. No request is sent."
     },
     {
       id: "securesafe", name: "SecureSafe", tag: "Hardware", status: "Hardware project, explained step by step", resume: true,

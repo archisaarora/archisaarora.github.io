@@ -1,5 +1,5 @@
 /* Renders the page from js/data.js: hero, project deck, path timeline, skills,
-   resume tab, the floating blossom menu, and the scroll-linked motion. */
+   resume tab, and the scroll-linked motion. */
 (function () {
   const { h, clamp, reduced } = Site;
   const D = window.PORTFOLIO;
@@ -10,17 +10,13 @@
 
   /* ---------- Hero: name, one line, a few facts, the tree ---------- */
   const H = D.hero;
-  $("hero-name").textContent = D.profile.name;
   $("hero-tag").textContent = H.tagline;
   H.facts.forEach((f) => $("hero-facts").append(h("li", null, mark(), f)));
   $("hero-links").append(
-    h("a.button.button-hot", { href: "#work", text: "See the work" }),
-    h("a.button.button-line", { href: "#resume", text: "Resume" }),
-    h("a.button.button-line", { href: D.profile.github, text: "GitHub", target: "_blank", rel: "noopener" }),
-    h("a.button.button-line", { href: D.profile.linkedin, text: "LinkedIn", target: "_blank", rel: "noopener" }),
-    h("a.button.button-line", { href: "mailto:" + D.profile.email, text: "Email" }));
-  const tree = Tree($("tree"));
-  Petals($("petals"), tree);
+    h("a", { href: D.profile.github, text: "GitHub", target: "_blank", rel: "noopener" }),
+    h("a", { href: D.profile.linkedin, text: "LinkedIn", target: "_blank", rel: "noopener" }),
+    h("a", { href: "mailto:" + D.profile.email, text: "Email" }));
+
   /* Highlights: four numbers, with a "see more" link under each group. */
   H.highlights.forEach((x, i) => $("highlights").append(h("div.hl.hl-" + i, null, h("b", { text: x.big }), h("span", { text: x.small }))));
   H.more.forEach((m, i) => $("highlights").append(h("a.hl-more.hl-more-" + i, { href: m.href }, mark(), m.text)));
@@ -55,9 +51,6 @@
     tabsEl.append(tab);
     return { p, el, tab, frame, demoStage, api: null };
   });
-  const slider = h("span.deck-slider", { "aria-hidden": "true", html: flowerSvg() });
-  tabsEl.append(slider);
-
   function startDemo(s) {
     if (!s.api) {
       const mount = Site.getDemo(s.p.demo);
@@ -72,29 +65,33 @@
   function show(i, user) {
     i = (i + sheets.length) % sheets.length;
     if (i === current) return;
-    const prev = sheets[current], next = sheets[i], dir = current < 0 ? 0 : (i > current ? 1 : -1);
+    const prev = sheets[current], next = sheets[i], dir = current < 0 ? 0 : ((i - current + sheets.length) % sheets.length <= sheets.length / 2 ? 1 : -1);
     current = i;
     sheets.forEach((s, k) => { s.tab.setAttribute("aria-selected", String(k === i)); s.tab.tabIndex = k === i ? 0 : -1; });
     if (prev) { stopDemo(prev); prev.el.hidden = true; prev.el.classList.remove("enter-fwd", "enter-back"); }
     next.el.hidden = false;
     if (dir && !reduced) { void next.el.offsetWidth; next.el.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
     if (deckVisible) startDemo(next);
-    moveSlider();
+    rotateDeck();
     const n = sheets.length, a = sheets[(i - 1 + n) % n].p.name, b = sheets[(i + 1) % n].p.name;
     $("deck-prev").textContent = "Back to " + a; $("deck-next").textContent = "Next: " + b;
     $("deck-count").textContent = (i + 1) + " of " + n;
-    if (user) { next.tab.scrollIntoView({ block: "nearest", inline: "center", behavior: reduced ? "auto" : "smooth" }); onScroll(); }
+    if (user) { if (tabsEl.getBoundingClientRect().top < 60) tabsEl.scrollIntoView({behavior: reduced ? "instant" : "smooth"}); onScroll(); }
   }
-  function moveSlider() {
-    const t = sheets[current].tab;
-    slider.style.transform = `translate(${t.offsetLeft + Math.min(t.offsetWidth / 2, 60) - 11}px, 0) rotate(${current * 144}deg)`;
+  function rotateDeck() {
+    const n = sheets.length;
+    sheets.forEach(({ tab }, index) => {
+      const distance = (index - current + n + Math.floor(n / 2)) % n - Math.floor(n / 2);
+      tab.style.setProperty("--step", distance);
+      tab.style.zIndex = n - Math.abs(distance);
+    });
   }
   $("deck-prev").addEventListener("click", () => show(current - 1, true));
   $("deck-next").addEventListener("click", () => show(current + 1, true));
   tabsEl.addEventListener("keydown", (e) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
-    e.preventDefault(); show(current + step, true); sheets[current].tab.focus();
+    e.preventDefault(); show(current + step, true); sheets[current].tab.focus({preventScroll:true});
   });
   new IntersectionObserver(([e]) => {
     deckVisible = e.isIntersecting;
@@ -145,16 +142,6 @@
     rsec("Awards and certifications", h("ul.r-awards", null, R.awards.map(([a, b]) => h("li", null, h("strong", { text: a }), " ", b)))),
     rsec("Skills", h("dl.r-skills", null, D.skills.flatMap((g) => [h("dt", { text: g.group }), h("dd", { text: g.items.join(", ") })]))));
 
-  /* ---------- Floating blossom menu ---------- */
-  const dialBtn = $("dial-btn"), dialMenu = $("dial-menu"), dialFlower = $("dial-flower");
-  dialFlower.innerHTML = [0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a})" d="${PETAL}"/>`).join("");
-  const places = [["top", "Top"], ["work", "Work"], ["path", "Path"], ["skills", "Skills"], ["contact", "Contact"], ["resume", "Resume"]];
-  places.forEach(([id, text], i) => dialMenu.append(h("a", { href: "#" + id, text, style: `--i:${places.length - 1 - i}`, onclick: () => setDial(false) })));
-  function setDial(open) { dialMenu.hidden = !open; dialBtn.setAttribute("aria-expanded", String(open)); }
-  dialBtn.addEventListener("click", () => setDial(dialMenu.hidden));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !dialMenu.hidden) { setDial(false); dialBtn.focus(); } });
-  document.addEventListener("click", (e) => { if (!dialMenu.hidden && !$("dial").contains(e.target)) setDial(false); });
-
   /* ---------- Routing: #resume is its own view, #p-<id> opens a project, anything else is a section ---------- */
   const home = $("view-home"), resume = $("view-resume");
   function route() {
@@ -169,23 +156,20 @@
     }
     if (name.startsWith("p-")) { const i = sheets.findIndex((s) => s.p.id === name.slice(2)); if (i >= 0) show(i); name = "work"; }
     const target = name && name !== "top" ? document.getElementById(name) : null;
-    requestAnimationFrame(() => { if (target) target.scrollIntoView({ behavior: "auto" }); else if (name === "top") window.scrollTo(0, 0); moveSlider(); onScroll(); });
+    requestAnimationFrame(() => { if (target) target.scrollIntoView({ behavior: "auto" }); else if (name === "top") window.scrollTo(0, 0); rotateDeck(); onScroll(); });
   }
   window.addEventListener("hashchange", route);
 
   /* ---------- Scroll-linked motion ---------- */
-  const nav = $("nav"), heroEl = $("hero");
-  const sections = ["skills", "work", "path"].map((id) => ({ id, el: $(id), link: document.querySelector(`.nav nav a[href="#${id}"]`) }));
+  const nav = $("nav");
+  const sections = ["skills", "work", "path", "contact"].map((id) => ({ id, el: $(id), link: document.querySelector(`.nav nav a[href="#${id}"]`) }));
   const resumeLink = document.querySelector('.nav nav a[href="#resume"]');
   function onScroll() {
     const vh = window.innerHeight, y = window.scrollY, onResume = document.body.classList.contains("on-resume");
-    const dark = !onResume && y < heroEl.offsetHeight - 60;
-    nav.classList.toggle("on-light", !dark);
+    const atTop = !onResume && y < 40;
+    nav.classList.toggle("on-light", !atTop);
     resumeLink.toggleAttribute("aria-current", onResume);
     for (const s of sections) { const r = s.el.getBoundingClientRect(); s.link.toggleAttribute("aria-current", !onResume && r.top < vh * 0.5 && r.bottom > vh * 0.5); }
-    const max = document.documentElement.scrollHeight - vh;
-    if (!reduced) dialFlower.setAttribute("transform", `rotate(${(max > 0 ? (y / max) * 720 : 0).toFixed(1)})`);
-    $("dial").classList.toggle("on-dark", dark || (!onResume && y > $("contact").offsetTop - vh + 80));
     if (onResume) return;
 
     /* Path: each branch grows with the scroll and each stop blooms when the branch reaches it. */
@@ -197,8 +181,7 @@
   }
   let ticking = false;
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
-  window.addEventListener("resize", () => { moveSlider(); onScroll(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveSlider);
+  window.addEventListener("resize", onScroll);
   route();
   onScroll();
 })();

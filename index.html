@@ -10,37 +10,35 @@
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
-<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
 
 <header class="nav" id="nav">
-  <a class="nav-name" href="#top">Archisa Arora</a>
+  <a class="nav-name" href="#top" aria-label="Archisa Arora, home">A<span>A</span></a>
   <nav aria-label="Sections">
     <a href="#work">Work</a>
-    <a href="#path">Path</a>
+    <a href="#path">Experience</a>
     <a href="#skills">Skills</a>
-    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <a href="#resume">Résumé ↗</a>
   </nav>
 </header>
 
 <main id="view-home">
   <section class="hero" id="hero" aria-label="Introduction">
-    <div class="hero-text">
-      <h1 id="hero-name"></h1>
-      <p class="hero-tag" id="hero-tag"></p>
-      <ul class="hero-facts" id="hero-facts"></ul>
-      <p class="hero-links" id="hero-links"></p>
+    <div class="cover">
+      <p class="byline">Software engineer <i>&amp;</i> Penn student</p>
+      <h1 id="hero-name">Archisa <em>Arora</em></h1>
+      <a href="#work" class="turn">Explore my work <span>↓</span></a>
     </div>
-    <div class="hero-tree">
-      <div id="tree"></div>
-    </div>
+    <div class="bough" aria-hidden="true"><img src="assets/sakura.png" alt=""><img class="ink" src="assets/sakura.png" alt=""></div>
+    <span class="loose" aria-hidden="true"></span>
+    <p class="hero-links" id="hero-links"></p>
   </section>
-
-  <section class="highlights" aria-label="Highlights"><div class="hl-grid" id="highlights"></div></section>
 
   <section class="band" id="work" aria-labelledby="work-h">
     <div class="band-head">
       <h2 id="work-h">Selected work</h2>
-      <p>One research study and four interactive demos.</p>
+
     </div>
     <div class="deck-tabs" id="deck-tabs" role="tablist" aria-label="Projects"></div>
     <div class="deck-stage" id="deck-stage"></div>
@@ -53,11 +51,14 @@
 
   <section class="band band-tint" id="path" aria-labelledby="path-h">
     <div class="band-head">
-      <h2 id="path-h">The path so far</h2>
+      <h2 id="path-h">Experience &amp; education</h2>
     </div>
+    <p class="bio" id="hero-tag"></p>
+    <ul class="hero-facts" id="hero-facts"></ul>
     <div id="path-groups"></div>
   </section>
 
+  <section class="highlights" aria-label="Highlights"><div class="hl-grid" id="highlights"></div></section>
   <section class="band" id="skills" aria-labelledby="skills-h">
     <div class="band-head">
       <h2 id="skills-h">Skills</h2>
@@ -70,13 +71,6 @@
     <p class="foot-links" id="foot-links"></p>
   </footer>
 </main>
-
-<div class="dial" id="dial">
-  <nav class="dial-menu" id="dial-menu" aria-label="Jump to" hidden></nav>
-  <button class="dial-btn" id="dial-btn" type="button" aria-expanded="false" aria-controls="dial-menu" aria-label="Jump to a section">
-    <svg viewBox="-14 -14 28 28" aria-hidden="true"><g id="dial-flower"></g><circle r="2.6"/></svg>
-  </button>
-</div>
 
 <main id="view-resume" hidden>
   <article class="resume" id="resume-body"></article>

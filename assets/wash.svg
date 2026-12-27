@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1200" preserveAspectRatio="none">
+  <defs>
+    <filter id="edge" x="-10%" width="120%" y="-30%" height="160%">
+      <feTurbulence baseFrequency=".016 .04" numOctaves="3" seed="9" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <rect width="600" height="480" fill="white"/>
+  <g filter="url(#edge)" fill="white">
+    <path d="M-60 425H660V518Q450 651 290 589T-60 620Z"/>
+    <path opacity=".68" d="M-60 559Q120 530 280 624T660 540V610Q500 745 290 650T-60 702Z"/>
+    <path opacity=".32" d="M-60 636Q140 570 310 667T660 600V665Q475 790 280 684T-60 765Z"/>
+  </g>
+</svg>

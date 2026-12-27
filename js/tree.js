@@ -84,23 +84,87 @@ if (!Site.reduced) {
 
 // Movement follows a swipe briefly and settles without shifting the text.
 if (!Site.reduced) {
-  const river = document.querySelector(".river");
   const rand = Site.rng(28);
-  for (let i = 0; i < 21; i++) {
-    const shine = document.createElement("i");
-    shine.className = "glint";
-    const y = 60 + rand()*15;
-    const x = i < 10 ? 44 + rand()*18 : 35 + rand()*53;
-    Object.assign(shine.style, {
-      left:x+"%", top:y+"%", width:(1 + rand()*4)+"%",
-      animationDelay:-rand()*5+"s", animationDuration:(2.2 + rand()*2.6)+"s"
-    });
-    river.append(shine);
+  const layer = (parent, name) => {
+    const el = document.createElement("span");
+    el.className = name;
+    el.setAttribute("aria-hidden","true");
+    parent.append(el);
+    return el;
+  };
+  const campus = document.querySelector(".campus");
+  // Separate small branches pivot at their stems without moving the painted buildings.
+  for (const [x,y,flip] of [[32,12,1],[44,17,1],[16,28,1],[85,42,-1]]) {
+    const sprig = layer(campus,"sprig");
+    Object.assign(sprig.style,{left:x+"%",top:y+"%",scale:String(flip)+" 1",animationDelay:-rand()*5+"s"});
+    sprig.innerHTML = '<svg viewBox="0 0 90 50"><path d="M0 40 Q29 12 83 21 M42 21L63 8 M57 20L69 33" fill="none" stroke="#824934" stroke-width="1.6"/>' +
+      [[63,8],[81,21],[68,32],[45,19]].map(([cx,cy]) =>
+        `<g transform="translate(${cx} ${cy})">${[0,72,144,216,288].map(a=>
+          `<ellipse transform="rotate(${a})" cy="-5" rx="4.4" ry="5.3" fill="${rand()>.5?"#f7a9ab":"#fac4bf"}" opacity=".89"/>`).join("")}<circle r="2.4" fill="#b65c53"/></g>`
+      ).join("") + '</svg>';
   }
 
+  const sky = layer(document.querySelector(".desk"),"sky");
+  for (let i=0;i<3;i++) {
+    const bird = layer(sky,"bird");
+    bird.style.top = [20,25,18][i]+"%";
+    bird.style.animationDelay = (-2+i*.83)+"s";
+    bird.style.scale = String(1-i*.12);
+    bird.innerHTML = '<svg viewBox="0 0 26 14"><path d="M1 3 Q9 1 13 10 Q17 2 25 3"/></svg>';
+    bird.querySelector("path").style.animationDelay = -i*.31+"s";
+  }
+
+  const water = layer(document.querySelector(".river"),"water");
+  for (let i=0;i<50;i++) {
+    const shine = layer(water,"glint");
+    const x = i<24 ? 41+rand()*18 : 32+rand()*53;
+    Object.assign(shine.style, {
+      left:x+"%", top:(61+rand()*16)+"%", width:(1+rand()*6)+"%",
+      animationDelay:-rand()*5+"s", animationDuration:(1.9+rand()*2.5)+"s"
+    });
+  }
+
+  // Reveal each scene once. Never rewind a half-painted image on a small scroll back.
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      reveal.unobserve(el);
+      const img = el.querySelector("img");
+      const paint = () => el.classList.replace("unpainted","develop");
+      if (img && !img.complete) img.addEventListener("load",paint,{once:true});
+      else paint();
+    }
+  }, {threshold:.04});
+  document.querySelectorAll(".campus,.painting").forEach(el=>{
+    el.addEventListener("animationend",e=>{
+      if (e.animationName==="paint-in") el.classList.remove("develop");
+    });
+    el.classList.add("unpainted");
+    reveal.observe(el);
+  });
+
+  // A small pool of petals follows scroll distance rather than an endless timer.
+  const drifting = Array.from({length:7},(_,i)=>({
+    el:layer(document.body,"loose drifter"), x:[4,88,16,72,94,7,45][i],
+    phase:rand(), rate:.65+rand()*.65, spin:rand()*360
+  }));
+  function floatPetals() {
+    const y = window.scrollY;
+    const fade = document.body.classList.contains("on-resume") ? 0 : Site.clamp((y-innerHeight*.36)/(innerHeight*.5));
+    for (const {el,x,phase,rate,spin} of drifting) {
+      const t = (phase+Math.max(0,y)*rate/(innerHeight*1.7))%1;
+      const side = x+Math.sin(t*7+phase*5)*6;
+      el.style.opacity = fade*Math.sin(t*Math.PI)*(.14+Math.abs(offset)*.55);
+      el.style.transform = `translate3d(${side}vw,${t*110-5}vh,0) rotate(${spin+t*300}deg) scale(${rate})`;
+    }
+  }
+  window.addEventListener("resize",floatPetals);
   const scenes = document.querySelectorAll(".bough,.campus,.desk,.river");
   let last = scrollY, speed = 0, offset = 0, frame = 0;
+  floatPetals();
   function settle() {
+    floatPetals();
     offset += (speed-offset)*.22;
     speed *= .88;
     const done = Math.abs(offset)+Math.abs(speed) < .01;

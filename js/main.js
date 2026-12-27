@@ -63,8 +63,8 @@
   let deckVisible = false;
 
   function show(i, user) {
-    i = (i + sheets.length) % sheets.length;
-    if (i === current) return;
+    i = ((i % sheets.length) + sheets.length) % sheets.length;
+    if (i === current) return rotateDeck();
     const prev = sheets[current], next = sheets[i], dir = current < 0 ? 0 : ((i - current + sheets.length) % sheets.length <= sheets.length / 2 ? 1 : -1);
     current = i;
     sheets.forEach((s, k) => { s.tab.setAttribute("aria-selected", String(k === i)); s.tab.tabIndex = k === i ? 0 : -1; });
@@ -78,14 +78,81 @@
     $("deck-count").textContent = (i + 1) + " of " + n;
     if (user) { if (tabsEl.getBoundingClientRect().top < 60) tabsEl.scrollIntoView({behavior: reduced ? "instant" : "smooth"}); onScroll(); }
   }
-  function rotateDeck() {
-    const n = sheets.length;
-    sheets.forEach(({ tab }, index) => {
-      const distance = (index - current + n + Math.floor(n / 2)) % n - Math.floor(n / 2);
+  // Position is measured in projects. Wrap at the faded edges, never across the center.
+  const count = sheets.length;
+  const wrap = x => x - count * Math.round(x / count);
+  let position = 0, animation = 0, pointer = null, dragged = false;
+  function renderDeck(value) {
+    position = value;
+    sheets.forEach(({tab}, index) => {
+      const distance = wrap(index - value);
+      const edge = Math.abs(distance);
       tab.style.setProperty("--step", distance);
-      tab.style.zIndex = n - Math.abs(distance);
+      tab.style.opacity = Site.clamp((count / 2 - edge) * 2);
+      tab.style.zIndex = Math.round((count - edge) * 100);
     });
   }
+
+  function rotateDeck() {
+    cancelAnimationFrame(animation);
+    const start = position, delta = wrap(current - start);
+    if (reduced || Math.abs(delta) < .001) return renderDeck(current);
+    const begin = performance.now(), duration = 270 + 90 * Math.abs(delta);
+    function snap(now) {
+      const t = Site.clamp((now - begin) / duration);
+      renderDeck(start + delta * (1 - (1-t) ** 3));
+      if (t < 1) animation = requestAnimationFrame(snap);
+      else renderDeck(current);
+    }
+    animation = requestAnimationFrame(snap);
+  }
+
+  tabsEl.addEventListener("pointerdown", e => {
+    if (pointer || !e.isPrimary || e.button !== 0) return;
+    dragged = false;
+    pointer = {id:e.pointerId, x:e.clientX, y:e.clientY, last:e.clientX,
+      time:e.timeStamp, speed:0, width:sheets[0].tab.offsetWidth};
+  });
+  tabsEl.addEventListener("pointermove", e => {
+    const p = pointer;
+    if (!p || p.id !== e.pointerId) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (!dragged) {
+      if (Math.hypot(dx,dy) < 7) return;
+      if (Math.abs(dy) > Math.abs(dx)) { pointer = null; return; }
+      dragged = true;
+      tabsEl.setPointerCapture(p.id);
+      tabsEl.classList.add("dragging");
+      cancelAnimationFrame(animation);
+      p.origin = position;
+    }
+    const dt = Math.max(1, e.timeStamp - p.time);
+    const speed = (p.last - e.clientX) / p.width / dt;
+    p.speed += (speed - p.speed) * (1 - Math.exp(-dt/40));
+    p.last = e.clientX;
+    p.time = e.timeStamp;
+    renderDeck(p.origin - dx / p.width);
+  });
+  function release(e) {
+    const p = pointer;
+    if (!p || e.pointerId !== p.id) return;
+    pointer = null;
+    if (!dragged) return;
+    tabsEl.classList.remove("dragging");
+    const coast = reduced ? 0 : Math.max(-1.4,Math.min(1.4,p.speed*145*Math.exp((p.time-e.timeStamp)/70)));
+    const target = e.type === "pointerup" ? Math.round(position + coast) : current;
+    show(target);
+    if (tabsEl.contains(document.activeElement)) sheets[current].tab.focus({preventScroll:true});
+  }
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+  tabsEl.addEventListener("lostpointercapture", e => {
+    // Touch capture transfers from the illustration to the strip on the first drag.
+    if (e.target === tabsEl) release(e);
+  });
+  tabsEl.addEventListener("click", e => {
+    if (dragged && e.detail) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   $("deck-prev").addEventListener("click", () => show(current - 1, true));
   $("deck-next").addEventListener("click", () => show(current + 1, true));
   tabsEl.addEventListener("keydown", (e) => {

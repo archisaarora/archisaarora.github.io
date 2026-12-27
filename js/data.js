@@ -18,7 +18,7 @@ window.PORTFOLIO = {
     tagline: "I build software for fintech, defense and robotics, where innovation moves fastest and the problems are worth solving.",
     facts: [
       "Computer science + statistics at Penn",
-      "Backend and software development intern at Smart Twigs and Altheros Capital",
+      "Software engineering intern at Smarttwigs, previously at Altheros Capital",
       "Co-director of Penn Aerospace Club"
     ],
     highlights: [
@@ -75,8 +75,9 @@ window.PORTFOLIO = {
     },
     {
       id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Full-stack web app", resume: true,
-      hook: "Helps Penn students meet across grades over a dining-hall guest swipe.",
+      hook: "Penn students used SwipeMeet to schedule more than ten meals through shared dining hall guest swipes.",
       /* Bullets shown on the Resume tab. */
+      resumeStack: "TypeScript | Next.js | React | PostgreSQL | Supabase",
       resumePoints: [
         "Deployed a full-stack dining-swipe matching platform for a 200+ member Penn student organization (Hack4Impact), pairing students through role-based Swiper/Guest profiles and real-time private chat, which led to 10+ meals being scheduled",
         "Built a PostgreSQL backend on Supabase with 35+ row-level security policies and database triggers that enforce access control, anti-spam rate limits and profanity masking at the database layer, plus passwordless OTP authentication restricted to @upenn.edu",
@@ -99,14 +100,15 @@ window.PORTFOLIO = {
         ["Vitest", "unit tests on in-memory Postgres"],
         ["Playwright", "end-to-end tests"]
       ],
-      links: [],
+      links: [{text: "Open SwipeMeet", href: "https://swipemeet-lake.vercel.app/"}],
       demo: "swipemeet", demoLabel: "Plan a Penn dining hall meetup",
       demoNote: "Local simulation with fictional students. You play both sides. No request is sent."
     },
     {
       id: "securesafe", name: "SecureSafe", tag: "Hardware", status: "Hardware project, explained step by step", resume: true,
-      hook: "A door that wants a PIN and your fingerprint before it moves.",
+      hook: "A Raspberry Pi door lock checks an email PIN and a fingerprint in under half a second.",
       /* Bullets shown on the Resume tab. */
+      resumeStack: "Python | Flask | Firebase | UART serial | SMTP",
       resumePoints: [
         "Engineered a hardware-based IoT security system on Raspberry Pi using Python, biometric fingerprint sensors and dual servo motors, achieving sub-500ms end-to-end authentication latency across MFA (email PIN + fingerprint)",
         "Built a full-stack Flask/Firebase web application with role-based access control, an admin audit dashboard and 3-tier user management",
@@ -132,10 +134,10 @@ window.PORTFOLIO = {
     },
     {
       id: "cotraveler", name: "Co-traveler detection", tag: "Research", status: "Research, shown on synthetic data",
-      hook: "Finds who is travelling together in a million location pings.",
+      hook: "Which people are traveling together, and which just cross paths?",
       summary: "Finding people who move together in spatiotemporal location data, from a research internship in NJIT's data science department with Professor David Bader.",
       built: [
-        "Pipelines that preprocess over a million location pings into per-entity paths",
+        "Pipelines that preprocess thousands of location records into per-entity paths",
         "Indexing and query strategies that cut similarity-search latency across experiments",
         "Validation against a labelled ground-truth set (100 ft, 10 s)"
       ],
@@ -151,46 +153,38 @@ window.PORTFOLIO = {
     },
     {
       id: "telemetry", name: "Rocket telemetry", tag: "Aerospace software", status: "Aerospace software, Penn rocketry team", wide: true, resume: true,
-      hook: "The data link for Penn's rocket: from packets leaving the flight computer to a live dashboard on the ground.",
-      /* Bullets shown on the Resume tab. */
+      resumeName: "Rocket Live Telemetry Dashboard",
+      resumeStack: "C++ | JavaScript | Teensy 4.1 | SPI | WebSockets",
+      hook: "How high did the rocket fly, and which sensors could we trust?",
+      finding: "For Penn’s 30-member IREC rocketry team, I built flight computer firmware and a live dashboard that streamed nine-axis inertial and barometric data at 10 Hz.",
       resumePoints: [
-        "Built the telemetry pipeline for Penn's rocketry team in C++ and Python: a CRC-16-checked binary protocol (41-byte state packets at 5 Hz, 90-byte health packets at 1 Hz) sent from a FreeRTOS flight computer over a LoRa radio link",
-        "Wrote a Python ground station that decodes packets, logs every field to CSV and serves live JSON over WebSocket and HTTP, with flight replay and a hardware-free simulation mode for development",
-        "Developed a PyQt5/pyqtgraph dashboard with five live views (flight, sensors, state estimator, 3D OpenGL trajectory, system health) plus past-launch review for checking sensor calibration"
+        "Built flight computer firmware and a live ground-station dashboard for a 30-member IREC team, streaming nine-axis inertial and barometric data at 10 Hz.",
+        "Wrote register-level C++ SPI drivers for the barometer and magnetometer.",
+        "Used quaternion kinematics to track attitude and transformed acceleration into the world frame to estimate 3D trajectory, vertical velocity and peak G-loads.",
+        "Analyzed L1 test flight data to identify apogee and diagnose sensor calibration errors for the competition rocket."
       ],
-      summary: "For Penn's rocketry team I built the path the data takes: the packets the flight computer sends over the radio, the ground station that decodes and serves them, and the dashboard the team watches during a flight and uses afterwards to review past launches and check calibration. It runs alongside the team's FreeRTOS flight computer on a Teensy 4.1.",
+      summary: "The flight computer reads pressure and motion sensors. The ground station plots the data as it arrives so the team can review the flight and tune the rocket.",
       built: [
-        "Packed binary packets in C++ with sequence numbers and a CRC-16: a 41-byte state packet at 5 Hz and a 90-byte health packet at 1 Hz, over a 427.76 MHz LoRa link",
-        "Python ground station that reads the receiver over USB, decodes each packet once, logs everything to CSV and serves JSON over WebSocket and HTTP",
-        "PyQt5 dashboard with five tabs: flight graphs, raw sensors, estimator against barometer and GPS, a 3D trajectory with live attitude, and system health with link statistics and packet loss",
-        "Past-launch saving and CSV replay, so earlier flights can be reviewed and calibration checked",
-        "A simulated-flight mode and a host test that encodes with the firmware code and decodes with the Python module, to confirm both sides agree byte for byte"
+        "I wrote SPI drivers for the barometer and magnetometer and used gyro readings to track orientation with quaternions.",
+        "Rotating acceleration into a fixed reference frame let me estimate the flight path, vertical velocity and peak G-loads.",
+        "I used L1 test flight data to locate the highest point of the flight and identify sensor calibration errors."
       ],
-      stack: [
-        ["C++", "packet encoder on the flight computer"],
-        ["Python", "ground station and dashboard"],
-        ["PyQt5 + pyqtgraph", "live plots and tabs"],
-        ["PyOpenGL", "3D trajectory and attitude"],
-        ["WebSocket / HTTP", "JSON API from the ground station"],
-        ["LoRa (RFM95)", "radio link, 427.76 MHz"],
-        ["FreeRTOS on Teensy 4.1", "the flight computer it runs with"],
-        ["Arduino", "receiver bridge firmware"]
-      ],
+      stack: ["C++", "JavaScript", "Teensy 4.1", "SPI", "WebSockets"],
       links: [
         { text: "Dashboard on GitHub", href: "https://github.com/UPennRocketry/live-telemetry-dashboard-v2" },
         { text: "Flight computer and ground station on GitHub", href: "https://github.com/UPennRocketry/flightcomputer-v3-rtos" }
       ],
       demo: "telemetry", demoLabel: "A simulated flight sent through the real packet format",
-      demoNote: "The flight is invented. Each packet uses the same 41-byte layout and CRC-16 as the real system, crosses a lossy pretend radio, and is decoded and plotted here. The real dashboard is a desktop app."
+      demoNote: "The flight is invented. Each packet uses the same 41-byte layout and CRC-16 as the real system, crosses a lossy pretend radio, and is decoded and plotted here. The playback illustrates the packet format and runs independently of the live sensor stream."
     },
   ],
 
   /* The Path timeline, newest first. kind "work" entries appear under Experience, "school" under Education. */
   experience: [
     {
-      kind: "work", org: "Smart Twigs", role: "Software Engineering Intern", when: "May to November 2026", dates: "05/2026 – 11/2026",
+      kind: "work", org: "Smarttwigs", role: "Software Engineering Intern", when: "May 2026 to present", dates: "05/2026 – Present",
       points: [
-        "Built a zero-downtime migration of the platform's media storage to Cloudflare R2, with instant rollback and on-device resizing and compression to keep image traffic off the API server.",
+        "Built a zero-downtime migration of the platform's media storage to Cloudflare R2, with instant rollback and on-device resizing and compression.",
         "Shipped photo and video posting end to end on Cloudflare Stream: an additive database schema, a direct-upload backend with a signature-verified webhook, and adaptive HLS playback.",
         "Redesigned the authentication layer of a Laravel and React Native social platform, unifying users, organizations and brands into one identity model with membership-based role permissions and per-request re-verification on the JWT."
       ]
@@ -205,16 +199,16 @@ window.PORTFOLIO = {
       ]
     },
     {
-      kind: "school", org: "University of Pennsylvania", role: "BSE in Computer Science, Minor in Statistics and Data Science", when: "2025 to present", dates: "2025 – Present",
+      kind: "school", org: "University of Pennsylvania", role: "BSE in Computer Science, Minor in Statistics and Data Science",
       points: [
-        "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity.",
-        "Co-director of Penn Aerospace Club, President of Penn Undergraduate Women in AI, developer in Hack4Impact, Society of Women Engineers Advocacy Committee."
+        "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++.",
+        "Developer at Hack4Impact and member of Penn’s Society of Women Engineers Advocacy Committee."
       ]
     },
     {
       kind: "work", org: "New Jersey Institute of Technology", role: "Research Intern", when: "April 2024 to June 2025", dates: "04/2024 – 06/2025",
       points: [
-        "Designed data pipelines for preprocessing thousands of spatiotemporal mobility records to detect co-traveling entities, and optimized indexing and query strategies across large movement datasets.",
+        "Designed data pipelines for preprocessing thousands of spatiotemporal mobility records to detect co-traveling entities, and optimized indexing and query strategies to speed up similarity searches and reduce query latency.",
         "Mentored 5+ students on computational research methods and presented findings to 150+ scholars and faculty."
       ]
     },
@@ -228,7 +222,7 @@ window.PORTFOLIO = {
     education: [
       {
         title: "BSE in Computer Science, Minor in Statistics and Data Science",
-        org: "University of Pennsylvania", when: "2025 – Present",
+        org: "University of Pennsylvania",
         detail: "Relevant coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++. Part of Penn's Society of Women Engineers Advocacy Committee. Developer in Hack4Impact."
       },
       {

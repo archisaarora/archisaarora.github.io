@@ -353,25 +353,24 @@ body { background-image:url(../assets/paper.svg); }
     .hero { view-timeline:--cover; }
     .bough,.cover { animation:pass linear both; animation-timeline:--cover; animation-range:exit 0% exit 100%; }
     .cover { animation-name:recede; }
-    .band-head,.foot h2 { animation:arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 28%; }
-    @keyframes pass { to { transform:perspective(1000px) translateZ(350px) translateY(-9%) rotate(-6deg); } }
+    .painting,#path img { animation:arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 28%; }
+    @keyframes pass { to { transform:perspective(1000px) translateZ(125px) translateY(-3%) rotate(-2deg); } }
     @keyframes recede { to { transform:perspective(1000px) translateZ(-250px) rotateX(16deg); } }
-    @keyframes arrive { from { transform:perspective(900px) translateZ(-160px) rotateX(22deg); opacity:.4; } }
+    @keyframes arrive { from { transform:translateY(14px); filter:saturate(.25); opacity:.35; } }
   }
 }
-/* The foreground petal passes the reader as the cover leaves. */
+/* Reuse the loose petal from the original watercolor. */
 .loose {
-  position:absolute; left:65%; top:79%; width:clamp(36px,5vw,90px); aspect-ratio:1.3;
+  position:absolute; width:clamp(20px,3.1vw,60px); aspect-ratio:1.3;
   background:url(../assets/sakura.png) 42.6% 89.7% / 1400% auto no-repeat;
-  mix-blend-mode:multiply; pointer-events:none; transform:rotate(47deg);
+  pointer-events:none; mix-blend-mode:multiply; opacity:0;
 }
 @media (prefers-reduced-motion:no-preference) {
-  @supports (animation-timeline:view()) {
-    .loose { animation:float-by linear both; animation-timeline:--cover; animation-range:exit 0% exit 95%; }
-    @keyframes float-by {
-      55% { transform:translate(-18vw,2vh) rotate(145deg) scale(2); }
-      to { transform:translate(-30vw,12vh) rotate(270deg) scale(6); opacity:0; }
-    }
+  .deck-tab[aria-selected=true] .art { animation:lift .6s ease-out; }
+  @keyframes lift {
+    0% { translate:0 2px; rotate:0deg; }
+    45% { translate:0 -6px; rotate:-5deg; }
+    75% { translate:0 1px; rotate:2deg; }
   }
 }
 

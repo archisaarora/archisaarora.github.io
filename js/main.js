@@ -101,11 +101,11 @@
   show(0);
 
   // Keep every role and degree visible, with details available independently.
-  for (const [kind, title] of [["work", "Work experience"], ["school", "Education"]]) {
+  for (const [kind, title] of [["school", "Education"], ["work", "Work experience"]]) {
     const group = h("section.records", null, h("h3", {text:title}));
     D.experience.filter(x => x.kind === kind).forEach((x, i) => {
-      group.append(h("details.record", {open:kind === "work" && i === 0},
-        h("summary", null, h("small", {text:x.when}), h("strong", {text:x.org}),
+      group.append(h("details.record", {open:i === 0},
+        h("summary", null, x.when && h("small", {text:x.when}), h("strong", {text:x.org}),
           h("span", {text:x.role})),
         h("ul.built", null, x.points.map(text => h("li", {text})))));
     });
@@ -136,7 +136,7 @@
     rsec("Education", ...R.education.map((e) => rrow(e.title, e.org, e.when, h("p", { text: e.detail })))),
     rsec("Professional experience", ...D.experience.filter((x) => x.kind === "work").map((x) => rrow(x.org, x.role, x.dates, points(x.points)))),
     rsec("Leadership", ...R.leadership.map((l) => rrow(l.title, "", l.when, h("p", { text: l.detail })))),
-    rsec("Projects", ...D.projects.filter((p) => p.resume).map((p) => rrow(p.name, p.stack.map((t) => Array.isArray(t) ? t[0] : t).join(" | "), "", points(p.resumePoints || p.built)))),
+    rsec("Projects", ...D.projects.filter((p) => p.resume).map((p) => rrow(p.resumeName || p.name, p.resumeStack || p.stack.map((t) => Array.isArray(t) ? t[0] : t).join(" | "), "", points(p.resumePoints || p.built)))),
     rsec("Awards and certifications", h("ul.r-awards", null, R.awards.map(([a, b]) => h("li", null, h("strong", { text: a }), " ", b)))),
     rsec("Skills", h("dl.r-skills", null, D.skills.flatMap((g) => [h("dt", { text: g.group }), h("dd", { text: g.items.join(", ") })]))));
 

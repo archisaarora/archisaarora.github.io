@@ -37,7 +37,7 @@ if (!Site.reduced) {
     const box = (control || branch).getBoundingClientRect();
     const x = e.detail ? e.clientX : box.left + box.width/2;
     const y = e.detail ? e.clientY : box.top + box.height/2;
-    const count = blossom ? 16 : 1;
+    const count = blossom ? 7 : 1;
     for (let i=0; i<count; i++) {
       const fleck = document.createElement("i");
       fleck.className = blossom ? "fragment" : "pulse";
@@ -50,4 +50,34 @@ if (!Site.reduced) {
     }
     if (blossom) branch.animate([{rotate:"0deg"},{rotate:"-2deg"},{rotate:"1deg"},{rotate:"0deg"}],{duration:850,easing:"ease-out"});
   });
+}
+
+// Each petal starts on a flower and travels a different arc as the cover scrolls away.
+if (!Site.reduced) {
+  const hero = document.querySelector(".hero");
+  const branch = hero.querySelector(".bough");
+  const petals = [
+    [24, 14, -8, 35], [41, 38, 10, 44], [59, 51, -13, 39],
+    [69, 35, 14, 48], [14, 65, 7, 37], [80, 67, -9, 32]
+  ].map(([x, y, dx, dy], i) => {
+    const el = document.createElement("span");
+    el.className = "loose";
+    el.style.left = x + "%";
+    el.style.top = y + "%";
+    branch.append(el);
+    return {el, dx, dy, delay: (i % 3) * .035};
+  });
+  function scatter() {
+    const progress = window.scrollY / hero.offsetHeight;
+    if (!hero.offsetHeight || progress > 1) return;
+    petals.forEach(({el, dx, dy, delay}, i) => {
+      const t = Site.clamp((progress - delay) / .7);
+      const sway = Math.sin(t * Math.PI * 2) * (i % 2 ? 3 : -3);
+      el.style.opacity = .8 * Math.sin(Math.PI * t);
+      el.style.transform = `translate(${dx*t+sway}vw,${dy*t}vh) rotate(${i*61+dx*t*15}deg) scale(${.65+i*.08})`;
+    });
+  }
+  window.addEventListener("scroll", scatter, {passive:true});
+  window.addEventListener("resize", scatter);
+  scatter();
 }

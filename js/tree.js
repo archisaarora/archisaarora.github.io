@@ -161,7 +161,7 @@ if (!Site.reduced) {
     }
   }
   window.addEventListener("resize",floatPetals);
-  const scenes = document.querySelectorAll(".bough,.campus,.desk,.river");
+  const scenes = document.querySelectorAll(".bough,.campus,.desk,.river,.vines");
   let last = scrollY, speed = 0, offset = 0, frame = 0;
   floatPetals();
   function settle() {

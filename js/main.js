@@ -17,6 +17,7 @@
     h("a", { href: D.profile.linkedin, text: "LinkedIn", target: "_blank", rel: "noopener" }),
     h("a", { href: "mailto:" + D.profile.email, text: "Email" }));
 
+  let activeHighlight = 0;
   const note = h("div.hl-note", { id:"highlight-note", "aria-live":"polite", "aria-atomic":"true" });
   const highlights = H.highlights.map((item, i) => h("button.hl", {
     type:"button", "aria-label":item.big + " " + item.small, "aria-controls":note.id, onclick:() => selectHighlight(i)
@@ -25,6 +26,7 @@
   function selectHighlight(index) {
     if (highlights[index].getAttribute("aria-pressed") === "true") return;
     highlights.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    activeHighlight = index;
     const item = H.highlights[index];
     note.replaceChildren(h("div", null, h("p", {text:item.note}),
       h("a", { href:item.href, text:item.link })));
@@ -33,6 +35,35 @@
   selectHighlight(0);
 
   if (!reduced) {
+    const grid = $("highlights");
+    const toggle = h("button.hl-toggle", { type:"button", text:"Pause slideshow", "aria-controls":grid.id });
+    document.querySelector(".hl-hint").append(" ", toggle);
+    let paused = false, inView = false, reading = false, timer;
+
+    function scheduleHighlight() {
+      clearTimeout(timer);
+      const play = inView && !paused && !reading && !document.hidden && !grid.matches(":focus-within");
+      note.setAttribute("aria-live", play ? "off" : "polite");
+      if (play) timer = setTimeout(() => {
+        selectHighlight((activeHighlight + 1) % highlights.length);
+        scheduleHighlight();
+      }, 5000);
+    }
+
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      toggle.textContent = paused ? "Play slideshow" : "Pause slideshow";
+      scheduleHighlight();
+    });
+    grid.addEventListener("focusin", scheduleHighlight);
+    grid.addEventListener("focusout", () => queueMicrotask(scheduleHighlight));
+    grid.addEventListener("click", scheduleHighlight);
+    note.addEventListener("pointerover", e => {
+      if (e.pointerType === "mouse" && e.target.closest("a")) { reading = true; scheduleHighlight(); }
+    });
+    note.addEventListener("pointerout", () => { reading = false; scheduleHighlight(); });
+    document.addEventListener("visibilitychange", scheduleHighlight);
+
     // Share the flower stagger and keep the accessible labels at their final values.
     const counters = highlights.map((button, i) => {
       const label = H.highlights[i].big;
@@ -43,7 +74,9 @@
     let frame;
     const bloom = new IntersectionObserver(([entry]) => {
       const visible = entry.intersectionRatio >= .25;
-      $("highlights").classList.toggle("blooming", visible);
+      inView = visible;
+      scheduleHighlight();
+      grid.classList.toggle("blooming", visible);
       cancelAnimationFrame(frame);
       if (!visible) {
         counters.forEach(({el, label}) => el.textContent = label);

@@ -22,16 +22,14 @@ window.PORTFOLIO = {
       "Co-director of Penn Aerospace Club"
     ],
     highlights: [
-      { big: "180+", small: "members across the four build teams I co-direct" },
-      { big: "3rd", small: "Citadel & Citadel Securities trading challenge at Penn" },
-      { big: "Top 6", small: "a16z NYC Tech Week hackathon" },
-      { big: "200+", small: "students in the organization SwipeMeet was built for" }
-    ],
-    /* The three links under the highlights: leadership under the first, awards under the middle two, projects under the last. */
-    more: [
-      { text: "See more leadership", href: "#resume-leadership" },
-      { text: "See more awards", href: "#resume-awards" },
-      { text: "See more projects", href: "#work" }
+      { big: "180+", small: "Penn Aerospace members", href: "#resume-leadership", link: "Leadership",
+        note: "I co-direct four teams building rockets, aircraft, weather balloons and jet engines across 18 project groups." },
+      { big: "3rd", small: "Trading challenge", href: "#resume-awards", link: "Awards",
+        note: "I placed third in the Interactive Trading Challenge at Penn, hosted by Citadel and Citadel Securities." },
+      { big: "Top 6", small: "NYC Tech Week", href: "#resume-awards", link: "Awards",
+        note: "I was a finalist at the a16z NYC Tech Week hackathon with Lightning AI and The Sentience Company." },
+      { big: "200+", small: "Hack4Impact members", href: "#p-swipemeet", link: "Explore SwipeMeet",
+        note: "I built SwipeMeet for Penn’s Hack4Impact community. Students scheduled at least ten meals through the app." }
     ]
   },
 
@@ -75,7 +73,7 @@ window.PORTFOLIO = {
     },
     {
       id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Full-stack web app", resume: true,
-      hook: "Penn students used SwipeMeet to schedule more than ten meals through shared dining hall guest swipes.",
+      hook: "Penn students used SwipeMeet to schedule at least ten meals through shared dining hall guest swipes.",
       /* Bullets shown on the Resume tab. */
       resumeStack: "TypeScript | Next.js | React | PostgreSQL | Supabase",
       resumePoints: [

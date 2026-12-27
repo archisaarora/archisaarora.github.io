@@ -17,9 +17,18 @@
     h("a", { href: D.profile.linkedin, text: "LinkedIn", target: "_blank", rel: "noopener" }),
     h("a", { href: "mailto:" + D.profile.email, text: "Email" }));
 
-  /* Highlights: four numbers, with a "see more" link under each group. */
-  H.highlights.forEach((x, i) => $("highlights").append(h("div.hl.hl-" + i, null, h("b", { text: x.big }), h("span", { text: x.small }))));
-  H.more.forEach((m, i) => $("highlights").append(h("a.hl-more.hl-more-" + i, { href: m.href }, mark(), m.text)));
+  const note = h("div.hl-note", { id:"highlight-note", "aria-live":"polite", "aria-atomic":"true" });
+  const highlights = H.highlights.map((item, i) => h("button.hl", {
+    type:"button", "aria-controls":note.id, onclick:() => selectHighlight(i)
+  }, h("b", { text:item.big }), mark(), h("span", { text:item.small })));
+
+  function selectHighlight(index) {
+    highlights.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    const item = H.highlights[index];
+    note.replaceChildren(h("p", null, item.note, " ", h("a", { href:item.href, text:item.link })));
+  }
+  $("highlights").append(...highlights, note);
+  selectHighlight(0);
 
   /* ---------- Skills: plain boxes, sorted by type ---------- */
   D.skills.forEach((g) => $("skill-grid").append(h("div.skill-box", null, h("h3", { text: g.group }), h("ul.chips.chips-ink", null, g.items.map((t) => h("li", { text: t }))))));

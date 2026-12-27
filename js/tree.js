@@ -182,3 +182,16 @@ if (!Site.reduced) {
     if (!frame) frame = requestAnimationFrame(settle);
   }, {passive:true});
 }
+
+// The feathered leading edge reverses from its current position on a quick scroll.
+{
+  const growth = Site.reduced ? null : new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("growing", entry.intersectionRatio >= .45);
+    }
+  }, {rootMargin:"-68px 0px -6% 0px", threshold:.45});
+  document.querySelectorAll(".band-head h2, .foot h2").forEach(title => {
+    title.append(Site.h("span.tendril", {"aria-hidden":"true"}));
+    growth?.observe(title);
+  });
+}

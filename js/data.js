@@ -18,7 +18,7 @@ window.PORTFOLIO = {
     tagline: "I build software for fintech, defense and robotics, where innovation moves fastest and the problems are worth solving.",
     facts: [
       "Computer science + statistics at Penn",
-      "Software engineering intern at Smarttwigs, previously at Altheros Capital",
+      "Former intern at Smarttwigs and Altheros Capital",
       "Co-director of Penn Aerospace Club"
     ],
     highlights: [
@@ -182,7 +182,7 @@ window.PORTFOLIO = {
   /* The Path timeline, newest first. kind "work" entries appear under Experience, "school" under Education. */
   experience: [
     {
-      kind: "work", org: "Smarttwigs", role: "Software Engineering Intern", when: "May 2026 to present", dates: "05/2026 – Present",
+      kind: "work", org: "Smarttwigs", role: "Software Engineering Intern", when: "2026", dates: "2026",
       points: [
         "Built a zero-downtime migration of the platform's media storage to Cloudflare R2, with instant rollback and on-device resizing and compression.",
         "Shipped photo and video posting end to end on Cloudflare Stream: an additive database schema, a direct-upload backend with a signature-verified webhook, and adaptive HLS playback.",
@@ -202,7 +202,7 @@ window.PORTFOLIO = {
       kind: "school", org: "University of Pennsylvania", role: "BSE in Computer Science, Minor in Statistics and Data Science",
       points: [
         "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++.",
-        "Developer at Hack4Impact and member of Penn’s Society of Women Engineers Advocacy Committee."
+        "Penn SWE Advocacy Co-director and developer at Hack4Impact."
       ]
     },
     {
@@ -223,7 +223,7 @@ window.PORTFOLIO = {
       {
         title: "BSE in Computer Science, Minor in Statistics and Data Science",
         org: "University of Pennsylvania",
-        detail: "Relevant coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++. Part of Penn's Society of Women Engineers Advocacy Committee. Developer in Hack4Impact."
+        detail: "Relevant coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++. Penn SWE Advocacy Co-director. Developer in Hack4Impact."
       },
       {
         title: "Associate's in Mathematics",
@@ -237,8 +237,8 @@ window.PORTFOLIO = {
         detail: "Manage four build teams (rocket, aircraft, weather balloon and jet engines) and 18 project groups with 180+ members. Work with the university administration on funding, machining and building approval. Manage communications with large tech companies to create direct recruiting pipelines. Host organization meetings, events and club recruiting."
       },
       {
-        title: "President, Penn Undergraduate Women in AI", when: "05/2026 – Present",
-        detail: "Manage a coalition of Penn women interested in AI and its applications. Host events and talks with industry workers for professional development."
+        title: "Penn SWE Advocacy Co-director", when: "Spring 2027",
+        detail: "I’m planning a student survey on access to period products in the Engineering Quad and organizing practice sessions to prepare Penn Society of Women Engineers members for meetings with congressional offices."
       },
       {
         title: "Class President, Edison Academy Magnet School", when: "10/2022 – 06/2025",

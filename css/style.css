@@ -348,10 +348,10 @@ body { background-image:url(../assets/paper.svg); }
     .hero { view-timeline:--cover; }
     .bough,.cover { animation:pass linear both; animation-timeline:--cover; animation-range:exit 0% exit 100%; }
     .cover { animation-name:recede; }
-    .painting,#path img { animation:arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 28%; }
+    .painting,.campus { animation:arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 28%; }
     @keyframes pass { to { transform:perspective(1000px) translateZ(125px) translateY(-3%) rotate(-2deg); } }
     @keyframes recede { to { transform:perspective(1000px) translateZ(-250px) rotateX(16deg); } }
-    @keyframes arrive { from { transform:translateY(14px); filter:saturate(.25); opacity:.35; } }
+    @keyframes arrive { from { transform:translateY(28px) scale(.96); filter:saturate(.38); opacity:.5; } }
   }
 }
 /* Reuse the loose petal from the original watercolor. */
@@ -456,30 +456,56 @@ body { background-image:url(../assets/paper.svg); }
 .campus { position:relative; max-width:480px; margin:24px auto; }
 @media(min-width:900px) { .campus { max-width:none; } }
 @media(prefers-reduced-motion:no-preference) {
-  .campus::after,.river::before,.river::after {
+  .campus::before,.campus::after,.river::before,.river::after {
     content:""; position:absolute; inset:0; pointer-events:none;
   }
-  .campus::after {
+  .campus::before,.campus::after {
     background:url(../assets/campus.webp) center/100% 100%;
-    mask-image:radial-gradient(ellipse 48% 38% at 24% 15%,black 55%,transparent 96%);
+    mask-image:radial-gradient(ellipse 41% 36% at 24% 16%,black 63%,transparent 98%);
     transform-origin:8% 44%;
-    animation:canopy 6s ease-in-out infinite alternate;
+    animation:canopy 7s ease-in-out infinite;
+    rotate:var(--breeze,0deg);
+  }
+  .campus::before {
+    mask-image:radial-gradient(ellipse 21% 19% at 89% 43%,black 48%,transparent);
+    transform-origin:96% 62%;
+    animation-duration:5.7s;
+    animation-delay:-2s;
   }
   @keyframes canopy {
-    from { transform:rotate(-.42deg); }
-    to { transform:rotate(.65deg) translateX(.2%); }
+    0%,100% { transform:rotate(-1.25deg); }
+    34% { transform:rotate(1.7deg) translateX(.35%); }
+    59% { transform:rotate(-.35deg); }
+    76% { transform:rotate(.52deg); }
   }
   .river { position:relative; }
   .river::before,.river::after {
     background:inherit;
-    mask-image:repeating-linear-gradient(0deg, transparent 0 3px, black 5px 6px, transparent 9px),
-      radial-gradient(ellipse 40% 14% at 63% 70%,black 50%,transparent);
+    mask-image:repeating-linear-gradient(0deg, transparent 0 2px, black 4px 6px, transparent 10px),
+      radial-gradient(ellipse 43% 13% at 63% 68%,black 55%,transparent);
     mask-composite:intersect;
-    animation:ripple 3.8s ease-in-out infinite alternate;
+    animation:ripple 2.6s ease-in-out infinite alternate;
   }
-  .river::after { animation-duration:5.1s; animation-direction:alternate-reverse; mask-position:0 4px,center; }
-  @keyframes ripple { from { translate:-.55% 0; } to { translate:.55% .25%; } }
+  .river::after { animation-duration:3.7s; animation-direction:alternate-reverse; mask-position:0 5px,center; }
+  @keyframes ripple {
+    from { translate:-1.05% -.18%; filter:brightness(.98); }
+    to { translate:1.2% .38%; filter:brightness(1.08); }
+  }
+  .glint {
+    position:absolute; pointer-events:none; height:2px; border-radius:50%;
+    background:#fff5cf; box-shadow:0 0 3px #fff3cc;
+    animation:reflection 3.4s ease-in-out infinite;
+  }
+  @keyframes reflection {
+    0%,100% { opacity:0; transform:translateX(-35%) scaleX(.2); }
+    45% { opacity:.86; transform:translateX(12%) scaleX(1); }
+    75% { opacity:.25; transform:translateX(33%) scaleX(.6); }
+  }
+  .bough { rotate:var(--breeze,0deg); }
+  .desk { translate:0 var(--drift,0px); }
+  .river .glint { translate:var(--drift,0px) 0; }
 }
+@media(prefers-reduced-motion:reduce) { .glint { display:none; } }
 
 /* Interactive project pages */
 .sheet .demo, #sheet-slot-bert .demo { background:#fffbf4; color:#452e27; border:1px solid #decab9; border-radius:12px; }

@@ -81,3 +81,39 @@ if (!Site.reduced) {
   window.addEventListener("resize", scatter);
   scatter();
 }
+
+// Movement follows a swipe briefly and settles without shifting the text.
+if (!Site.reduced) {
+  const river = document.querySelector(".river");
+  const rand = Site.rng(28);
+  for (let i = 0; i < 21; i++) {
+    const shine = document.createElement("i");
+    shine.className = "glint";
+    const y = 60 + rand()*15;
+    const x = i < 10 ? 44 + rand()*18 : 35 + rand()*53;
+    Object.assign(shine.style, {
+      left:x+"%", top:y+"%", width:(1 + rand()*4)+"%",
+      animationDelay:-rand()*5+"s", animationDuration:(2.2 + rand()*2.6)+"s"
+    });
+    river.append(shine);
+  }
+
+  const scenes = document.querySelectorAll(".bough,.campus,.desk,.river");
+  let last = scrollY, speed = 0, offset = 0, frame = 0;
+  function settle() {
+    offset += (speed-offset)*.22;
+    speed *= .88;
+    const done = Math.abs(offset)+Math.abs(speed) < .01;
+    if (done) offset = speed = 0;
+    for (const scene of scenes) {
+      scene.style.setProperty("--breeze", (offset*.85)+"deg");
+      scene.style.setProperty("--drift", (offset*9)+"px");
+    }
+    frame = done ? 0 : requestAnimationFrame(settle);
+  }
+  window.addEventListener("scroll", () => {
+    speed = Site.clamp(speed + (scrollY-last)/110,-1,1);
+    last = scrollY;
+    if (!frame) frame = requestAnimationFrame(settle);
+  }, {passive:true});
+}

@@ -1,7 +1,7 @@
 /* Renders the page from js/data.js: hero, project deck, path timeline, skills,
    resume tab, and the scroll-linked motion. */
 (function () {
-  const { h, clamp, reduced } = Site;
+  const { h, reduced } = Site;
   const D = window.PORTFOLIO;
   const $ = (id) => document.getElementById(id);
   const PETAL = "M0-2 C-5-4 -6-9 -2.5-11 L0-9.6 L2.5-11 C6-9 5-4 0-2Z";
@@ -40,14 +40,14 @@
           h("p.sheet-hook", { text: p.hook || p.summary }),
           p.finding && h("p.finding", { text: p.finding })),
         h("div.sheet-meta", null,
-          h("ul.stack", null, p.stack.map((t) => Array.isArray(t) ? h("li", null, h("strong", { text: t[0] }), h("span", { text: t[1] })) : h("li", null, h("strong", { text: t })))),
           p.links.length ? h("p.sheet-links", null, p.links.map((l) => h("a.text-link", { href: l.href, text: l.text, target: "_blank", rel: "noopener" }))) : null,
           h("details.sheet-more", null, h("summary", { text: "How it works" }),
+          h("ul.stack", null, p.stack.map((t) => Array.isArray(t) ? h("li", null, h("strong", { text: t[0] }), h("span", { text: t[1] })) : h("li", null, h("strong", { text: t })))),
             h("p", { text: p.summary }), h("ul.built", null, p.built.map((b) => h("li", { text: b })))))),
       h("div.sheet-demo", null, frame));
     stage.append(el);
     const tab = h("button.deck-tab", { type: "button", role: "tab", id: "tab-" + p.id, "aria-controls": "sheet-" + p.id, "aria-selected": "false", tabindex: "-1", onclick: () => show(i, true) },
-      h("span.deck-tag", { text: p.tag }), h("span.deck-name", { text: p.name }));
+      h("span.art", {"aria-hidden":"true", style:"background-position:"+i*25+"% center"}), h("span.deck-tag", { text: p.tag }), h("span.deck-name", { text: p.name }));
     tabsEl.append(tab);
     return { p, el, tab, frame, demoStage, api: null };
   });
@@ -100,19 +100,17 @@
   }, { rootMargin: "200px 0px" }).observe(stage);
   show(0);
 
-  /* ---------- Path timeline: education first, then experience, each with its own growing branch ---------- */
-  const paths = [["school", "Education"], ["work", "Experience"]].map(([kind, title]) => {
-    const fill = h("i"), list = h("div.path", null, h("div.path-line", { "aria-hidden": "true" }, fill));
-    const stops = D.experience.filter((x) => x.kind === kind).map((x) => {
-      const el = h("div.path-stop", { "data-kind": kind }, h("span.path-node", { "aria-hidden": "true", html: flowerSvg() }),
-        h("div.path-when", null, h("p", { text: x.when })),
-        /* For school entries the degree is the headline and the school sits under it. */
-        h("div.path-body", null, h("h3", { text: kind === "school" ? x.role : x.org }), h("p.path-role", { text: kind === "school" ? x.org : x.role }), h("ul.built", null, x.points.map((t) => h("li", { text: t })))));
-      list.append(el); return el;
+  // Keep every role and degree visible, with details available independently.
+  for (const [kind, title] of [["work", "Work experience"], ["school", "Education"]]) {
+    const group = h("section.records", null, h("h3", {text:title}));
+    D.experience.filter(x => x.kind === kind).forEach((x, i) => {
+      group.append(h("details.record", {open:kind === "work" && i === 0},
+        h("summary", null, h("small", {text:x.when}), h("strong", {text:x.org}),
+          h("span", {text:x.role})),
+        h("ul.built", null, x.points.map(text => h("li", {text})))));
     });
-    $("path-groups").append(h("div.path-group", null, h("h3.path-title", { text: title }), list));
-    return { list, fill, stops };
-  });
+    $("path-groups").append(group);
+  }
 
   /* ---------- Contact ---------- */
   const out = (href, text) => h("a.text-link", { href, text, target: "_blank", rel: "noopener" });
@@ -170,14 +168,6 @@
     nav.classList.toggle("on-light", !atTop);
     resumeLink.toggleAttribute("aria-current", onResume);
     for (const s of sections) { const r = s.el.getBoundingClientRect(); s.link.toggleAttribute("aria-current", !onResume && r.top < vh * 0.5 && r.bottom > vh * 0.5); }
-    if (onResume) return;
-
-    /* Path: each branch grows with the scroll and each stop blooms when the branch reaches it. */
-    for (const p of paths) {
-      const pr = p.list.getBoundingClientRect(), reach = clamp((vh * 0.62 - pr.top) / pr.height);
-      p.fill.style.transform = `scaleY(${reduced ? 1 : reach.toFixed(4)})`;
-      for (const el of p.stops) el.classList.toggle("reached", reduced || el.offsetTop + 14 <= reach * pr.height);
-    }
   }
   let ticking = false;
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });

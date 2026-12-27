@@ -50,7 +50,7 @@ window.PORTFOLIO = {
      `wide: true` gives the demo the full width. `tag` is the short label on its tab. */
   projects: [
     {
-      id: "slot-bert", name: "Slot-BERT", tag: "Featured", resume: true,
+      id: "slot-bert", name: "Slot-BERT", tag: "Computer vision", resume: true,
       status: "Penn course research · NeurIPS format · Not peer reviewed",
       hook: "Can a learned model keep track of objects in a video better than K-means?",
       finding: "On 606 held-out synthetic MOVi-A videos, temporal K-means scored 34.2 mBO-V. The best learned model scored 26.4. Both benefited from remembering the previous frame.",

@@ -36,23 +36,53 @@
 
   if (!reduced) {
     const grid = $("highlights");
-    const toggle = h("button.hl-toggle", { type:"button", text:"Pause slideshow", "aria-controls":grid.id });
+    const toggle = h("button.hl-toggle", {
+      type:"button", "aria-controls":grid.id, "aria-label":"Pause slideshow", title:"Pause slideshow",
+      html:'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>'
+    });
     document.querySelector(".hl-hint").append(" ", toggle);
-    let paused = false, inView = false, reading = false, timer;
+
+    // The painted arc is also the clock, so pausing never loses elapsed time.
+    const ring = h("span.hl-ring", { "aria-hidden":"true", html:`
+      <svg viewBox="0 0 44 44" fill="none">
+        <defs>
+          <filter id="wet-edge" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence baseFrequency=".24" numOctaves="3" seed="8" result="grain"/>
+            <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.5"/>
+          </filter>
+        </defs>
+        <circle cx="22" cy="22" r="17" stroke="#bc5666" opacity=".22"/>
+        <g transform="rotate(-90 22 22)" stroke-dasharray="100 100" stroke-linecap="round" filter="url(#wet-edge)">
+          <circle cx="22" cy="22" r="17" pathLength="100" stroke="#de8589" stroke-width="4" opacity=".5"/>
+          <circle cx="22" cy="22.4" r="16.7" pathLength="100" stroke="#ab3a53" stroke-width="1.8"/>
+        </g>
+      </svg>` });
+    let paused = false, inView = false, reading = false, clock;
 
     function scheduleHighlight() {
-      clearTimeout(timer);
-      const play = inView && !paused && !reading && !document.hidden && !grid.matches(":focus-within");
+      const active = highlights[activeHighlight];
+      if (ring.parentNode !== active) {
+        clock?.cancel();
+        active.querySelector(".mark").before(ring);
+        clock = ring.querySelector("g").animate(
+          [{strokeDashoffset:"100"}, {strokeDashoffset:"0"}], {duration:5000, fill:"both"}
+        );
+        clock.onfinish = () => {
+          selectHighlight((activeHighlight + 1) % highlights.length);
+          scheduleHighlight();
+        };
+      }
+      const play = inView && !paused && !reading && !document.hidden && !grid.querySelector(":focus-visible");
       note.setAttribute("aria-live", play ? "off" : "polite");
-      if (play) timer = setTimeout(() => {
-        selectHighlight((activeHighlight + 1) % highlights.length);
-        scheduleHighlight();
-      }, 5000);
+      if (play) clock.play();
+      else clock.pause();
     }
 
     toggle.addEventListener("click", () => {
       paused = !paused;
-      toggle.textContent = paused ? "Play slideshow" : "Pause slideshow";
+      toggle.title = paused ? "Play slideshow" : "Pause slideshow";
+      toggle.setAttribute("aria-label", toggle.title);
+      toggle.querySelector("path").setAttribute("d", paused ? "M4 2v12l10-6z" : "M4 2h3v12H4zm5 0h3v12H9z");
       scheduleHighlight();
     });
     grid.addEventListener("focusin", scheduleHighlight);

@@ -41,7 +41,8 @@
         h("div.sheet-lead", null,
           h("p.status", null, mark(), p.status),
           h("h3", { text: p.name }),
-          h("p.sheet-hook", { text: p.hook || p.summary })),
+          h("p.sheet-hook", { text: p.hook || p.summary }),
+          p.finding && h("p.finding", { text: p.finding })),
         h("div.sheet-meta", null,
           h("ul.stack", null, p.stack.map((t) => Array.isArray(t) ? h("li", null, h("strong", { text: t[0] }), h("span", { text: t[1] })) : h("li", null, h("strong", { text: t })))),
           p.links.length ? h("p.sheet-links", null, p.links.map((l) => h("a.text-link", { href: l.href, text: l.text, target: "_blank", rel: "noopener" }))) : null,
@@ -183,16 +184,10 @@
     resumeLink.toggleAttribute("aria-current", onResume);
     for (const s of sections) { const r = s.el.getBoundingClientRect(); s.link.toggleAttribute("aria-current", !onResume && r.top < vh * 0.5 && r.bottom > vh * 0.5); }
     const max = document.documentElement.scrollHeight - vh;
-    dialFlower.setAttribute("transform", `rotate(${(max > 0 ? (y / max) * 720 : 0).toFixed(1)})`);
+    if (!reduced) dialFlower.setAttribute("transform", `rotate(${(max > 0 ? (y / max) * 720 : 0).toFixed(1)})`);
     $("dial").classList.toggle("on-dark", dark || (!onResume && y > $("contact").offsetTop - vh + 80));
     if (onResume) return;
 
-    /* Deck: the demo swings flat as the stage rises into view. */
-    const cur = sheets[current];
-    if (cur && !reduced) {
-      const r = cur.el.getBoundingClientRect(), t = clamp((vh - r.top) / (vh * 0.6)), k = 1 - t * t * (3 - 2 * t), a = cur.p.wide ? 0.4 : 1;
-      cur.frame.style.transform = k > 0.001 ? `perspective(1600px) rotateY(${(-24 * k * a).toFixed(2)}deg) rotateZ(${(2 * k * a).toFixed(2)}deg) translateX(${(60 * k).toFixed(1)}px)` : "";
-    }
     /* Path: each branch grows with the scroll and each stop blooms when the branch reaches it. */
     for (const p of paths) {
       const pr = p.list.getBoundingClientRect(), reach = clamp((vh * 0.62 - pr.top) / pr.height);

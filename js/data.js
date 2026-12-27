@@ -50,6 +50,30 @@ window.PORTFOLIO = {
      `wide: true` gives the demo the full width. `tag` is the short label on its tab. */
   projects: [
     {
+      id: "slot-bert", name: "Slot-BERT", tag: "Featured", resume: true,
+      status: "Penn course research · NeurIPS format · Not peer reviewed",
+      hook: "Can a learned model keep track of objects in a video better than K-means?",
+      finding: "On 606 held-out synthetic MOVi-A videos, temporal K-means scored 34.2 mBO-V. The best learned model scored 26.4. Both benefited from remembering the previous frame.",
+      summary: "We isolated Slot-BERT-inspired ideas in an ablation ladder. Each step added one change, with the same 1,024 patches per frame and the same number of segments across methods.",
+      built: [
+        "Carrying slots between frames added 23.8 points (95% CI 23.1–24.5). Masked prediction and a penalty for similar slots each lowered the score.",
+        "Temporal K-means simply starts each frame with the previous frame’s cluster centers. It needs no learned parameters.",
+        "We froze the evaluation protocol before downloading the test set and ran each method with three seeds. These results apply to synthetic scenes."
+      ],
+      resumePoints: [
+        "Rebuilt Slot-BERT-inspired video segmentation components in PyTorch and isolated their effects in a controlled ablation study.",
+        "Compared models on 606 held-out synthetic MOVi-A videos. Temporal K-means reached 34.2 mBO-V versus 26.4 for the best learned model."
+      ],
+      stack: ["Video segmentation", "PyTorch", "MOVi-A"],
+      links: [
+        { text: "Paper (PDF)", href: "https://raw.githubusercontent.com/archisaarora/slot-bert-video-segmentation/main/paper/slot-bert-vs-kmeans-video-object-segmentation.pdf" },
+        { text: "5-minute video", href: "https://youtu.be/MqnseM76ZJ8" },
+        { text: "Code & results", href: "https://github.com/archisaarora/slot-bert-video-segmentation" }
+      ],
+      demo: "slot-bert", demoLabel: "Reported results · 606 held-out synthetic MOVi-A videos",
+      demoNote: "Video-level mean best overlap (mBO-V) rewards accurate outlines and consistent object IDs across frames. Brackets show 95% confidence intervals."
+    },
+    {
       id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Full-stack web app", resume: true,
       hook: "Helps Penn students meet across grades over a dining-hall guest swipe.",
       /* Bullets shown on the Resume tab. */
@@ -159,32 +183,6 @@ window.PORTFOLIO = {
       demo: "telemetry", demoLabel: "A simulated flight sent through the real packet format",
       demoNote: "The flight is invented. Each packet uses the same 41-byte layout and CRC-16 as the real system, crosses a lossy pretend radio, and is decoded and plotted here. The real dashboard is a desktop app."
     },
-    {
-      id: "digidetect", name: "DigiDetect", tag: "Machine learning", status: "Machine learning", wide: true, resume: true,
-      hook: "Teaching a computer to read my handwriting, with a neural network I built from scratch.",
-      /* Bullets shown on the Resume tab. */
-      resumePoints: [
-        "Implemented a 13,000-parameter neural network from scratch in JavaScript (forward propagation, backpropagation, softmax cross-entropy, momentum SGD) with no ML framework",
-        "Reached 95% accuracy on 1,000 held-out MNIST digits after 2.4 seconds of in-browser training on 5,000 examples, with an option to train on the full 60,000-image dataset",
-        "Built an interactive site to train the model, compare hidden-layer sizes (32, 64, 128) and classify hand-drawn digits, backed by tests that check backpropagation against numerical gradients"
-      ],
-      summary: "I wanted to understand what actually happens inside a neural network instead of calling a library and getting a prediction back, so I built one: a multilayer perceptron that learns to recognize handwritten digits from 0 to 9.",
-      built: [
-        "Forward propagation, backpropagation and mini-batch gradient descent written by hand in JavaScript",
-        "Experiments with hidden-layer sizes of 32, 64 and 128 neurons",
-        "Trained on MNIST, tracking training loss and test accuracy as the model learns",
-        "A drawing pad to write your own digits and see what the model predicts"
-      ],
-      stack: [
-        ["JavaScript", "the network, written by hand"],
-        ["HTML / CSS", "training view and drawing pad"],
-        ["MNIST", "handwritten digit dataset"],
-        ["Node.js", "runs the tests"]
-      ],
-      links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/DigiDetect" }],
-      demo: "digidetect", demoLabel: "Training in your browser right now",
-      demoNote: "This panel uses the bundled sample of 6,000 MNIST digits at 14 by 14 pixels. The full project can also load all 70,000."
-    }
   ],
 
   /* The Path timeline, newest first. kind "work" entries appear under Experience, "school" under Education. */

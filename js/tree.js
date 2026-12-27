@@ -9,47 +9,55 @@
   window.Tree = function initTree(mount) {
     const rand = Site.rng(31);
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 600 640"); svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "A cherry tree in bloom, dropping petals");
-    const tips = [], wood = [], bloom = [];
-
-    function branch(x, y, ang, len, w, depth) {
-      const ex = x + Math.cos(ang) * len, ey = y - Math.sin(ang) * len;
-      const bend = (rand() - 0.5) * len * 0.5, mx = (x + ex) / 2 - Math.sin(ang) * bend, my = (y + ey) / 2 - Math.cos(ang) * bend;
-      wood.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke-width="${w.toFixed(1)}"/>`);
-      if (depth >= 2) cluster(ex, ey, depth >= 4 ? 9 : 5, depth >= 4 ? 40 : 26);
-      if (depth >= 4) { tips.push([ex, ey]); return; }
-      const kids = depth < 2 ? 3 : 2 + (rand() < 0.35 ? 1 : 0);
-      for (let k = 0; k < kids; k++) {
-        const spread = (k / (kids - 1) - 0.5) * (depth === 0 ? 1.5 : 1.25) + (rand() - 0.5) * 0.3;
-        branch(ex, ey, ang + spread, len * (0.68 + rand() * 0.14), Math.max(1.5, w * 0.6), depth + 1);
-      }
+    svg.setAttribute("viewBox", "0 0 600 640");
+    svg.setAttribute("preserveAspectRatio", "xMaxYMid meet");
+    svg.setAttribute("aria-hidden", "true");
+    // Branch tips double as starting points for the drifting petals.
+    const tips = [
+      [65,319,32], [127,306,53], [167,251,38], [211,312,28],
+      [224,176,34], [290,201,52], [320,116,38], [379,156,27],
+      [405,266,52], [469,221,35], [525,114,54], [577,65,27],
+      [225,466,40], [294,427,54], [350,470,30], [410,393,41],
+      [525,345,55], [568,267,27], [137,518,26]
+    ];
+    function bloom([x, y, size]) {
+      const petals = Array.from({length: 5}, (_, i) =>
+        `<path transform="rotate(${72*i + rand()*10}) scale(1 ${.82+rand()*.24})"
+          opacity="${.6+rand()*.4}" fill="url(#wash)" stroke="#c25c64" stroke-width=".45"
+          d="M0 3C-13-5 -39-41 -13-49Q-6-52 0-44Q10-56 20-44C34-28 9-3 0 3Z"/>`);
+      const stamens = Array.from({length: 14}, () => {
+        const end = 6 + rand()*13;
+        return `<g transform="rotate(${360*rand()})"><path d="M0 0Q3 -6 0 -${end}" fill="none" stroke="#63252c"/><ellipse cy="-${end}" rx="1.2" ry="1.9" fill="#572326"/></g>`;
+      });
+      return `<g transform="translate(${x} ${y}) rotate(${rand()*360}) scale(${size/50} ${size/58})" opacity="${.66+rand()*.34}">${petals.join("")}${stamens.join("")}</g>`;
     }
-    function cluster(cx, cy, n, r) {
-      for (let i = 0; i < n; i++) {
-        const a = rand() * 6.283, d = Math.sqrt(rand()) * r;
-        bloom.push(`<circle cx="${(cx + Math.cos(a) * d).toFixed(1)}" cy="${(cy + Math.sin(a) * d * 0.8).toFixed(1)}" r="${(8 + rand() * 15).toFixed(1)}" fill="${PINKS[Math.floor(rand() * PINKS.length)]}" opacity="${(0.72 + rand() * 0.26).toFixed(2)}"/>`);
-      }
-    }
-    branch(300, 604, Math.PI / 2 + 0.06, 150, 26, 0);
-
-    let fallen = "";
-    for (let i = 0; i < 46; i++) { const x = 300 + (rand() - 0.5) * 520 * Math.sqrt(rand()); fallen += `<ellipse cx="${x.toFixed(0)}" cy="${(606 + rand() * 16).toFixed(0)}" rx="${(4 + rand() * 5).toFixed(1)}" ry="2.4" fill="${PINKS[Math.floor(rand() * 5)]}" opacity="${(0.5 + rand() * 0.4).toFixed(2)}" transform="rotate(${(rand() * 40 - 20).toFixed(0)} ${x.toFixed(0)} 610)"/>`; }
-
     svg.innerHTML = `
-      <defs><linearGradient id="sun" x1="0" y1="0" x2="0.3" y2="1">
-        <stop class="sun-a" offset="0"/><stop class="sun-b" offset=".55"/><stop class="sun-c" offset="1"/></linearGradient></defs>
-      <circle class="tree-sun" cx="300" cy="300" r="262" fill="url(#sun)"/>
-      <ellipse class="tree-ground" cx="300" cy="612" rx="290" ry="13"/>
-      <g class="tree-sway"><g class="tree-wood">${wood.join("")}</g><g class="tree-bloom">${bloom.join("")}</g></g>
-      <g>${fallen}</g>`;
+      <defs>
+        <radialGradient id="wash" cy="95%" r="97%">
+          <stop stop-color="#94263f"/><stop offset=".32" stop-color="#de6276"/>
+          <stop offset=".85" stop-color="#f7c6bf"/><stop offset="1" stop-color="#e98e95"/>
+        </radialGradient>
+        <filter id="ink"><feTurbulence baseFrequency=".09" numOctaves="3" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+      <g filter="url(#ink)">
+        <g fill="#634335">
+          <path d="M750 474Q598 390 515 372L410 305L265 269L120 310L267 261L401 290L345 213L319 115L356 210L422 293L510 354L574 267L523 359Q662 397 750 444Z"/>
+          <path d="M551 375L415 375L298 421L135 517L298 430L419 384L551 387ZM418 300L491 186L584 53L486 209Z"/>
+        </g>
+        <path fill="none" stroke="#755444" stroke-width="3" d="M65 319L200 286L109 210M204 289L288 207L215 174M346 201L382 149L376 82M481 209L468 135M317 421L352 476M283 435L213 430L166 393M525 351L598 325M415 379L360 329"/>
+        ${tips.map(bloom).join("")}
+        ${[[109,210,-39],[376,82,18],[468,135,-20],[166,393,-49],[360,329,-62],[598,325,55]].map(([x,y,a]) =>
+          `<g transform="translate(${x} ${y}) rotate(${a})"><path fill="url(#wash)" d="M0 3Q-25-27 0-37Q21-29 0 3"/><path fill="#85734a" d="M0 6L-11-13L0-6L9-17Z"/></g>`).join("")}
+      </g>`;
     mount.append(svg);
 
     return {
       /* Branch tips in screen pixels, for spawning petals. */
       tips() {
         const r = svg.getBoundingClientRect(), s = Math.min(r.width / 600, r.height / 640);
-        const ox = r.left + (r.width - 600 * s) / 2, oy = r.top + (r.height - 640 * s) / 2;
+        const ox = r.left + (r.width - 600 * s), oy = r.top + (r.height - 640 * s) / 2;
         return { onScreen: r.bottom > 80 && r.top < window.innerHeight, points: tips.map(([x, y]) => [ox + x * s, oy + y * s]) };
       },
       rect() { return svg.getBoundingClientRect(); },
@@ -63,7 +71,7 @@
   window.Petals = function initPetals(canvas, tree) {
     if (reduced) { canvas.remove(); return; }
     const { fit } = Site, rand = Site.rng(7);
-    const count = window.innerWidth < 700 ? 16 : 32;
+    const count = window.innerWidth < 700 ? 4 : 8;
     const mouse = { x: 0, y: 0, on: false }, wind = { x: 0, y: 0 };
     let lastY = window.scrollY, lastT = 0;
 
@@ -106,7 +114,7 @@
       ctx.clearRect(0, 0, w, h);
       if (document.body.classList.contains("on-resume")) return;
       const dy = window.scrollY - lastY; lastY = window.scrollY;
-      const nearTree = tree.tips().onScreen, fade = nearTree ? 1 : 0.5;         /* quieter once you are reading the page */
+      const nearTree = tree.tips().onScreen, fade = nearTree ? 1 : 0;         /* quieter once you are reading the page */
       /* One wind for every petal: it points from the tree (or the middle of the screen) to the pointer,
          stronger the further away the pointer is, and it turns smoothly rather than snapping. */
       let tx = 0, ty = 0;

@@ -10,7 +10,7 @@ window.PORTFOLIO = {
     email: "archisaarora@gmail.com",
     github: "https://github.com/archisaarora",
     linkedin: "https://linkedin.com/in/archisaarora",
-    resumePdf: "assets/Archisa_Arora_Resume.pdf"
+    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=431e174"
   },
 
   /* The first screen. Keep these short: the projects below do the talking. */
@@ -50,6 +50,7 @@ window.PORTFOLIO = {
   projects: [
     {
       id: "slot-bert", name: "Slot-BERT", tag: "Computer vision", resume: true,
+      resumeName: "Slot-BERT Video Segmentation", resumeStack: "Python | PyTorch | Computer Vision",
       status: "Penn course research · NeurIPS format · Not peer reviewed",
       hook: "Can a learned model keep track of objects in a video better than K-means?",
       finding: "On 606 held-out synthetic MOVi-A videos, temporal K-means scored 34.2 mBO-V. The best learned model scored 26.4. Both benefited from remembering the previous frame.",
@@ -60,8 +61,8 @@ window.PORTFOLIO = {
         "We froze the evaluation protocol before downloading the test set and ran each method with three seeds. These results apply to synthetic scenes."
       ],
       resumePoints: [
-        "Rebuilt Slot-BERT-inspired video segmentation components in PyTorch and isolated their effects in a controlled ablation study.",
-        "Compared models on 606 held-out synthetic MOVi-A videos. Temporal K-means reached 34.2 mBO-V versus 26.4 for the best learned model."
+        "Built slot autoencoders and a PyTorch training loop to isolate the effect of memory across video frames.",
+        "Adding recurrence raised video segmentation scores from 2.6 to 26.4 mBO-V on 606 held-out MOVi-A videos."
       ],
       stack: ["Video segmentation", "PyTorch", "MOVi-A"],
       links: [
@@ -73,7 +74,7 @@ window.PORTFOLIO = {
       demoNote: "Video-level mean best overlap (mBO-V) rewards accurate outlines and consistent object IDs across frames."
     },
     {
-      id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Archived web app · Penn Hack4Impact", resume: true,
+      id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Archived web app · Penn Hack4Impact", resume: false,
       hook: "Penn students used SwipeMeet to schedule at least ten meals through shared dining hall guest swipes.",
       /* Bullets shown on the Resume tab. */
       resumeStack: "TypeScript | Next.js | React | PostgreSQL | Supabase",
@@ -108,9 +109,8 @@ window.PORTFOLIO = {
       /* Bullets shown on the Resume tab. */
       resumeStack: "Python | Flask | Firebase | UART serial | SMTP",
       resumePoints: [
-        "Engineered a hardware-based IoT security system on Raspberry Pi using Python, biometric fingerprint sensors and dual servo motors, achieving sub-500ms end-to-end authentication latency across MFA (email PIN + fingerprint)",
-        "Built a full-stack Flask/Firebase web application with role-based access control, an admin audit dashboard and 3-tier user management",
-        "Open-sourced on GitHub with reproducible hardware documentation"
+        "Built a Raspberry Pi lock that verifies an email PIN and fingerprint in under 500 ms and drives two servos.",
+        "Implemented three access levels and an audit dashboard in Flask and Firebase to track entry attempts."
       ],
       summary: "A two-factor door lock on a Raspberry Pi: an emailed one-time PIN, then a fingerprint scan, then a servo drives a rack-and-pinion bolt. Senior capstone built with Nandini Venkatesh.",
       built: [
@@ -127,8 +127,10 @@ window.PORTFOLIO = {
         ["Raspberry Pi", "runs the lock and drives the servos"]
       ],
       links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/SecureSafe" }],
-      video: "assets/securesafe/v1.mp4",
-      caption: "SecureSafe V1 · We enrolled a fingerprint and matched it against the saved print. In a separate test, we used a servo to open a cardboard door.",
+      videos: [
+        {label:"Lock mechanism", src:"assets/securesafe/gears.mp4", caption:"Two servo motors turn gears that slide the upper and lower locking bars."},
+        {label:"V1 prototype", src:"assets/securesafe/v1.mp4", caption:"SecureSafe V1 · We enrolled and matched a fingerprint, then tested the servo separately on a cardboard door."}
+      ],
     },
     {
       id: "cotraveler", name: "Co-traveler detection", tag: "Research", status: "NJIT · Data science research",
@@ -155,10 +157,8 @@ window.PORTFOLIO = {
       hook: "How high did the rocket fly, and which sensors could we trust?",
       finding: "For Penn’s 30-member IREC rocketry team, I built flight computer firmware and a live dashboard that streamed nine-axis inertial and barometric data at 10 Hz.",
       resumePoints: [
-        "Built flight computer firmware and a live ground-station dashboard for a 30-member IREC team, streaming nine-axis inertial and barometric data at 10 Hz.",
-        "Wrote register-level C++ SPI drivers for the barometer and magnetometer.",
-        "Used quaternion kinematics to track attitude and transformed acceleration into the world frame to estimate 3D trajectory, vertical velocity and peak G-loads.",
-        "Analyzed L1 test flight data to identify apogee and diagnose sensor calibration errors for the competition rocket."
+        "Streamed nine-axis motion and pressure data at 10 Hz from flight firmware to a dashboard for a 30-person team.",
+        "Wrote C++ SPI drivers for two sensors and used quaternion math to estimate 3D flight paths and peak G-loads."
       ],
       summary: "The flight computer reads pressure and motion sensors. The ground station plots the data as it arrives so the team can review the flight and tune the rocket.",
       built: [
@@ -190,6 +190,16 @@ window.PORTFOLIO = {
       stack:["Swift","macOS"], links:[{text:"Code and installation",href:"https://github.com/archisaarora/archisas-tools"}],
       screenshots: [
         ["home", "Launcher", "Archisa’s Tools arranged in an arc under the MacBook notch"],
+        ["nowPlaying", "Now playing", "Music playback controls for Apple Music and Spotify"],
+        ["notes", "Quick notes", "A scratchpad below the notch"],
+        ["keepAwake", "Keep awake", "Options for keeping the Mac awake"],
+        ["mirror", "Mirror", "Camera mirror with frame styles"],
+        ["timer", "Timer", "Pomodoro focus timer with break settings"],
+        ["clipboard", "Clipboard", "Searchable clipboard history"],
+        ["shelf", "Shelf", "Three spaces for temporarily storing files"],
+        ["textGrab", "Text grab", "Keyboard shortcut to capture text from a screen selection"],
+        ["convert-filled", "Convert", "File conversion options and output formats"],
+        ["pdfSign-filled", "PDF sign", "PDF page preview with signature tools"],
         ["colorPicker", "Color picker", "Color picker with HEX and RGB output options"],
         ["compress-done", "Compression", "Completed PDF compression with the file size reduction"],
         ["pdfMerge-filled", "PDF merge", "Two PDFs queued with a preview of the merged page order"]
@@ -202,18 +212,17 @@ window.PORTFOLIO = {
     {
       kind: "work", org: "Smarttwigs", role: "Software Engineering Intern", when: "2026", dates: "2026",
       points: [
-        "Built a zero-downtime migration of the platform's media storage to Cloudflare R2, with instant rollback and on-device resizing and compression.",
-        "Shipped photo and video posting end to end on Cloudflare Stream: an additive database schema, a direct-upload backend with a signature-verified webhook, and adaptive HLS playback.",
-        "Redesigned the authentication layer of a Laravel and React Native social platform, unifying users, organizations and brands into one identity model with membership-based role permissions and per-request re-verification on the JWT."
+        "Migrated media storage to Cloudflare R2 with zero downtime and instant rollback.",
+        "Shipped direct video uploads, signed webhook verification and adaptive HLS playback with Cloudflare Stream.",
+        "Unified user, organization and brand accounts with role-based permissions and per-request JWT checks."
       ]
     },
     {
       kind: "work", org: "Altheros Capital", role: "Backend Development Intern", when: "February to August 2026", dates: "02/2026 – 08/2026",
       points: [
-        "Architected a FastAPI backend with a pluggable AI provider gateway supporting hot-swappable LLM integrations and per-request token accounting, backed by PostgreSQL/SQLAlchemy models for prompt templates, variants, delivery logs and response tracking.",
-        "Built a prompt delivery engine with variant rotation, anti-repetition windowing and a multi-tier gateway fallback chain.",
-        "Rebuilt authentication into a full JWT access and refresh token lifecycle with rotation, server-side revocation and hashed persistence, replacing a legacy UUID-session model.",
-        "Standardized the REST API with global exception handlers and /v1 versioning, and wrote 127+ automated and smoke integration tests across auth, chat and prompt workflows."
+        "Built a FastAPI and PostgreSQL backend that switches LLM providers and tracks token usage per request.",
+        "Replaced UUID sessions with rotating JWT refresh tokens and server-side revocation.",
+        "Wrote 127+ automated tests for authentication, chat and prompt delivery across a versioned REST API."
       ]
     },
     {
@@ -226,8 +235,8 @@ window.PORTFOLIO = {
     {
       kind: "work", org: "New Jersey Institute of Technology", role: "Research Intern", when: "April 2024 to June 2025", dates: "04/2024 – 06/2025",
       points: [
-        "Designed data pipelines for preprocessing thousands of spatiotemporal mobility records to detect co-traveling entities, and optimized indexing and query strategies to speed up similarity searches and reduce query latency.",
-        "Mentored 5+ students on computational research methods and presented findings to 150+ scholars and faculty."
+        "Indexed thousands of time-stamped location records to detect shared travel routes and speed up similarity searches.",
+        "Mentored 5+ student researchers and presented findings to 150+ scholars and faculty."
       ]
     },
     {
@@ -241,7 +250,7 @@ window.PORTFOLIO = {
       {
         title: "BSE in Computer Science, Minor in Statistics and Data Science",
         org: "University of Pennsylvania",
-        detail: "Relevant coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++. Penn SWE Advocacy Co-director. Developer in Hack4Impact."
+        detail: "Coursework in Data Structures & Algorithms, Computer Systems, Applied Machine Learning and Probability."
       },
       {
         title: "Associate's in Mathematics",
@@ -252,15 +261,15 @@ window.PORTFOLIO = {
     leadership: [
       {
         title: "Co-director, Penn Aerospace Club", when: "05/2026 – Present",
-        detail: "Manage four build teams (rocket, aircraft, weather balloon and jet engines) and 18 project groups with 180+ members. Work with the university administration on funding, machining and building approval. Manage communications with large tech companies to create direct recruiting pipelines. Host organization meetings, events and club recruiting."
+        detail: "Lead 180+ members across four build teams and 18 project groups. Coordinate funding, facilities and recruiting."
       },
       {
-        title: "Penn SWE Advocacy Co-director", when: "Spring 2027",
-        detail: "I’m planning a student survey on access to period products in the Engineering Quad and organizing practice sessions to prepare Penn Society of Women Engineers members for meetings with congressional offices."
+        title: "Advocacy Co-director, Penn Society of Women Engineers (SWE)",
+        detail: "Advocate for women in engineering in meetings with congressional offices and host workshops at Penn Engineering."
       },
       {
         title: "Class President, Edison Academy Magnet School", when: "10/2022 – 06/2025",
-        detail: "Raised $6000+ in a 176-person school. Set the precedent of class trips and hosted 20+ events by coordinating with student committees and administration at the local and regional level. Voiced student concerns at district board meetings. Won the district's Principal's Association Award."
+        detail: "Raised $6,000+ and organized 20+ events for a school of 176 students."
       }
     ],
     awards: [

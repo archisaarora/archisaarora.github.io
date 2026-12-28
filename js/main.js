@@ -157,11 +157,25 @@
   const projectLinks = p => p.links.length ? h("p.sheet-links", null, p.links.map((l) => h("a.text-link", { href: l.href, text: l.text, target: "_blank", rel: "noopener" }))) : null;
 
   function projectMedia(p) {
-    if (p.video) {
-      return h("figure.project-media", null,
-        h("video", {src:p.video, poster:p.video.replace(".mp4", ".jpg"), controls:true,
-          playsinline:true, preload:"none", "aria-label":"SecureSafe V1 · Python code, fingerprint enrollment and matching, then a separate door test"}),
-        h("figcaption", null, p.caption, " ", h("a.text-link", {href:p.video, text:"Open video ↗", target:"_blank", rel:"noopener"})));
+    if (p.videos) {
+      const player = h("video", {controls:true, playsinline:true, preload:"none"});
+      const caption = h("span", {"aria-live":"polite"});
+      const link = h("a.text-link", {text:"Open video ↗", target:"_blank", rel:"noopener"});
+      const choices = p.videos.map(({label}, i) =>
+        h("button", {type:"button", text:label, onclick:() => choose(i)}));
+      function choose(i) {
+        const {label, src, caption:description} = p.videos[i];
+        if (player.getAttribute("src") === src) return;
+        player.pause();
+        player.poster = src.replace(".mp4", ".jpg");
+        player.src = link.href = src;
+        player.setAttribute("aria-label", p.name + " · " + label);
+        caption.textContent = description;
+        choices.forEach((button, k) => button.setAttribute("aria-pressed", String(i === k)));
+      }
+      choose(0);
+      return h("figure.project-media", null, h("div.media-options", null, choices), player,
+        h("figcaption", null, caption, " ", link));
     }
     if (!p.screenshots) return null;
     const image = h("img", {loading:"lazy"});
@@ -175,7 +189,7 @@
       buttons.forEach((button, k) => button.setAttribute("aria-pressed", String(i === k)));
     }
     select(0);
-    return h("figure.project-media", null, full, h("figcaption", null, buttons));
+    return h("figure.project-media", null, full, h("figcaption.media-options", null, buttons));
   }
 
   const featured = D.featured
@@ -370,7 +384,7 @@
   const R = D.resume;
   const rsec = (title, ...kids) => h("section.r-sec", { id: "resume-" + title.toLowerCase().split(" ")[0] }, h("h2", { text: title }), ...kids);
   const rrow = (title, sub, when, body) => h("div.r-row", null,
-    h("div.r-head", null, h("h3", null, title, sub ? h("span.r-sub", { text: ", " + sub }) : null), when ? h("span.r-when", { text: when }) : null), body);
+    h("div.r-head", null, h("h3", null, title, sub ? h("span.r-sub", { text: sub }) : null), when ? h("span.r-when", { text: when }) : null), body);
   const points = (list) => h("ul.built", null, list.map((t) => h("li", { text: t })));
   $("resume-body").append(
     h("header.r-top", null,
@@ -379,11 +393,12 @@
         h("a", { href: "mailto:" + D.profile.email, text: D.profile.email }),
         h("a", { href: D.profile.linkedin, text: "linkedin.com/in/archisaarora", target: "_blank", rel: "noopener" }),
         h("a", { href: D.profile.github, text: "github.com/archisaarora", target: "_blank", rel: "noopener" })),
-      h("a.button", { href: D.profile.resumePdf, target: "_blank", rel: "noopener", text: "Open the PDF" })),
+      h("a.button", { href: D.profile.resumePdf, target: "_blank", rel: "noopener", text: "Open the PDF" }),
+      h("a.button", { href:D.profile.resumePdf, download:"Archisa_Arora_Resume.pdf", text:"Download PDF" })),
     rsec("Education", ...R.education.map((e) => rrow(e.title, e.org, e.when, h("p", { text: e.detail })))),
     rsec("Professional experience", ...D.experience.filter((x) => x.kind === "work").map((x) => rrow(x.org, x.role, x.dates, points(x.points)))),
-    rsec("Leadership", ...R.leadership.map((l) => rrow(l.title, "", l.when, h("p", { text: l.detail })))),
     rsec("Projects", ...D.projects.filter((p) => p.resume).map((p) => rrow(p.resumeName || p.name, p.resumeStack || p.stack.map((t) => Array.isArray(t) ? t[0] : t).join(" | "), "", points(p.resumePoints || p.built)))),
+    rsec("Leadership", ...R.leadership.map((l) => rrow(l.title, "", l.when, h("p", { text: l.detail })))),
     rsec("Awards and certifications", h("ul.r-awards", null, R.awards.map(([a, b]) => h("li", null, h("strong", { text: a }), " ", b)))),
     rsec("Skills", h("dl.r-skills", null, D.skills.flatMap((g) => [h("dt", { text: g.group }), h("dd", { text: g.items.join(", ") })]))));
 

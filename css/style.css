@@ -320,8 +320,6 @@ body { background-image:url(../assets/paper.svg); }
 
 .bio { font:500 clamp(24px,3vw,42px)/1.2 var(--serif); max-width:32em; }
 .hero-facts { margin-bottom:60px; }
-.pulse,.fragment { position:fixed; z-index:50; width:16px; height:16px; margin:-8px; pointer-events:none; border-radius:50%; border:1px solid #b84b61; }
-.fragment { background:#ec96a6; border:none; border-radius:100% 5%; width:10px; }
 
 /* Project index and rotating title strip */
 #work { border-block:1px solid var(--rule); }
@@ -676,4 +674,27 @@ body { background-image:url(../assets/paper.svg); }
   html, .bough, .replay, .digit-demo > canvas {
     cursor:url("../assets/paintbrush.svg") 2 30, auto;
   }
+}
+
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  body :is(a[href],button:enabled:not(.deck-tab),summary), .bough:active, .cover:active, .deck-tabs:not(.dragging) .deck-tab {
+    cursor:url("../assets/blossom-cursor.svg") 13 13, pointer;
+  }
+}
+.ink-halo,.ink-stroke,.click-petal {
+  position:fixed; z-index:50; pointer-events:none; top:0; left:0; opacity:0;
+}
+/* Lighten just the darker ink. The paper is already lighter than the wash. */
+.ink-halo {
+  width:144px; height:144px; margin:-72px; mix-blend-mode:lighten;
+  background:radial-gradient(circle,#b73559e0 10%,#af315891 44%,transparent 70%);
+  transition:opacity .28s;
+}
+.ink-stroke {
+  height:19px; margin-top:-9px; transform-origin:left center; mix-blend-mode:multiply;
+  background:radial-gradient(ellipse at 48% 57%,#dd718590 12%,#ed97a060 46%,transparent 71%);
+}
+.click-petal {
+  width:15px; height:12px; margin:-6px; mix-blend-mode:multiply;
+  background:url(../assets/sakura.png) 42.6% 89.7% / 1400% auto no-repeat;
 }

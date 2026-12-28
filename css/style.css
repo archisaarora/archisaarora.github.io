@@ -810,11 +810,11 @@ body { background-image:url(../assets/paper.svg); }
   .work-hint { font-size:15px; }
 }
 
-.video-stage.annotated {
+.video-stage {
   position:relative; width:100%; max-width:560px; margin:auto; aspect-ratio:5/4;
   background:var(--paper) url(../assets/paper.svg); border-radius:10px; overflow:hidden;
 }
-.annotated video { position:absolute; inset:0; height:100%; background:transparent; }
+.video-stage video { position:absolute; inset:0; height:100%; background:transparent; }
 .mechanism-notes { position:absolute; inset:0; pointer-events:none; }
 .mechanism-notes svg { display:block; width:100%; height:100%; }
 .mechanism-notes text { font:italic 600 12px var(--serif); fill:var(--wine); }

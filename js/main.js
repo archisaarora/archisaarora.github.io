@@ -214,17 +214,18 @@
       const player = h("video", {controls:true, playsinline:true, preload:"none"});
       const notes = mechanismNotes(player);
       const stage = h("div.video-stage", null, player, notes);
-      const caption = h("span", {"aria-live":"polite"});
+      const caption = h("span");
+      let currentClip = 0;
       const link = h("a.text-link", {text:"Open video ↗", target:"_blank", rel:"noopener"});
       const choices = p.videos.map(({label}, i) =>
         h("button", {type:"button", text:label, onclick:() => choose(i)}));
       function choose(i) {
         const {label, src, caption:description} = p.videos[i];
         if (player.getAttribute("src") === src) return;
+        currentClip = i;
         const active = player.isConnected;
         player.pause();
         notes.hidden = !p.videos[i].mechanism;
-        stage.classList.toggle("annotated", !notes.hidden);
         player.poster = src.replace(".mp4", ".jpg");
         player.src = link.href = src;
         player.setAttribute("aria-label", p.name + " · " + label);
@@ -232,6 +233,19 @@
         if (active) playClip(player);
         choices.forEach((button, k) => button.setAttribute("aria-pressed", String(i === k)));
       }
+      player.addEventListener("ended", async () => {
+        const next = (currentClip + 1) % p.videos.length;
+        if (!reduced) {
+          await stage.animate([{opacity:1}, {opacity:0}], 180).finished;
+        }
+        // A manual selection, replay or project change takes precedence.
+        if (!player.ended || player.closest("[hidden]")) return;
+        choose(next);
+        if (!reduced) {
+          stage.animate([{opacity:0}, {opacity:1}], 260);
+          caption.parentElement.animate([{opacity:0}, {opacity:1}], 260);
+        }
+      });
       choose(0);
       return h("figure.project-media", null, h("div.media-options", null, choices), stage,
         h("figcaption", null, caption, " ", link));

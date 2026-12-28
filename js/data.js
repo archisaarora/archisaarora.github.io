@@ -124,7 +124,7 @@ window.PORTFOLIO = {
       links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/SecureSafe" }],
       videos: [
         {label:"Lock mechanism", mechanism:true, src:"assets/securesafe/gears.mp4", caption:"After the email PIN and fingerprint match, two pinion gears slide the toothed bars (racks) to unlock the door. A four-bar linkage swings it open. After a short delay, the lock re-engages automatically."},
-        {label:"V1 prototype", src:"assets/securesafe/v1.mp4", caption:"SecureSafe V1 · We enrolled and matched a fingerprint, then tested the servo separately on a cardboard door."}
+        {label:"V1 prototype", src:"assets/securesafe/v1.mp4", caption:"SecureSafe V1 · With the PIN and fingerprint checks in place, we tested different ways to swing the door open. We had to account for how the weight was distributed and where the motors and electronics would fit."}
       ],
     },
     {

@@ -110,23 +110,28 @@ if (!Site.reduced) {
     });
   }
 
-  // The overlapping passes share a single timeline. Reverse it in place
-  // when a scene leaves so a change of direction never restarts the wash.
+  // Once a wash starts, let it finish even if the visitor scrolls away.
   const washes = new WeakMap();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      const wash = washes.get(entry.target);
-      if (entry.intersectionRatio >= .38 && wash.playbackRate < 0) wash.reverse();
-      else if (entry.intersectionRatio < .22 && wash.playbackRate > 0) wash.reverse();
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      observer.unobserve(el);
+      const wash = washes.get(el);
+      wash.onfinish = () => {
+        wash.cancel();
+        for (const key of ["mask-image","mask-repeat","mask-size"]) el.style.removeProperty(key);
+        washes.delete(el);
+      };
+      wash.play();
     }
-  }, {threshold:[0,.22,.38], rootMargin:"-68px 0px -3% 0px"});
+  }, {rootMargin:"-68px 0px -12% 0px"});
 
   if (CSS.supports("mask-image","linear-gradient(black,transparent)")) {
     document.querySelectorAll(".campus,.painting,.panorama").forEach(el=>{
       const wash = Site.watercolor(el);
       wash.pause();
       wash.currentTime = 0;
-      wash.playbackRate = -1;
       washes.set(el,wash);
       observer.observe(el);
     });

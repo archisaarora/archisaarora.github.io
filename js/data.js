@@ -15,12 +15,7 @@ window.PORTFOLIO = {
 
   /* The first screen. Keep these short: the projects below do the talking. */
   hero: {
-    tagline: "I build software for fintech, defense and robotics, where innovation moves fastest and the problems are worth solving.",
-    facts: [
-      "Computer science + statistics at Penn",
-      "Former intern at Smarttwigs and Altheros Capital",
-      "Co-director of Penn Aerospace Club"
-    ],
+    tagline: "At Smarttwigs, I moved media storage to Cloudflare without downtime. At Altheros Capital, I built a gateway that switches between AI providers.",
     highlights: [
       { big: "180+", small: "Penn Aerospace members", href: "#resume-leadership", link: "View leadership roles",
         note: "I co-direct four teams building rockets, aircraft, weather balloons and jet engines across 18 project groups." },
@@ -37,7 +32,7 @@ window.PORTFOLIO = {
   skills: [
     { group: "Languages", items: ["TypeScript", "Python", "Java", "C++", "JavaScript", "SQL"] },
     { group: "Frameworks", items: ["Next.js", "React", "React Native", "FastAPI", "Flask", "Laravel", "PyQt5"] },
-    { group: "Databases and data", items: ["PostgreSQL", "Supabase", "SQLAlchemy", "Firebase", "pandas", "scikit-learn"] },
+    { group: "Databases and data", items: ["PostgreSQL", "Supabase", "SQLAlchemy", "Firebase", "pandas", "PyTorch", "scikit-learn"] },
     { group: "DevOps and cloud", items: ["Cloudflare R2", "Cloudflare Stream", "AWS EC2"] },
     { group: "Security and APIs", items: ["JWT auth", "Row-level security", "REST API design", "Webhooks", "WebSockets"] },
     { group: "Testing", items: ["Vitest", "Playwright", "PGlite"] },
@@ -51,8 +46,8 @@ window.PORTFOLIO = {
     {
       id: "slot-bert", name: "Slot-BERT", tag: "Computer vision", resume: true,
       resumeName: "Slot-BERT Video Segmentation", resumeStack: "Python | PyTorch | Computer Vision",
-      status: "Penn course research · NeurIPS format · Not peer reviewed",
-      hook: "Can a learned model keep track of objects in a video better than K-means?",
+      status: "Penn course research · Not peer reviewed",
+      hook: "On 606 synthetic videos, temporal K-means tracked objects better than our best neural model.",
       finding: "On 606 held-out synthetic MOVi-A videos, temporal K-means scored 34.2 mBO-V. The best learned model scored 26.4. Both benefited from remembering the previous frame.",
       summary: "We isolated Slot-BERT-inspired ideas in an ablation ladder. Each step added one change, with the same 1,024 patches per frame and the same number of segments across methods.",
       built: [
@@ -134,7 +129,7 @@ window.PORTFOLIO = {
     },
     {
       id: "cotraveler", name: "Co-traveler detection", tag: "Research", status: "NJIT · Data science research",
-      hook: "Which people are traveling together, and which just cross paths?",
+      hook: "I analyzed location records to distinguish shared routes from chance crossings.",
       summary: "Finding people who move together in spatiotemporal location data, from a research internship in NJIT's data science department with Professor David Bader.",
       built: [
         "Pipelines that preprocess thousands of location records into per-entity paths",
@@ -154,7 +149,7 @@ window.PORTFOLIO = {
       id: "telemetry", name: "Rocket telemetry", tag: "Aerospace software", status: "Aerospace software, Penn rocketry team", wide: true, resume: true,
       resumeName: "Rocket Live Telemetry Dashboard",
       resumeStack: "C++ | JavaScript | Teensy 4.1 | SPI | WebSockets",
-      hook: "How high did the rocket fly, and which sensors could we trust?",
+      hook: "I built flight firmware and a live dashboard that streamed sensor readings at 10 Hz for Penn’s 30-person rocketry team.",
       finding: "For Penn’s 30-member IREC rocketry team, I built flight computer firmware and a live dashboard that streamed nine-axis inertial and barometric data at 10 Hz.",
       resumePoints: [
         "Built flight firmware and a live dashboard streaming nine-axis motion and pressure data at 10 Hz for a team of 30.",
@@ -175,7 +170,7 @@ window.PORTFOLIO = {
     },
     {
       id:"digidetect", name:"DigiDetect", tag:"Machine learning", status:"Neural network · Python and NumPy",
-      hook:"How does a sketch turn into a number?",
+      hook:"Draw a digit to see how my neural network reads handwriting.",
       summary:"I built a handwritten digit classifier from scratch, including the forward pass, backpropagation and gradient checks.",
       built:["Compared hidden layers of 32, 64 and 128 neurons.", "Connected a drawing canvas to the Python model through a JSON API."],
       stack:["NumPy","Python","JavaScript"], links:[{text:"Code on GitHub",href:"https://github.com/archisaarora/DigiDetect"}],
@@ -184,7 +179,7 @@ window.PORTFOLIO = {
     },
     {
       id:"tools", name:"Archisa’s Tools", tag:"macOS", status:"Native Swift app · 13 utilities",
-      hook:"What if the MacBook notch could hold the tools I reach for every day?",
+      hook:"I built 13 native Mac utilities into the notch. Pick a tool to see it in action.",
       summary:"I built a native launcher for tasks like grabbing text, sampling colors and compressing files, all on the Mac.",
       built:["Added a global shortcut to open the launcher.", "Grouped screen and file tools into secondary arcs."],
       stack:["Swift","macOS"], links:[{text:"Code and installation",href:"https://github.com/archisaarora/archisas-tools"}],

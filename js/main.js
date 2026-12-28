@@ -11,7 +11,6 @@
   /* ---------- Hero: name, one line, a few facts, the tree ---------- */
   const H = D.hero;
   $("hero-tag").textContent = H.tagline;
-  H.facts.forEach((f) => $("hero-facts").append(h("li", null, mark(), f)));
   $("hero-links").append(
     h("a", { href:D.profile.resumePdf, download:"Archisa_Arora_Resume.pdf", text:"Download résumé" }),
     h("a", { href: D.profile.github, text: "GitHub", target: "_blank", rel: "noopener" }),
@@ -130,8 +129,16 @@
     bloom.observe($("highlights"));
   }
 
-  /* ---------- Skills: plain boxes, sorted by type ---------- */
-  D.skills.forEach((g) => $("skill-grid").append(h("div.skill-box", null, h("h3", { text: g.group }), h("ul.chips.chips-ink", null, g.items.map((t) => h("li", { text: t }))))));
+  // The résumé keeps the full inventory of tools.
+  for (const [group, items] of [
+    ["Languages", D.skills.find(g => g.group === "Languages").items],
+    ["Web & infrastructure", ["React", "FastAPI", "PostgreSQL", "Cloudflare"]],
+    ["Machine learning & hardware", ["PyTorch", "scikit-learn", "Raspberry Pi", "Teensy"]]
+  ]) {
+    $("skill-grid").append(h("div.skill-box", null, h("h3", {text:group}),
+      h("p", {text:items.join(", ")})));
+  }
+  $("skill-grid").append(h("a.text-link", {href:"#resume-skills", text:"See all technical skills →"}));
 
   /* ---------- Project deck ---------- */
   const tabsEl = $("deck-tabs"), stage = $("deck-stage");
@@ -154,7 +161,6 @@
     return art;
   }
   // Pre-carousel data files have projects but no featured list.
-  const projectLinks = p => p.links.length ? h("p.sheet-links", null, p.links.map((l) => h("a.text-link", { href: l.href, text: l.text, target: "_blank", rel: "noopener" }))) : null;
 
   function projectMedia(p) {
     if (p.videos) {
@@ -198,8 +204,7 @@
   const workNav = $("work-nav"), toggle = $("build-toggle"), index = $("build-index");
   const buildUrl = p => "build.html?project=" + p.id;
   const buildLink = p => h("a.build-link", {href:buildUrl(p), "aria-label":"Inside the build for " + p.name + " — architecture, files and engineering decisions"},
-    h("span", null, mark(), "Inside the build →"),
-    h("small", {text:"Explore the architecture, source files and engineering decisions."}));
+    h("span", null, mark(), "Inside the build →"));
   for (const p of [...featured, ...D.projects.filter(p => !featured.includes(p))]) {
     index.append(h("a", {href:buildUrl(p)}, p.name, h("small", {text:p.tag})));
   }
@@ -225,11 +230,9 @@
         h("div.sheet-lead", null,
           h("p.status", null, mark(), p.status),
           h("h3", { text: p.name }),
-          h("p.sheet-hook", { text: p.hook || p.summary }),
-          p.finding && h("p.finding", { text: p.finding })),
-        h("div.sheet-meta", null,
-          projectLinks(p),
-          buildLink(p))),
+          h("p.sheet-hook", { text: p.hook || p.summary })),
+        h("div.sheet-meta", null, buildLink(p),
+          p.links.length ? h("a.text-link", {href:p.links[0].href, text:p.links[0].text, target:"_blank", rel:"noopener"}) : null)),
       frame ? h("div.sheet-demo", null, frame) : null);
     stage.append(el);
     const tab = h("button.deck-tab", { type: "button", role: "tab", id: "tab-" + p.id, "aria-controls": "sheet-" + p.id, "aria-selected": "false", tabindex: "-1", onclick: () => show(i, true) },
@@ -248,9 +251,9 @@
   }
   const stopDemo = (s) => s.api && s.api.stop && s.api.stop();
   D.projects.filter(p => !featured.includes(p)).forEach(p => {
-    $("more-builds").append(h("article.more-project", {id:"p-" + p.id}, artwork(p),
-      h("div", null, h("small", {text:p.status}), h("h4", {text:p.name}), h("p", {text:p.hook}), projectLinks(p),
-        buildLink(p))));
+    $("more-builds").append(h("a.more-project", {id:"p-" + p.id, href:buildUrl(p)}, artwork(p),
+      h("div", null, h("h4", {text:p.name}), h("p", {text:p.hook})),
+      h("span", {text:"Inside the build →"})));
   });
   let deckVisible = false;
 
@@ -387,8 +390,8 @@
   // Keep every role and degree visible, with details available independently.
   for (const [kind, title] of [["school", "Education"], ["work", "Work experience"]]) {
     const group = h("section.records", null, h("h3", {text:title}));
-    D.experience.filter(x => x.kind === kind).forEach((x, i) => {
-      group.append(h("details.record", {open:i === 0},
+    D.experience.filter(x => x.kind === kind).forEach(x => {
+      group.append(h("details.record", null,
         h("summary", null, x.when && h("small", {text:x.when}), h("strong", {text:x.org}),
           h("span", {text:x.role})),
         h("ul.built", null, x.points.map(text => h("li", {text})))));

@@ -10,7 +10,7 @@ window.PORTFOLIO = {
     email: "archisaarora@gmail.com",
     github: "https://github.com/archisaarora",
     linkedin: "https://linkedin.com/in/archisaarora",
-    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=386004b"
+    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=04f4a11"
   },
 
   /* The first screen. Keep these short: the projects below do the talking. */
@@ -61,8 +61,8 @@ window.PORTFOLIO = {
         "We froze the evaluation protocol before downloading the test set and ran each method with three seeds. These results apply to synthetic scenes."
       ],
       resumePoints: [
-        "Built slot autoencoders and a PyTorch training loop to isolate the effect of memory across video frames.",
-        "Adding recurrence raised video segmentation scores from 2.6 to 26.4 mBO-V on 606 held-out MOVi-A videos."
+        "Implemented two slot autoencoders and a PyTorch training loop for a seven-stage video segmentation study.",
+        "Carrying slots across frames raised the score from 2.6 to 26.4 mBO-V on 606 held-out MOVi-A videos."
       ],
       stack: ["Video segmentation", "PyTorch", "MOVi-A"],
       links: [
@@ -109,8 +109,8 @@ window.PORTFOLIO = {
       /* Bullets shown on the Resume tab. */
       resumeStack: "Python | Flask | Firebase | UART serial | SMTP",
       resumePoints: [
-        "Built a Raspberry Pi lock that verifies an email PIN and fingerprint in under 500 ms and drives two servos.",
-        "Implemented three access levels and an audit dashboard in Flask and Firebase to track entry attempts."
+        "Built a dual-servo Raspberry Pi lock with two-factor authentication in under 500 ms via email PIN and fingerprint.",
+        "Developed a Flask and Firebase admin dashboard to enforce three access levels and audit entry attempts."
       ],
       summary: "A two-factor door lock on a Raspberry Pi: an emailed one-time PIN, then a fingerprint scan, then a servo drives a rack-and-pinion bolt. Senior capstone built with Nandini Venkatesh.",
       built: [
@@ -157,8 +157,8 @@ window.PORTFOLIO = {
       hook: "How high did the rocket fly, and which sensors could we trust?",
       finding: "For Penn’s 30-member IREC rocketry team, I built flight computer firmware and a live dashboard that streamed nine-axis inertial and barometric data at 10 Hz.",
       resumePoints: [
-        "Streamed nine-axis motion and pressure data at 10 Hz from flight firmware to a dashboard for a 30-person team.",
-        "Wrote C++ SPI drivers for two sensors and used quaternion math to estimate 3D flight paths and peak G-loads."
+        "Built flight firmware and a live dashboard streaming nine-axis motion and pressure data at 10 Hz for a team of 30.",
+        "Wrote register-level C++ SPI drivers and used quaternion kinematics to estimate 3D trajectories and peak G-loads."
       ],
       summary: "The flight computer reads pressure and motion sensors. The ground station plots the data as it arrives so the team can review the flight and tune the rocket.",
       built: [
@@ -210,32 +210,32 @@ window.PORTFOLIO = {
   /* The Path timeline, newest first. kind "work" entries appear under Experience, "school" under Education. */
   experience: [
     {
-      kind: "work", org: "Smarttwigs", role: "Software Engineering Intern", when: "2026", dates: "2026",
+      kind: "work", org: "Smarttwigs", role: "Software Engineering Intern", when: "May to November 2026", dates: "May 2026 – Nov 2026",
       points: [
-        "Migrated media storage to Cloudflare R2 with zero downtime and instant rollback.",
+        "Migrated media storage to Cloudflare R2 without downtime and built an instant rollback path.",
         "Shipped direct video uploads, signed webhook verification and adaptive HLS playback with Cloudflare Stream.",
-        "Unified user, organization and brand accounts with role-based permissions and per-request JWT checks."
+        "Unified three account types under one access model with role-based permissions and per-request JWT validation."
       ]
     },
     {
-      kind: "work", org: "Altheros Capital", role: "Backend Development Intern", when: "February to August 2026", dates: "02/2026 – 08/2026",
+      kind: "work", org: "Altheros Capital", role: "Backend Development Intern", when: "February to August 2026", dates: "Feb 2026 – Aug 2026",
       points: [
-        "Built a FastAPI and PostgreSQL backend that switches LLM providers and tracks token usage per request.",
-        "Replaced UUID sessions with rotating JWT refresh tokens and server-side revocation.",
+        "Built a FastAPI gateway with automatic LLM provider failover and per-request token tracking in PostgreSQL.",
+        "Replaced UUID sessions with JWT authentication, refresh token rotation and server-side revocation.",
         "Wrote 127+ automated tests for authentication, chat and prompt delivery across a versioned REST API."
       ]
     },
     {
-      kind: "school", org: "University of Pennsylvania", role: "BSE in Computer Science, Minor in Statistics and Data Science",
+      kind: "school", org: "University of Pennsylvania", when: "2025 to present", dates: "2025 – Present", role: "BSE in Computer Science, Minor in Statistics and Data Science",
       points: [
         "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++.",
         "Penn SWE Advocacy Co-director and developer at Hack4Impact."
       ]
     },
     {
-      kind: "work", org: "New Jersey Institute of Technology", role: "Research Intern", when: "April 2024 to June 2025", dates: "04/2024 – 06/2025",
+      kind: "work", org: "New Jersey Institute of Technology", role: "Research Intern", when: "April 2024 to June 2025", dates: "Apr 2024 – Jun 2025",
       points: [
-        "Indexed thousands of time-stamped location records to detect shared travel routes and speed up similarity searches.",
+        "Optimized similarity searches across thousands of time-stamped location records to detect shared travel routes.",
         "Mentored 5+ student researchers and presented findings to 150+ scholars and faculty."
       ]
     },
@@ -249,7 +249,7 @@ window.PORTFOLIO = {
     education: [
       {
         title: "BSE in Computer Science, Minor in Statistics and Data Science",
-        org: "University of Pennsylvania",
+        org: "University of Pennsylvania", when: "2025 – Present",
         detail: "Coursework in Data Structures & Algorithms, Computer Systems, Applied Machine Learning and Probability."
       },
       {
@@ -260,12 +260,12 @@ window.PORTFOLIO = {
     ],
     leadership: [
       {
-        title: "Co-director, Penn Aerospace Club", when: "05/2026 – Present",
+        title: "Co-director, Penn Aerospace Club", when: "May 2026 – Present",
         detail: "Lead 180+ members across four build teams and 18 project groups. Coordinate funding, facilities and recruiting."
       },
       {
         title: "Advocacy Co-director, Penn Society of Women Engineers (SWE)",
-        detail: "Advocate for women in engineering in meetings with congressional offices and host workshops at Penn Engineering."
+        detail: "Represent Penn SWE in meetings with congressional offices and lead advocacy workshops at Penn Engineering."
       },
       {
         title: "Class President, Edison Academy Magnet School", when: "10/2022 – 06/2025",
@@ -276,7 +276,7 @@ window.PORTFOLIO = {
       ["Startup Internship Award", "University of Pennsylvania Venture Lab"],
       ["3rd Place, Interactive Trading Challenge at UPenn", "Citadel & Citadel Securities"],
       ["Finalist (Top 6), a16z NYC Tech Week Hackathon", "with Lightning AI and The Sentience Company"],
-      ["National Merit Scholar", "$2,500 scholarship, perfect score of 1520/1520."],
+      ["National Merit Scholar", "$2,500 scholarship · PSAT 1520/1520"],
       ["10th Place National, Partnership with Business Project", "Future Business Leaders of America (FBLA)"],
       ["AWS EC2 Basics Certification", "Amazon Web Services"]
     ]

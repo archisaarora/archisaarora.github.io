@@ -251,18 +251,62 @@
         h("figcaption", null, caption, " ", link));
     }
     if (!p.screenshots) return null;
-    const image = h("img", {loading:"lazy"});
-    const full = h("a", {target:"_blank", rel:"noopener"}, image);
+    const full = h("a.tool-preview", {target:"_blank", rel:"noopener"});
+    let current = 0, paused = reduced, visible = false, timer, request = 0;
+    const toggle = h("button.tool-play", {type:"button", onclick:() => setPaused(!paused),
+      html:'<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path/></svg>'});
     const buttons = p.screenshots.map(([, label], i) =>
-      h("button", {type:"button", text:label, onclick:() => select(i)}));
-    function select(i) {
-      const [file, , alt] = p.screenshots[i];
-      image.alt = alt;
-      full.href = image.src = "assets/tools/" + file + ".png";
-      buttons.forEach((button, k) => button.setAttribute("aria-pressed", String(i === k)));
+      h("button", {type:"button", text:label, onclick:() => {
+        setPaused(true);
+        select(i);
+      }}));
+
+    function schedule() {
+      clearTimeout(timer);
+      if (visible && !paused && !document.hidden) {
+        timer = setTimeout(() => select((current + 1) % buttons.length), 4000);
+      }
     }
+    function setPaused(value) {
+      paused = value;
+      if (paused) request++;
+      toggle.title = paused ? "Play tool slideshow" : "Pause tool slideshow";
+      toggle.setAttribute("aria-label", toggle.title);
+      toggle.querySelector("path").setAttribute("d", paused ? "M4 2v12l10-6z" : "M4 2h3v12H4zm5 0h3v12H9z");
+      schedule();
+    }
+    async function select(i) {
+      const ticket = ++request;
+      const [file, , alt] = p.screenshots[i];
+      const next = h("img", {src:"assets/tools/" + file + ".png", alt});
+      const previous = full.lastElementChild;
+      if (previous) {
+        // Keep the current screenshot visible until its replacement is ready.
+        try { await next.decode(); }
+        catch { if (ticket === request) schedule(); return; }
+        if (ticket !== request) return;
+        previous.setAttribute("aria-hidden", "true");
+      }
+      current = i;
+      full.href = next.src;
+      full.append(next);
+      buttons.forEach((button, k) => button.setAttribute("aria-pressed", String(i === k)));
+      if (previous) {
+        if (reduced) previous.remove();
+        else next.animate([{opacity:0}, {opacity:1}], 350).onfinish = () => previous.remove();
+      }
+      schedule();
+    }
+    full.addEventListener("click", () => setPaused(true));
+    document.addEventListener("visibilitychange", schedule);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      schedule();
+    }, {threshold:.25}).observe(full);
     select(0);
-    return h("figure.project-media", null, full, h("figcaption.media-options", null, buttons));
+    setPaused(paused);
+    return h("figure.project-media", null, h("div.tool-stage", null, full, toggle),
+      h("figcaption.media-options", null, buttons));
   }
 
   const featured = D.featured

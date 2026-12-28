@@ -821,3 +821,13 @@ body { background-image:url(../assets/paper.svg); }
 .mechanism-notes path { fill:none; stroke:var(--cherry); stroke-width:.8; filter:drop-shadow(0 0 1px white); }
 .mechanism-notes circle { fill:var(--cherry); stroke:var(--paper); stroke-width:1; }
 .mechanism-notes g { transition:opacity .14s ease; }
+
+.tool-stage { position:relative; }
+.tool-preview { display:grid; aspect-ratio:1000/714; }
+.tool-preview img { grid-area:1/1; }
+.tool-play {
+  position:absolute; bottom:10px; right:10px; display:grid; place-items:center;
+  width:36px; height:36px; border-radius:50%; color:var(--cherry);
+  background:var(--paper) url(../assets/paper.svg); border:1px solid var(--rule);
+}
+.tool-play:hover { color:var(--paper); background:var(--cherry); }

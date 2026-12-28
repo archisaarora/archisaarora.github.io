@@ -127,8 +127,8 @@ window.PORTFOLIO = {
         ["Raspberry Pi", "runs the lock and drives the servos"]
       ],
       links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/SecureSafe" }],
-      video: "assets/securesafe/servo.mp4",
-      caption: "Early prototype · We tested the servo on a cardboard door. Watch the arm rotate and release the latch.",
+      video: "assets/securesafe/v1.mp4",
+      caption: "SecureSafe V1 · We enrolled a fingerprint and matched it against the saved print. In a separate test, we used a servo to open a cardboard door.",
     },
     {
       id: "cotraveler", name: "Co-traveler detection", tag: "Research", status: "NJIT · Data science research",

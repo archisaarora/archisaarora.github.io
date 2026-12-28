@@ -160,7 +160,7 @@
     if (p.video) {
       return h("figure.project-media", null,
         h("video", {src:p.video, poster:p.video.replace(".mp4", ".jpg"), controls:true,
-          playsinline:true, preload:"none", "aria-label":"SecureSafe prototype door opening"}),
+          playsinline:true, preload:"none", "aria-label":"SecureSafe V1 · Python code, fingerprint enrollment and matching, then a separate door test"}),
         h("figcaption", null, p.caption, " ", h("a.text-link", {href:p.video, text:"Open video ↗", target:"_blank", rel:"noopener"})));
     }
     if (!p.screenshots) return null;

@@ -10,7 +10,7 @@ window.PORTFOLIO = {
     email: "archisaarora@gmail.com",
     github: "https://github.com/archisaarora",
     linkedin: "https://linkedin.com/in/archisaarora",
-    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=431e174"
+    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=386004b"
   },
 
   /* The first screen. Keep these short: the projects below do the talking. */
@@ -276,7 +276,7 @@ window.PORTFOLIO = {
       ["Startup Internship Award", "University of Pennsylvania Venture Lab"],
       ["3rd Place, Interactive Trading Challenge at UPenn", "Citadel & Citadel Securities"],
       ["Finalist (Top 6), a16z NYC Tech Week Hackathon", "with Lightning AI and The Sentience Company"],
-      ["National Merit Scholar", "1 of 2,500 scholars to win the $2,500 award out of 1.5 million applicants. Perfect score of 1520/1520."],
+      ["National Merit Scholar", "$2,500 scholarship, perfect score of 1520/1520."],
       ["10th Place National, Partnership with Business Project", "Future Business Leaders of America (FBLA)"],
       ["AWS EC2 Basics Certification", "Amazon Web Services"]
     ]

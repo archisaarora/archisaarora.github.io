@@ -698,3 +698,10 @@ body { background-image:url(../assets/paper.svg); }
   width:15px; height:12px; margin:-6px; mix-blend-mode:multiply;
   background:url(../assets/sakura.png) 42.6% 89.7% / 1400% auto no-repeat;
 }
+
+.project-media { margin:0 auto; max-width:640px; text-align:center; }
+.project-media img, .project-media video { display:block; width:100%; margin:auto; border-radius:8px; }
+.project-media video { max-width:380px; aspect-ratio:1; }
+.project-media figcaption { margin:12px auto 0; max-width:48ch; color:var(--wine-deep); line-height:1.55; }
+.project-media button { padding:9px; color:var(--wine); font:inherit; }
+.project-media button[aria-pressed=true], .project-media button:hover { color:var(--cherry); text-decoration:underline; text-underline-offset:5px; }

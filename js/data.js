@@ -73,7 +73,7 @@ window.PORTFOLIO = {
       demoNote: "Video-level mean best overlap (mBO-V) rewards accurate outlines and consistent object IDs across frames."
     },
     {
-      id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Archived web app · Local demo", resume: true,
+      id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Archived web app · Penn Hack4Impact", resume: true,
       hook: "Penn students used SwipeMeet to schedule at least ten meals through shared dining hall guest swipes.",
       /* Bullets shown on the Resume tab. */
       resumeStack: "TypeScript | Next.js | React | PostgreSQL | Supabase",
@@ -100,11 +100,10 @@ window.PORTFOLIO = {
         ["Playwright", "end-to-end tests"]
       ],
       links: [],
-      demo: "swipemeet", demoLabel: "Plan a Penn dining hall meetup",
-      demoNote: "Local simulation with fictional students. You play both sides. No request is sent."
+
     },
     {
-      id: "securesafe", name: "SecureSafe", tag: "Hardware", status: "Hardware project, explained step by step", resume: true,
+      id: "securesafe", name: "SecureSafe", tag: "Hardware", status: "Senior project · Raspberry Pi", resume: true,
       hook: "A Raspberry Pi door lock checks an email PIN and a fingerprint in under half a second.",
       /* Bullets shown on the Resume tab. */
       resumeStack: "Python | Flask | Firebase | UART serial | SMTP",
@@ -128,11 +127,11 @@ window.PORTFOLIO = {
         ["Raspberry Pi", "runs the lock and drives the servos"]
       ],
       links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/SecureSafe" }],
-      demo: "securesafe", demoLabel: "Two-factor entry · Hardware simulation",
-      demoNote: "The servo turns a gear that retracts the bolt. No email or biometric data leaves this page."
+      video: "assets/securesafe/servo.mp4",
+      caption: "Early prototype · We tested the servo on a cardboard door. Watch the arm rotate and release the latch.",
     },
     {
-      id: "cotraveler", name: "Co-traveler detection", tag: "Research", status: "Research, shown on synthetic data",
+      id: "cotraveler", name: "Co-traveler detection", tag: "Research", status: "NJIT · Data science research",
       hook: "Which people are traveling together, and which just cross paths?",
       summary: "Finding people who move together in spatiotemporal location data, from a research internship in NJIT's data science department with Professor David Bader.",
       built: [
@@ -147,8 +146,7 @@ window.PORTFOLIO = {
         ["NetworkX", "co-travel graph"]
       ],
       links: [{ text: "Code on GitHub", href: "https://github.com/archisaarora/Archisa-Cotraveler-Algorithm" }],
-      demo: "cotraveler", demoLabel: "Pair detection · 80 simulated walkers",
-      demoNote: "The research data isn't public, so the walkers are simulated with a few hidden groups. Precision and recall are computed against that ground truth."
+
     },
     {
       id: "telemetry", name: "Rocket telemetry", tag: "Aerospace software", status: "Aerospace software, Penn rocketry team", wide: true, resume: true,
@@ -173,8 +171,7 @@ window.PORTFOLIO = {
         { text: "Dashboard on GitHub", href: "https://github.com/UPennRocketry/live-telemetry-dashboard-v2" },
         { text: "Flight computer and ground station on GitHub", href: "https://github.com/UPennRocketry/flightcomputer-v3-rtos" }
       ],
-      demo: "telemetry", demoLabel: "Flight replay · Simulated radio link",
-      demoNote: "Simulated flight data passes through the 41-byte packet format. The receiver checks CRC-16 and rejects corrupted packets."
+
     },
     {
       id:"digidetect", name:"DigiDetect", tag:"Machine learning", status:"Neural network · Python and NumPy",
@@ -191,8 +188,12 @@ window.PORTFOLIO = {
       summary:"I built a native launcher for tasks like grabbing text, sampling colors and compressing files, all on the Mac.",
       built:["Added a global shortcut to open the launcher.", "Grouped screen and file tools into secondary arcs."],
       stack:["Swift","macOS"], links:[{text:"Code and installation",href:"https://github.com/archisaarora/archisas-tools"}],
-      demo:"tools", demoLabel:"Color picker · Browser preview",
-      demoNote:"Select a color in the painting, then copy its hex code. The native app can sample anywhere on your screen."
+      screenshots: [
+        ["home", "Launcher", "Archisa’s Tools arranged in an arc under the MacBook notch"],
+        ["colorPicker", "Color picker", "Color picker with HEX and RGB output options"],
+        ["compress-done", "Compression", "Completed PDF compression with the file size reduction"],
+        ["pdfMerge-filled", "PDF merge", "Two PDFs queued with a preview of the merged page order"]
+      ],
     },
   ],
 

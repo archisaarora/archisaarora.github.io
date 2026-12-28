@@ -35,7 +35,7 @@ const builds = {
     branches:[
       ["Group","create_paths()","What counts as a path?","Each identifier maps to a list of latitude, longitude and time tuples. Grouping first makes it possible to compare two people’s observations across a trip."],
       ["Index","build_kdtree()","How can a search narrow the field?","A KDTree indexes coordinates for nearby-point queries. The published pair comparison still loops over pairs, so the index alone does not eliminate that scaling cost."],
-      ["Compare","find_overlapping_paths()","Is one crossing enough?","The published function intersects sets of recorded tuples and defaults to two shared observations. Exact matching can miss slightly offset readings. The homepage demo lets you explore a different, adjustable proximity rule."],
+      ["Compare","find_overlapping_paths()","Is one crossing enough?","The published function intersects sets of recorded tuples and defaults to two shared observations. Exact matching can miss slightly offset readings."],
       ["Review","visualize_network()","How do you inspect the pairs?","NetworkX represents travelers as nodes and candidate matches as edges. A cluster can suggest a shared route, but location overlap alone cannot establish why people traveled together."]
     ]
   },

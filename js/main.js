@@ -154,12 +154,36 @@
     return art;
   }
   // Pre-carousel data files have projects but no featured list.
+  const projectLinks = p => p.links.length ? h("p.sheet-links", null, p.links.map((l) => h("a.text-link", { href: l.href, text: l.text, target: "_blank", rel: "noopener" }))) : null;
+
+  function projectMedia(p) {
+    if (p.video) {
+      return h("figure.project-media", null,
+        h("video", {src:p.video, poster:p.video.replace(".mp4", ".jpg"), controls:true,
+          playsinline:true, preload:"none", "aria-label":"SecureSafe prototype door opening"}),
+        h("figcaption", null, p.caption, " ", h("a.text-link", {href:p.video, text:"Open video ↗", target:"_blank", rel:"noopener"})));
+    }
+    if (!p.screenshots) return null;
+    const image = h("img", {loading:"lazy"});
+    const full = h("a", {target:"_blank", rel:"noopener"}, image);
+    const buttons = p.screenshots.map(([, label], i) =>
+      h("button", {type:"button", text:label, onclick:() => select(i)}));
+    function select(i) {
+      const [file, , alt] = p.screenshots[i];
+      image.alt = alt;
+      full.href = image.src = "assets/tools/" + file + ".png";
+      buttons.forEach((button, k) => button.setAttribute("aria-pressed", String(i === k)));
+    }
+    select(0);
+    return h("figure.project-media", null, full, h("figcaption", null, buttons));
+  }
+
   const featured = D.featured
     ? D.featured.map(id => D.projects.find(p => p.id === id)).filter(Boolean)
     : D.projects.slice(0, 5);
   const sheets = featured.map((p, i) => {
-    const {frame, demoStage} = demoFrame(p);
-    const el = h("article.sheet" + (p.wide ? ".wide" : ""), { id: "sheet-" + p.id, role: "tabpanel", "aria-labelledby": "tab-" + p.id, hidden: true },
+    const {frame, demoStage} = p.demo ? demoFrame(p) : {frame: projectMedia(p)};
+    const el = h("article.sheet" + (p.wide || !frame ? ".wide" : ""), { id: "sheet-" + p.id, role: "tabpanel", "aria-labelledby": "tab-" + p.id, hidden: true },
       h("div.sheet-text", null,
         h("div.sheet-lead", null,
           h("p.status", null, mark(), p.status),
@@ -167,9 +191,9 @@
           h("p.sheet-hook", { text: p.hook || p.summary }),
           p.finding && h("p.finding", { text: p.finding })),
         h("div.sheet-meta", null,
-          p.links.length ? h("p.sheet-links", null, p.links.map((l) => h("a.text-link", { href: l.href, text: l.text, target: "_blank", rel: "noopener" }))) : null,
+          projectLinks(p),
           h("a.build-link", { href:"build.html?project=" + p.id, text:"Inside the build →" }))),
-      h("div.sheet-demo", null, frame));
+      frame ? h("div.sheet-demo", null, frame) : null);
     stage.append(el);
     const tab = h("button.deck-tab", { type: "button", role: "tab", id: "tab-" + p.id, "aria-controls": "sheet-" + p.id, "aria-selected": "false", tabindex: "-1", onclick: () => show(i, true) },
       artwork(p), h("span.deck-tag", { text: p.tag }), h("span.deck-name", { text: p.name }));
@@ -177,6 +201,7 @@
     return { p, el, tab, frame, demoStage, api: null };
   });
   function startDemo(s) {
+    if (!s.demoStage) return;
     if (!s.api) {
       const mount = Site.getDemo(s.p.demo);
       try { s.api = mount ? mount(s.demoStage) : {}; }
@@ -186,15 +211,9 @@
   }
   const stopDemo = (s) => s.api && s.api.stop && s.api.stop();
   D.projects.filter(p => !featured.includes(p)).forEach(p => {
-    const demo = {p, ...demoFrame(p)};
-    const preview = h("details.sheet", null, h("summary", {text:"Try the demo"}), demo.frame);
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) startDemo(demo);
-      else stopDemo(demo);
-    }).observe(demo.frame);
     $("more-builds").append(h("article.more-project", {id:"p-" + p.id}, artwork(p),
-      h("div", null, h("small", {text:p.status}), h("h4", {text:p.name}), h("p", {text:p.hook}),
-        h("a.build-link", {href:"build.html?project=" + p.id, text:"Inside the build →"})), preview));
+      h("div", null, h("small", {text:p.status}), h("h4", {text:p.name}), h("p", {text:p.hook}), projectLinks(p),
+        h("a.build-link", {href:"build.html?project=" + p.id, text:"Inside the build →"}))));
   });
   let deckVisible = false;
 
@@ -204,7 +223,7 @@
     const prev = sheets[current], next = sheets[i], dir = current < 0 ? 0 : ((i - current + sheets.length) % sheets.length <= sheets.length / 2 ? 1 : -1);
     current = i;
     sheets.forEach((s, k) => { s.tab.setAttribute("aria-selected", String(k === i)); s.tab.tabIndex = k === i ? 0 : -1; });
-    if (prev) { stopDemo(prev); prev.el.hidden = true; prev.el.classList.remove("enter-fwd", "enter-back"); }
+    if (prev) { prev.el.querySelector("video")?.pause(); stopDemo(prev); prev.el.hidden = true; prev.el.classList.remove("enter-fwd", "enter-back"); }
     next.el.hidden = false;
     if (dir && !reduced) { void next.el.offsetWidth; next.el.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
     if (deckVisible) startDemo(next);

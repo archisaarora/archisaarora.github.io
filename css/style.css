@@ -809,3 +809,15 @@ body { background-image:url(../assets/paper.svg); }
   .more-project > span { grid-column:2; }
   .work-hint { font-size:15px; }
 }
+
+.video-stage.annotated {
+  position:relative; width:100%; max-width:560px; margin:auto; aspect-ratio:5/4;
+  background:var(--paper) url(../assets/paper.svg); border-radius:10px; overflow:hidden;
+}
+.annotated video { position:absolute; inset:0; height:100%; background:transparent; }
+.mechanism-notes { position:absolute; inset:0; pointer-events:none; }
+.mechanism-notes svg { display:block; width:100%; height:100%; }
+.mechanism-notes text { font:italic 600 12px var(--serif); fill:var(--wine); }
+.mechanism-notes path { fill:none; stroke:var(--cherry); stroke-width:.8; filter:drop-shadow(0 0 1px white); }
+.mechanism-notes circle { fill:var(--cherry); stroke:var(--paper); stroke-width:1; }
+.mechanism-notes g { transition:opacity .14s ease; }

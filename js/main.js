@@ -156,9 +156,64 @@
   }
   // Pre-carousel data files have projects but no featured list.
 
+  function playClip(player) {
+    player.muted = true;
+    // Native controls remain available if the browser blocks autoplay.
+    player.play().catch(() => {});
+  }
+
+  function mechanismNotes(player) {
+    // Half-second samples from gears.mp4 in 135 × 240 video coordinates.
+    // Each row tracks the linkage, upper pinion and lower pinion respectively.
+    const track = [
+      [51,20,36,62,52,139], [70,32,59,73,69,149], [79,32,66,73,76,151],
+      [82,33,67,74,77,152], [80,34,66,74,76,153], [82,37,65,76,73,155],
+      [81,38,64,77,73,155], [64,37,50,79,66,162], [60,38,40,83,59,166],
+      [62,51,46,98,65,176], [82,60,62,99,73,177], [107,70,86,108,89,185],
+      [100,73,81,110,87,187], [90,75,78,111,91,190], [91,77,75,113,85,189],
+      [89,75,70,111,81,188], [78,70,59,109,65,183], [53,63,40,102,57,180],
+      [47,53,32,94,54,174], [55,53,36,93,55,173], [51,53,34,93,56,172],
+      [52,53,35,93,60,172], [56,54,37,94,60,172], [59,53,43,93,59,171],
+      [64,48,52,89,64,170], [68,46,58,82,69,165]
+    ];
+    const notes = h("div.mechanism-notes", {"aria-hidden":"true"});
+    const labels = [[226,42,"Four-bar","linkage"],[74,87,"Upper","pinion"],[226,158,"Lower","pinion"]];
+    notes.innerHTML = `<svg viewBox="0 0 300 240">${labels.map(([x,y,a,b]) =>
+      `<g><text x="${x}" y="${y-4}" text-anchor="${x<150?'end':'start'}">${a}<tspan x="${x}" dy="13">${b}</tspan></text>
+       <path/><circle r="2.7"/></g>`).join("")}</svg>`;
+    const groups = [...notes.querySelectorAll("g")];
+    function draw(time) {
+      const t = Math.min(time * 2, track.length - 1);
+      const i = Math.floor(t);
+      const point = track[i].map((v,k) => v + ((track[i+1] || track[i])[k] - v) * (t-i));
+      // A hand briefly obscures the linkage during the test.
+      groups[0].style.opacity = time > 5.25 && time < 6.85 ? 0 : 1;
+      groups.forEach((g,k) => {
+        const [x,y] = labels[k], dx = point[2*k] + 82.5, dy = point[2*k+1];
+        const edge = x < 150 ? 91 : 209;
+        g.querySelector("path").setAttribute("d", `M${x},${y+14} H${edge} L${dx},${dy}`);
+        g.querySelector("circle").setAttribute("transform", `translate(${dx} ${dy})`);
+      });
+    }
+    let frame;
+    function follow() {
+      cancelAnimationFrame(frame);
+      if (notes.hidden) return;
+      draw(player.currentTime);
+      if (!player.paused) frame = requestAnimationFrame(follow);
+    }
+    player.addEventListener("playing", follow);
+    player.addEventListener("seeked", () => draw(player.currentTime));
+    player.addEventListener("loadedmetadata", () => draw(0));
+    draw(0);
+    return notes;
+  }
+
   function projectMedia(p) {
     if (p.videos) {
       const player = h("video", {controls:true, playsinline:true, preload:"none"});
+      const notes = mechanismNotes(player);
+      const stage = h("div.video-stage", null, player, notes);
       const caption = h("span", {"aria-live":"polite"});
       const link = h("a.text-link", {text:"Open video ↗", target:"_blank", rel:"noopener"});
       const choices = p.videos.map(({label}, i) =>
@@ -166,15 +221,19 @@
       function choose(i) {
         const {label, src, caption:description} = p.videos[i];
         if (player.getAttribute("src") === src) return;
+        const active = player.isConnected;
         player.pause();
+        notes.hidden = !p.videos[i].mechanism;
+        stage.classList.toggle("annotated", !notes.hidden);
         player.poster = src.replace(".mp4", ".jpg");
         player.src = link.href = src;
         player.setAttribute("aria-label", p.name + " · " + label);
         caption.textContent = description;
+        if (active) playClip(player);
         choices.forEach((button, k) => button.setAttribute("aria-pressed", String(i === k)));
       }
       choose(0);
-      return h("figure.project-media", null, h("div.media-options", null, choices), player,
+      return h("figure.project-media", null, h("div.media-options", null, choices), stage,
         h("figcaption", null, caption, " ", link));
     }
     if (!p.screenshots) return null;
@@ -259,6 +318,8 @@
     sheets.forEach((s, k) => { s.tab.setAttribute("aria-selected", String(k === i)); s.tab.tabIndex = k === i ? 0 : -1; });
     if (prev) { prev.el.querySelector("video")?.pause(); stopDemo(prev); prev.el.hidden = true; prev.el.classList.remove("enter-fwd", "enter-back"); }
     next.el.hidden = false;
+    const clip = next.el.querySelector("video");
+    if (clip) { clip.currentTime = 0; playClip(clip); }
     if (dir && !reduced) { void next.el.offsetWidth; next.el.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
     if (deckVisible) startDemo(next);
     rotateDeck();

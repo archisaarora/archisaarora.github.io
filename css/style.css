@@ -437,7 +437,33 @@ body { background-image:url(../assets/paper.svg); }
 .record small,.record[open] strong,.record summary:hover { color:var(--cherry); }
 .record strong { font:500 clamp(28px,2.6vw,44px)/1.05 var(--serif); }
 .record-result { margin-top:5px; font-size:16px; line-height:1.5; color:var(--wine); }
-.record .built { margin:0 0 25px; animation:text-in .35s both; }
+.record .built { margin:0 0 25px; }
+.internship summary { padding-right:0; }
+.internship summary::after { content:none; }
+.record-toggle {
+  display:inline-flex; align-items:center; gap:7px; width:fit-content; margin-top:5px;
+  font:italic 600 20px/1.35 var(--serif); color:var(--cherry);
+}
+.record-toggle .mark { width:17px; height:17px; }
+.record-toggle::after {
+  content:""; width:6px; height:6px; margin:0 3px 3px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+.record[open] .record-toggle::after { transform:rotate(225deg); margin-block:3px 0; }
+.record:not([open]) .less, .record[open] .more { display:none; }
+.internship summary:is(:hover,:focus-visible) .record-toggle { text-decoration:underline; text-underline-offset:4px; }
+.internship[open] .mark { transform:rotate(72deg); }
+@media (prefers-reduced-motion:no-preference) {
+  .record-toggle .mark, .record-toggle::after { transition:transform .35s ease; }
+  .record[open] .built { animation:text-in .38s ease-out both; }
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    .internship::details-content {
+      interpolate-size:allow-keywords; overflow:clip; height:0; opacity:0;
+    }
+    .internship[open]::details-content { height:auto; opacity:1; transition:height .35s ease, opacity .28s ease; }
+    .internship[open] .built { animation:none; }
+  }
+}
 @media(max-width:899px) {
   #path { grid-template-columns:1fr; }
   #path .band-head { position:static; margin:0; }

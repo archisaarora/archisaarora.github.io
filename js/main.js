@@ -393,10 +393,13 @@
     D.experience.filter(x => x.kind === kind).forEach(x => {
       const [highlight, ...remaining] = kind === "work" ? x.points : [];
       const details = highlight ? remaining : x.points;
-      group.append(h("details.record", null,
+      group.append(h(highlight ? "details.record.internship" : "details.record", null,
         h("summary", null, x.when && h("small", {text:x.when}), h("strong", {text:x.org}),
           h("span", {text:x.role}),
-          highlight && h("span.record-result", {text:highlight})),
+          highlight && h("span.record-result", {text:highlight}),
+          highlight && h("span.record-toggle", null, mark(),
+            h("span.more", {text:"See what else I did"}),
+            h("span.less", {text:"Show less"}))),
         h("ul.built", null, details.map(text => h("li", {text})))));
     });
     $("path-groups").append(group);

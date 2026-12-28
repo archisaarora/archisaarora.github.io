@@ -10,7 +10,7 @@ window.PORTFOLIO = {
     email: "archisaarora@gmail.com",
     github: "https://github.com/archisaarora",
     linkedin: "https://linkedin.com/in/archisaarora",
-    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=04f4a11"
+    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=ed54d06"
   },
 
   /* The first screen. Keep these short: the projects below do the talking. */
@@ -250,7 +250,7 @@ window.PORTFOLIO = {
       {
         title: "BSE in Computer Science, Minor in Statistics and Data Science",
         org: "University of Pennsylvania", when: "2025 – Present",
-        detail: "Coursework in Data Structures & Algorithms, Computer Systems, Applied Machine Learning and Probability."
+        detail: "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++."
       },
       {
         title: "Associate's in Mathematics",

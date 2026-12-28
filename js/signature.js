@@ -1,25 +1,16 @@
-// Draw once per tab. The unanimated SVG remains visible without scripting.
+// Automatic on the first visit, replayable even after a reload or a deep link.
 (() => {
-  if (Site.reduced || location.hash) return;
-  try {
-    if (sessionStorage.getItem("signed")) return;
-    sessionStorage.setItem("signed", "1");
-  } catch { return; }
-
   const hero = document.querySelector(".hero");
-  hero.querySelector(".bough").classList.add("opening-wash");
+  const branch = hero.querySelector(".bough");
   const paths = [...hero.querySelectorAll("h1 path")];
   const lengths = paths.map(path => path.getTotalLength());
   const total = lengths.reduce((a,b) => a+b);
   const brush = Site.h("span.brush-tip", {"aria-hidden":"true",html:
     '<svg style="display:block" viewBox="0 0 60 80"><path fill="#89412f" d="M13 57Q59 -10 58 4Q61 7 20 62Z"/><path fill="#ba9061" d="M12 56L19 61L12 70L5 65Z"/><path fill="#922e48" d="M6 64Q17 66 10 73L1 79Z"/></svg>'});
-  hero.append(brush);
   // Keep the brush on the ink, lifting it in a shallow arc between strokes.
   let duration = 0;
   const strokes = paths.map((path,i) => {
     const length = lengths[i];
-    path.style.strokeDasharray = length;
-    path.style.strokeDashoffset = length;
     const from = path.getPointAtLength(0);
     const previous = i ? paths[i-1].getPointAtLength(lengths[i-1]) : from;
     const gap = Math.hypot(previous.x-from.x, previous.y-from.y);
@@ -29,11 +20,34 @@
     duration += lift + draw;
     return {path, length, previous, from, lift, start, draw};
   });
-  const begin = performance.now();
-  let index = 0;
+  let frame, wash, begin, index, startY;
+  function replay() {
+    cancelAnimationFrame(frame);
+    wash?.cancel();
+    if (CSS.supports("mask-image","linear-gradient(black,transparent)")) {
+      const current = wash = Site.watercolor(branch);
+      current.playbackRate = .68;
+      current.onfinish = () => {
+        if (current !== wash) return;
+        current.cancel();
+        for (const key of ["mask-image","mask-repeat","mask-size"]) branch.style.removeProperty(key);
+      };
+    }
+    for (const {path,length} of strokes) {
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+    }
+    brush.style.opacity = 0;
+    hero.append(brush);
+    index = 0;
+    begin = performance.now();
+    startY = scrollY;
+    frame = requestAnimationFrame(paint);
+  }
+
   function paint(now) {
     const elapsed = Math.max(0, now - begin);
-    if (elapsed >= duration || scrollY > 20) {
+    if (elapsed >= duration || Math.abs(scrollY-startY) > 20) {
       paths.forEach(path => path.removeAttribute("style"));
       brush.remove();
       return;
@@ -59,7 +73,13 @@
     brush.style.left = (point.x-box.left)+"px";
     brush.style.top = (point.y-box.top)+"px";
     brush.style.opacity = Site.clamp((duration-elapsed)/110);
-    requestAnimationFrame(paint);
+    frame = requestAnimationFrame(paint);
   }
-  requestAnimationFrame(paint);
+  hero.querySelector(".replay").addEventListener("click", replay);
+  if (Site.reduced || location.hash) return;
+  try {
+    if (sessionStorage.getItem("signed")) return;
+    sessionStorage.setItem("signed", "1");
+  } catch { return; }
+  replay();
 })();

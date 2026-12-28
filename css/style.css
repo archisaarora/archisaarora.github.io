@@ -303,6 +303,8 @@ body { background-image:url(../assets/paper.svg); }
 .hero { min-height:max(660px,100svh); position:relative; overflow:clip; display:grid; align-items:center; isolation:isolate; background:var(--paper) url(../assets/paper.svg); }
 .cover { position:relative; z-index:1; margin:90px 0 110px 8vw; width:38vw; }
 .cover h1 { max-width:780px; color:var(--wine); margin-left:-.5vw; }
+.replay { display:block; width:100%; border:0; padding:0; background:none; cursor:pointer; }
+.replay:hover { color:var(--cherry); }
 .cover h1 svg { display:block; width:100%; }
 .brush-tip { position:absolute; pointer-events:none; z-index:3; width:clamp(27px,4vw,64px); transform:translate(-3%,-97%); }
 .intro-note { max-width:42ch; margin:1em 0; font:500 clamp(20px,1.52vw,33px)/1.36 var(--serif); text-wrap:balance; }

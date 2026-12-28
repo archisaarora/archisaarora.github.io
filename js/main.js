@@ -391,10 +391,13 @@
   for (const [kind, title] of [["school", "Education"], ["work", "Work experience"]]) {
     const group = h("section.records", null, h("h3", {text:title}));
     D.experience.filter(x => x.kind === kind).forEach(x => {
+      const [highlight, ...remaining] = kind === "work" ? x.points : [];
+      const details = highlight ? remaining : x.points;
       group.append(h("details.record", null,
         h("summary", null, x.when && h("small", {text:x.when}), h("strong", {text:x.org}),
-          h("span", {text:x.role})),
-        h("ul.built", null, x.points.map(text => h("li", {text})))));
+          h("span", {text:x.role}),
+          highlight && h("span.record-result", {text:highlight})),
+        h("ul.built", null, details.map(text => h("li", {text})))));
     });
     $("path-groups").append(group);
   }

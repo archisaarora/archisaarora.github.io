@@ -15,7 +15,7 @@ window.PORTFOLIO = {
 
   /* The first screen. Keep these short: the projects below do the talking. */
   hero: {
-    tagline: "At Smarttwigs, I moved media storage to Cloudflare without downtime. At Altheros Capital, I built a gateway that switches between AI providers.",
+    tagline: "At Penn, I co-direct four aerospace teams and lead engineering advocacy workshops through the Society of Women Engineers.",
     highlights: [
       { big: "180+", small: "Penn Aerospace members", href: "#resume-leadership", link: "View leadership roles",
         note: "I co-direct four teams building rockets, aircraft, weather balloons and jet engines across 18 project groups." },

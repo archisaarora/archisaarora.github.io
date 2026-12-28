@@ -6,20 +6,14 @@
   const id = ids.includes(requested) ? requested : ids[0];
   const project = key => PORTFOLIO.projects.find(p => p.id === key) || builds[key];
   const data = builds[id], p = project(id);
-  const artIndex = PORTFOLIO.projects.indexOf(p);
   const repo = "https://github.com/archisaarora/" + data.repo;
   document.title = p.name + " · Inside the build · Archisa Arora";
-  $("back").href = artIndex < 0 ? "./#more-builds" : "./#p-" + id;
+  $("back").href = "./#p-" + id;
   $("pdf").href = PORTFOLIO.profile.resumePdf;
   $("category").textContent = "Inside the build · " + p.tag;
   document.querySelector("h1").textContent = p.name;
   $("intro").textContent = data.intro;
-  if (artIndex >= 0) {
-    $("illustration").className = "art";
-    $("illustration").style.backgroundPosition = artIndex * 25 + "% center";
-  } else {
-    $("illustration").className = "blossoms";
-  }
+  Site.projectArt($("illustration"), id);
 
   const nodes = data.branches.map(([stage, file], i) =>
     h("button", {type:"button", "aria-controls":"decision", onclick:() => explore(i)},

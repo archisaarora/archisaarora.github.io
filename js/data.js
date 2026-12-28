@@ -46,6 +46,7 @@ window.PORTFOLIO = {
 
   /* Every project in the Work deck. `demo` is the id a file in js/demos/ registers.
      `wide: true` gives the demo the full width. `tag` is the short label on its tab. */
+  featured: ["slot-bert", "digidetect", "securesafe", "tools", "telemetry"],
   projects: [
     {
       id: "slot-bert", name: "Slot-BERT", tag: "Computer vision", resume: true,
@@ -72,7 +73,7 @@ window.PORTFOLIO = {
       demoNote: "Video-level mean best overlap (mBO-V) rewards accurate outlines and consistent object IDs across frames."
     },
     {
-      id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Full-stack web app", resume: true,
+      id: "swipemeet", name: "SwipeMeet", tag: "Full stack", status: "Archived web app · Local demo", resume: true,
       hook: "Penn students used SwipeMeet to schedule at least ten meals through shared dining hall guest swipes.",
       /* Bullets shown on the Resume tab. */
       resumeStack: "TypeScript | Next.js | React | PostgreSQL | Supabase",
@@ -98,7 +99,7 @@ window.PORTFOLIO = {
         ["Vitest", "unit tests on in-memory Postgres"],
         ["Playwright", "end-to-end tests"]
       ],
-      links: [{text: "Open SwipeMeet", href: "https://swipemeet-lake.vercel.app/"}],
+      links: [],
       demo: "swipemeet", demoLabel: "Plan a Penn dining hall meetup",
       demoNote: "Local simulation with fictional students. You play both sides. No request is sent."
     },
@@ -174,6 +175,24 @@ window.PORTFOLIO = {
       ],
       demo: "telemetry", demoLabel: "Flight replay · Simulated radio link",
       demoNote: "Simulated flight data passes through the 41-byte packet format. The receiver checks CRC-16 and rejects corrupted packets."
+    },
+    {
+      id:"digidetect", name:"DigiDetect", tag:"Machine learning", status:"Neural network · Python and NumPy",
+      hook:"How does a sketch turn into a number?",
+      summary:"I built a handwritten digit classifier from scratch, including the forward pass, backpropagation and gradient checks.",
+      built:["Compared hidden layers of 32, 64 and 128 neurons.", "Connected a drawing canvas to the Python model through a JSON API."],
+      stack:["NumPy","Python","JavaScript"], links:[{text:"Code on GitHub",href:"https://github.com/archisaarora/DigiDetect"}],
+      demo:"digidetect", demoLabel:"Draw a digit from 0 to 9",
+      demoNote:"This browser version uses a 64-unit network trained on 5,000 MNIST samples from DigiDetect. Your drawing stays on this device."
+    },
+    {
+      id:"tools", name:"Archisa’s Tools", tag:"macOS", status:"Native Swift app · 13 utilities",
+      hook:"What if the MacBook notch could hold the tools I reach for every day?",
+      summary:"I built a native launcher for tasks like grabbing text, sampling colors and compressing files, all on the Mac.",
+      built:["Added a global shortcut to open the launcher.", "Grouped screen and file tools into secondary arcs."],
+      stack:["Swift","macOS"], links:[{text:"Code and installation",href:"https://github.com/archisaarora/archisas-tools"}],
+      demo:"tools", demoLabel:"Color picker · Browser preview",
+      demoNote:"Select a color in the painting, then copy its hex code. The native app can sample anywhere on your screen."
     },
   ],
 

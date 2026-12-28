@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200">
+<defs>
+ <filter id="ink"><feTurbulence baseFrequency=".42" numOctaves="3" result="paper"/><feDisplacementMap in="SourceGraphic" in2="paper" scale="1.6"/></filter>
+ <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" stroke="#bfa17e" fill="none"/></pattern>
+</defs>
+<g filter="url(#ink)" stroke="#6d402c" stroke-width="1.7" stroke-linejoin="round">
+ <g transform="rotate(-8 52 100)">
+ <rect x="12" y="46" width="80" height="108" rx="5" fill="#c17455"/>
+ <rect x="16" y="42" width="76" height="107" rx="4" fill="#ffedcf"/>
+ <path fill="url(#grid)" stroke="none" d="M20 50h70v95H20z"/>
+ <path d="M26 48v-9m12 9v-9m12 9v-9m12 9v-9m12 9v-9m12 9v-9" stroke-width="4" stroke-linecap="round"/>
+ <path d="M33 78Q56 75 76 70Q51 107 46 130" stroke="#813e45" stroke-width="8" stroke-linecap="round" fill="none"/>
+ </g>
+ <g transform="rotate(22 90 112)"><rect x="84" y="64" width="13" height="88" fill="#efa34b"/><path d="M90 71v81"/><path d="M84 152l6 19 7-19" fill="#ffdb98"/><rect x="84" y="55" width="13" height="14" rx="3" fill="#cd776f"/><rect x="84" y="65" width="13" height="8" fill="#d7d4b5"/></g>
+</g></svg>

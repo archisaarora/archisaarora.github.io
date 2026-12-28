@@ -56,7 +56,18 @@
   const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // The five watercolor paintings in the sprite keep their original positions
+  // regardless of which projects are featured or how the carousel is ordered.
+  function projectArt(el, id) {
+    const slot = ["slot-bert", "swipemeet", "securesafe", "cotraveler", "telemetry"].indexOf(id);
+    el.className = "art";
+    if (slot >= 0) el.style.backgroundPosition = slot * 25 + "% center";
+    else el.style.background = "url(assets/" + id + ".svg) center/contain no-repeat";
+    return el;
+  }
+
   window.Site = {
+    projectArt,
     h, fit, rng, loop, clamp, ease, reduced,
     colors: { wine: "#4A0D1E", deep: "#2B0610", cream: "#F6EDDD", blossom: "#a23d52", cherry: "#D4728A", dim: "#67473e", faint: "#e4d3c5" },
     /* A demo is a function (root) -> { start(), stop() }. */

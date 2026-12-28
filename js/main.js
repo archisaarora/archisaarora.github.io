@@ -136,11 +136,20 @@
   /* ---------- Project deck ---------- */
   const tabsEl = $("deck-tabs"), stage = $("deck-stage");
   let current = -1;
-  const sheets = D.projects.map((p, i) => {
+  function demoFrame(p) {
     const demoStage = h("div.demo-stage");
     const frame = h("div.demo", null,
-      h("div.demo-bar", null, h("span.demo-dot"), h("span", { text: p.demoLabel || "Running in your browser" })),
-      demoStage, p.demoNote && h("p.demo-note", { text: p.demoNote }));
+      h("div.demo-bar", null, h("span.demo-dot"), h("span", {text:p.demoLabel || "Running in your browser"})),
+      demoStage, p.demoNote && h("p.demo-note", {text:p.demoNote}));
+    return {frame, demoStage};
+  }
+
+  function artwork(p) {
+    return Site.projectArt(h("span", {"aria-hidden":"true"}), p.id);
+  }
+  const sheets = D.featured.map((id, i) => {
+    const p = D.projects.find(item => item.id === id);
+    const {frame, demoStage} = demoFrame(p);
     const el = h("article.sheet" + (p.wide ? ".wide" : ""), { id: "sheet-" + p.id, role: "tabpanel", "aria-labelledby": "tab-" + p.id, hidden: true },
       h("div.sheet-text", null,
         h("div.sheet-lead", null,
@@ -154,7 +163,7 @@
       h("div.sheet-demo", null, frame));
     stage.append(el);
     const tab = h("button.deck-tab", { type: "button", role: "tab", id: "tab-" + p.id, "aria-controls": "sheet-" + p.id, "aria-selected": "false", tabindex: "-1", onclick: () => show(i, true) },
-      h("span.art", {"aria-hidden":"true", style:"background-position:"+i*25+"% center"}), h("span.deck-tag", { text: p.tag }), h("span.deck-name", { text: p.name }));
+      artwork(p), h("span.deck-tag", { text: p.tag }), h("span.deck-name", { text: p.name }));
     tabsEl.append(tab);
     return { p, el, tab, frame, demoStage, api: null };
   });
@@ -167,6 +176,17 @@
     s.api.start && s.api.start();
   }
   const stopDemo = (s) => s.api && s.api.stop && s.api.stop();
+  D.projects.filter(p => !D.featured.includes(p.id)).forEach(p => {
+    const demo = {p, ...demoFrame(p)};
+    const preview = h("details.sheet", null, h("summary", {text:"Try the demo"}), demo.frame);
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) startDemo(demo);
+      else stopDemo(demo);
+    }).observe(demo.frame);
+    $("more-builds").append(h("article.more-project", {id:"p-" + p.id}, artwork(p),
+      h("div", null, h("small", {text:p.status}), h("h4", {text:p.name}), h("p", {text:p.hook}),
+        h("a.build-link", {href:"build.html?project=" + p.id, text:"Inside the build →"})), preview));
+  });
   let deckVisible = false;
 
   function show(i, user) {
@@ -351,7 +371,7 @@
       requestAnimationFrame(() => { if (sec) sec.scrollIntoView(); else window.scrollTo(0, 0); onScroll(); });
       return;
     }
-    if (name.startsWith("p-")) { const i = sheets.findIndex((s) => s.p.id === name.slice(2)); if (i >= 0) show(i); name = "work"; }
+    if (name.startsWith("p-")) { const i = sheets.findIndex((s) => s.p.id === name.slice(2)); if (i >= 0) { show(i); name = "work"; } }
     const target = name && name !== "top" ? document.getElementById(name) : null;
     requestAnimationFrame(() => { if (target) target.scrollIntoView({ behavior: "auto" }); else if (name === "top") window.scrollTo(0, 0); rotateDeck(); onScroll(); });
   }

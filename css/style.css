@@ -727,3 +727,29 @@ body { background-image:url(../assets/paper.svg); }
 @media(max-width:600px) {
   .media-options button { font-size:16px; padding:7px 10px; }
 }
+
+/* Work keeps its direct jump alongside the project index. */
+#work-nav { display:flex; align-items:center; position:relative; }
+#build-toggle { display:grid; place-items:center; color:inherit; border:0; background:none; padding:0; width:26px; min-height:32px; margin-right:-6px; }
+#build-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
+#build-index {
+  position:absolute; top:calc(100% + 12px); left:-24px; width:min(370px,94vw);
+  max-height:calc(100dvh - 86px); overflow:auto; padding:14px 22px;
+  background:var(--paper) url(../assets/paper.svg); border:1px solid var(--rule);
+  border-radius:16px; box-shadow:0 12px 32px #602a261c;
+}
+#build-index p { font:italic 600 28px/1.2 var(--serif); margin:12px 0 4px; }
+#build-index small,.build-link small { display:block; font:400 14px/1.45 var(--sans); color:var(--wine); }
+#build-index > small { margin-bottom:14px; }
+#build-index a { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; font-size:15px; border-bottom:1px solid var(--rule); }
+#build-index a small { text-align:right; font-size:12px; }
+#build-index a:is(:hover,:focus-visible) { color:var(--cherry); border-color:currentColor; }
+.build-link span { display:flex; gap:8px; align-items:center; }
+.build-link small { margin-top:4px; }
+.build-link:hover { text-decoration:none; }
+.build-link:is(:hover,:focus-visible) span { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:780px) {
+  #build-index { position:fixed; inset:62px 3vw auto auto; }
+  .nav nav { gap:1.9vw; }
+}
+#build-toggle:focus:not(:focus-visible) { outline:none; }

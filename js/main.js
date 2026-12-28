@@ -195,6 +195,29 @@
   const featured = D.featured
     ? D.featured.map(id => D.projects.find(p => p.id === id)).filter(Boolean)
     : D.projects.slice(0, 5);
+  const workNav = $("work-nav"), toggle = $("build-toggle"), index = $("build-index");
+  const buildUrl = p => "build.html?project=" + p.id;
+  const buildLink = p => h("a.build-link", {href:buildUrl(p), "aria-label":"Inside the build for " + p.name + " — architecture, files and engineering decisions"},
+    h("span", null, mark(), "Inside the build →"),
+    h("small", {text:"Explore the architecture, source files and engineering decisions."}));
+  for (const p of [...featured, ...D.projects.filter(p => !featured.includes(p))]) {
+    index.append(h("a", {href:buildUrl(p)}, p.name, h("small", {text:p.tag})));
+  }
+  function setIndex(open) {
+    index.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  toggle.addEventListener("click", () => setIndex(index.hidden));
+  document.addEventListener("click", e => {
+    if (!workNav.contains(e.target) || e.target.closest("a")) setIndex(false);
+  });
+  workNav.addEventListener("focusout", e => {
+    if (e.relatedTarget && !workNav.contains(e.relatedTarget)) setIndex(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !index.hidden) { setIndex(false); toggle.focus(); }
+  });
+
   const sheets = featured.map((p, i) => {
     const {frame, demoStage} = p.demo ? demoFrame(p) : {frame: projectMedia(p)};
     const el = h("article.sheet" + (p.wide || !frame ? ".wide" : ""), { id: "sheet-" + p.id, role: "tabpanel", "aria-labelledby": "tab-" + p.id, hidden: true },
@@ -206,7 +229,7 @@
           p.finding && h("p.finding", { text: p.finding })),
         h("div.sheet-meta", null,
           projectLinks(p),
-          h("a.build-link", { href:"build.html?project=" + p.id, text:"Inside the build →" }))),
+          buildLink(p))),
       frame ? h("div.sheet-demo", null, frame) : null);
     stage.append(el);
     const tab = h("button.deck-tab", { type: "button", role: "tab", id: "tab-" + p.id, "aria-controls": "sheet-" + p.id, "aria-selected": "false", tabindex: "-1", onclick: () => show(i, true) },
@@ -227,7 +250,7 @@
   D.projects.filter(p => !featured.includes(p)).forEach(p => {
     $("more-builds").append(h("article.more-project", {id:"p-" + p.id}, artwork(p),
       h("div", null, h("small", {text:p.status}), h("h4", {text:p.name}), h("p", {text:p.hook}), projectLinks(p),
-        h("a.build-link", {href:"build.html?project=" + p.id, text:"Inside the build →"}))));
+        buildLink(p))));
   });
   let deckVisible = false;
 

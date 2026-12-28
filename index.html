@@ -6,7 +6,7 @@
 <title>Archisa Arora</title>
 <link rel="icon" href="assets/aa.svg">
 <meta name="description" content="Archisa Arora, software engineer. Projects you can run in the browser, experience and resume.">
-<link rel="stylesheet" href="css/style.css?v=431e174-1">
+<link rel="stylesheet" href="css/style.css?v=78ae908-1">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -15,7 +15,17 @@
 <header class="nav" id="nav">
   <a class="nav-name" href="#top" aria-label="Archisa Arora, home">A<span>A</span></a>
   <nav aria-label="Sections">
-    <a href="#work">Work</a>
+    <div id="work-nav">
+      <a href="#work">Work</a>
+      <button id="build-toggle" type="button" aria-label="Project breakdowns" aria-controls="build-index" aria-expanded="false">
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div id="build-index" hidden>
+        <a href="#work">All projects →</a>
+        <p>Inside the build</p>
+        <small>Explore each project’s architecture, source files and engineering decisions.</small>
+      </div>
+    </div>
     <a href="#path">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
@@ -109,7 +119,7 @@
 <script src="js/signature.js?v=bbb27a5-1"></script>
 <script src="js/demos/slot-bert.js?v=adda241-1"></script>
 <script src="js/demos/extras.js?v=e1a1ee2-1"></script>
-<script src="js/main.js?v=431e174-1"></script>
+<script src="js/main.js?v=78ae908-1"></script>
 <script src="js/ink.js?v=271fedc-1"></script>
 </body>
 </html>

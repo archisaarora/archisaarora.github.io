@@ -129,16 +129,10 @@
     bloom.observe($("highlights"));
   }
 
-  // The résumé keeps the full inventory of tools.
-  for (const [group, items] of [
-    ["Languages", D.skills.find(g => g.group === "Languages").items],
-    ["Web & infrastructure", ["React", "FastAPI", "PostgreSQL", "Cloudflare"]],
-    ["Machine learning & hardware", ["PyTorch", "scikit-learn", "Raspberry Pi", "Teensy"]]
-  ]) {
+  for (const {group, items} of D.skills) {
     $("skill-grid").append(h("div.skill-box", null, h("h3", {text:group}),
       h("p", {text:items.join(", ")})));
   }
-  $("skill-grid").append(h("a.text-link", {href:"#resume-skills", text:"See all technical skills →"}));
 
   /* ---------- Project deck ---------- */
   const tabsEl = $("deck-tabs"), stage = $("deck-stage");
@@ -388,8 +382,8 @@
   show(0);
 
   // Keep every role and degree visible, with details available independently.
-  for (const [kind, title] of [["school", "Education"], ["work", "Work experience"]]) {
-    const group = h("section.records", null, h("h3", {text:title}));
+  for (const [kind, title] of [["school", "Education"], ["work", "Work Experience"]]) {
+    const group = h("section.records", null, h("h3", null, h("span", {text:title}), mark()));
     D.experience.filter(x => x.kind === kind).forEach((x, i) => {
       const [highlight, ...details] = x.points;
       const id = `record-${kind}-${i}`;

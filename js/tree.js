@@ -124,7 +124,7 @@ if (!Site.reduced) {
   }, {threshold:[0,.22,.38], rootMargin:"-68px 0px -3% 0px"});
 
   if (CSS.supports("mask-image","linear-gradient(black,transparent)")) {
-    document.querySelectorAll(".campus,.painting,.panorama").forEach(el=>{
+    document.querySelectorAll(".campus,.painting,.panorama,.opening-wash").forEach(el=>{
       const strips = el.classList.contains("panorama") ? 2 : 6;
       const rows = Array.from({length:strips},(_,i)=>i);
       const positions = progress => rows.map(i=>{
@@ -137,6 +137,18 @@ if (!Site.reduced) {
       const wash = el.animate(Array.from({length:strips+1},(_,i)=>({
         maskPosition:positions(i), filter:"saturate("+(.5+.5*i/strips)+")"
       })),{duration:strips===2 ? 780 : 1450,fill:"both",easing:"ease-in-out"});
+      if (el.classList.contains("opening-wash")) {
+        // Play alongside the signature, then leave the interactive branch unmasked.
+        wash.playbackRate = .68;
+        wash.onfinish = () => {
+          wash.cancel();
+          el.style.removeProperty("mask-image");
+          el.style.removeProperty("mask-repeat");
+          el.style.removeProperty("mask-size");
+          el.classList.remove("opening-wash");
+        };
+        return;
+      }
       wash.pause();
       wash.currentTime = 0;
       wash.playbackRate = -1;

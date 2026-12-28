@@ -390,17 +390,24 @@
   // Keep every role and degree visible, with details available independently.
   for (const [kind, title] of [["school", "Education"], ["work", "Work experience"]]) {
     const group = h("section.records", null, h("h3", {text:title}));
-    D.experience.filter(x => x.kind === kind).forEach(x => {
-      const [highlight, ...remaining] = kind === "work" ? x.points : [];
-      const details = highlight ? remaining : x.points;
-      group.append(h(highlight ? "details.record.internship" : "details.record", null,
-        h("summary", null, x.when && h("small", {text:x.when}), h("strong", {text:x.org}),
-          h("span", {text:x.role}),
-          highlight && h("span.record-result", {text:highlight}),
-          highlight && h("span.record-toggle", null, mark(),
-            h("span.more", {text:"See what else I did"}),
-            h("span.less", {text:"Show less"}))),
-        h("ul.built", null, details.map(text => h("li", {text})))));
+    D.experience.filter(x => x.kind === kind).forEach((x, i) => {
+      const [highlight, ...details] = x.points;
+      const id = `record-${kind}-${i}`;
+      const panel = h("div.record-panel", {id, inert:true},
+        h("div", null, h("ul.built", null, details.map(text => h("li", {text})))));
+      const toggle = h("button.record-summary", {
+        type:"button", "aria-controls":id, "aria-expanded":"false",
+        onclick() {
+          const open = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(open));
+          panel.inert = !open;
+        }
+      }, x.when && h("small", {text:x.when}), h("strong", {text:x.org}),
+        h("span", {text:x.role}), h("span.record-result", {text:highlight}),
+        h("span.record-toggle", null, mark(),
+          h("span.more", {text:x.moreLabel || "See what else I did"}),
+          h("span.less", {text:"Show less"})));
+      group.append(h("div.record", null, toggle, panel));
     });
     $("path-groups").append(group);
   }

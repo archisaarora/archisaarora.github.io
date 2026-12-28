@@ -222,9 +222,12 @@ window.PORTFOLIO = {
     },
     {
       kind: "school", org: "University of Pennsylvania", when: "2025 to present", dates: "2025 – Present", role: "BSE in Computer Science, Minor in Statistics and Data Science",
+      moreLabel: "See my campus activities",
       points: [
         "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++.",
-        "Penn SWE Advocacy Co-director and developer at Hack4Impact."
+        "Co-director, Penn Aerospace Club",
+        "Advocacy Co-director, Penn Society of Women Engineers",
+        "Developer, Hack4Impact"
       ]
     },
     {
@@ -236,7 +239,8 @@ window.PORTFOLIO = {
     },
     {
       kind: "school", org: "Middlesex County College", role: "Associate's in Mathematics", when: "2023 to 2025", dates: "2023 – 2025",
-      points: ["Completed through the High School Scholars Program while in high school. Graduated with Highest Honors."]
+      moreLabel: "More about the program",
+      points: ["Graduated with Highest Honors.", "I earned my associate’s degree in high school through the High School Scholars Program."]
     }
   ],
 

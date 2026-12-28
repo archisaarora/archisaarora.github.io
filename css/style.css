@@ -430,16 +430,14 @@ body { background-image:url(../assets/paper.svg); }
 .records + .records { margin-top:40px; }
 .records h3 { font:600 14px var(--sans); letter-spacing:.11em; text-transform:uppercase; color:var(--cherry); margin-bottom:18px; }
 .record { border-top:1px solid var(--rule); }
-.record summary { cursor:pointer; list-style:none; position:relative; padding:18px 34px 18px 0; display:grid; gap:5px; }
-.record summary::-webkit-details-marker { display:none; }
-.record summary:after { content:"+"; font:32px var(--serif); position:absolute; right:0; top:calc(50% - 17px); }
-.record[open] summary:after { content:"−"; }
-.record small,.record[open] strong,.record summary:hover { color:var(--cherry); }
+.record-summary {
+  display:grid; gap:5px; padding:18px 0; width:100%; text-align:left;
+  font:inherit; color:inherit; border:0; background:none; cursor:pointer;
+}
+.record small,.record-summary[aria-expanded=true] strong,.record-summary:hover { color:var(--cherry); }
 .record strong { font:500 clamp(28px,2.6vw,44px)/1.05 var(--serif); }
 .record-result { margin-top:5px; font-size:16px; line-height:1.5; color:var(--wine); }
 .record .built { margin:0 0 25px; }
-.internship summary { padding-right:0; }
-.internship summary::after { content:none; }
 .record-toggle {
   display:inline-flex; align-items:center; gap:7px; width:fit-content; margin-top:5px;
   font:italic 600 20px/1.35 var(--serif); color:var(--cherry);
@@ -449,20 +447,19 @@ body { background-image:url(../assets/paper.svg); }
   content:""; width:6px; height:6px; margin:0 3px 3px;
   border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
 }
-.record[open] .record-toggle::after { transform:rotate(225deg); margin-block:3px 0; }
-.record:not([open]) .less, .record[open] .more { display:none; }
-.internship summary:is(:hover,:focus-visible) .record-toggle { text-decoration:underline; text-underline-offset:4px; }
-.internship[open] .mark { transform:rotate(72deg); }
+.record-summary[aria-expanded=true] .record-toggle::after { transform:rotate(225deg); margin-block:3px 0; }
+.record-summary[aria-expanded=false] .less, .record-summary[aria-expanded=true] .more { display:none; }
+.record-summary:is(:hover,:focus-visible) .record-toggle { text-decoration:underline; text-underline-offset:4px; }
+.record-summary[aria-expanded=true] .mark { transform:rotate(72deg); }
+.record-panel { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; }
+.record-panel > div { min-height:0; overflow:hidden; }
+.record-summary[aria-expanded=true] + .record-panel { grid-template-rows:1fr; opacity:1; visibility:visible; }
 @media (prefers-reduced-motion:no-preference) {
-  .record-toggle .mark, .record-toggle::after { transition:transform .35s ease; }
-  .record[open] .built { animation:text-in .38s ease-out both; }
-  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
-    .internship::details-content {
-      interpolate-size:allow-keywords; overflow:clip; height:0; opacity:0;
-    }
-    .internship[open]::details-content { height:auto; opacity:1; transition:height .35s ease, opacity .28s ease; }
-    .internship[open] .built { animation:none; }
-  }
+  .record-toggle { transform-origin:left; transition:transform .12s ease; }
+  .record-summary:active .record-toggle { transform:scale(.97); }
+  .record-toggle .mark, .record-toggle::after { transition:transform .22s ease; }
+  .record-panel { transition:grid-template-rows .23s ease, opacity .16s ease, visibility 0s .23s; }
+  .record-summary[aria-expanded=true] + .record-panel { transition-delay:0s, .04s, 0s; }
 }
 @media(max-width:899px) {
   #path { grid-template-columns:1fr; }

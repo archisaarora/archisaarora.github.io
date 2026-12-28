@@ -13,6 +13,7 @@
   $("hero-tag").textContent = H.tagline;
   H.facts.forEach((f) => $("hero-facts").append(h("li", null, mark(), f)));
   $("hero-links").append(
+    h("a", { href:D.profile.resumePdf, download:"Archisa_Arora_Resume.pdf", text:"Download résumé" }),
     h("a", { href: D.profile.github, text: "GitHub", target: "_blank", rel: "noopener" }),
     h("a", { href: D.profile.linkedin, text: "LinkedIn", target: "_blank", rel: "noopener" }),
     h("a", { href: "mailto:" + D.profile.email, text: "Email" }));
@@ -149,9 +150,7 @@
           p.finding && h("p.finding", { text: p.finding })),
         h("div.sheet-meta", null,
           p.links.length ? h("p.sheet-links", null, p.links.map((l) => h("a.text-link", { href: l.href, text: l.text, target: "_blank", rel: "noopener" }))) : null,
-          h("details.sheet-more", null, h("summary", { text: "How it works" }),
-          h("ul.stack", null, p.stack.map((t) => Array.isArray(t) ? h("li", null, h("strong", { text: t[0] }), h("span", { text: t[1] })) : h("li", null, h("strong", { text: t })))),
-            h("p", { text: p.summary }), h("ul.built", null, p.built.map((b) => h("li", { text: b })))))),
+          h("a.build-link", { href:"build.html?project=" + p.id, text:"Inside the build →" }))),
       h("div.sheet-demo", null, frame));
     stage.append(el);
     const tab = h("button.deck-tab", { type: "button", role: "tab", id: "tab-" + p.id, "aria-controls": "sheet-" + p.id, "aria-selected": "false", tabindex: "-1", onclick: () => show(i, true) },

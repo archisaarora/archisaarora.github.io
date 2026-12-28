@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the build · Archisa Arora</title>
+<link rel="icon" href="assets/aa.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/build.css">
+</head>
+<body>
+<header>
+  <a href="./" class="nav-name" aria-label="Archisa Arora home">A<span>A</span></a>
+  <a id="back">← Projects</a>
+  <a id="pdf" download="Archisa_Arora_Resume.pdf">Download résumé&nbsp;↓</a>
+</header>
+<main>
+  <section class="opening">
+    <div>
+      <p class="caption" id="category"></p>
+      <h1></h1>
+      <p id="intro"></p>
+    </div>
+    <div id="illustration" aria-hidden="true"></div>
+  </section>
+  <section class="map" aria-label="Interactive architecture diagram">
+    <div>
+      <p id="guide">Select a branch to explore the build.</p>
+      <div id="branches" role="group" aria-labelledby="guide"></div>
+    </div>
+    <div id="decision" aria-live="polite" aria-atomic="true"></div>
+  </section>
+  <details>
+    <summary>Implementation notes &amp; resources</summary>
+    <div id="resources"></div>
+  </details>
+  <nav aria-label="Browse builds"><a id="previous"></a><a id="next"></a></nav>
+</main>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/builds.js"></script>
+<script src="js/build.js"></script>
+</body>
+</html>

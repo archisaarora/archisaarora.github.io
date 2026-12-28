@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   All site content lives in this one file.
+   Project deep dives are in builds.js. Other portfolio content lives here.
    Add a project: push an object onto `projects`. Set `demo` to the id a file in js/demos/
    registers, or leave it out for a project with no live demo.
 ------------------------------------------------------------------ */

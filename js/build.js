@@ -13,7 +13,7 @@
   $("category").textContent = "Inside the build · " + p.tag;
   document.querySelector("h1").textContent = p.name;
   $("intro").textContent = data.intro;
-  Site.projectArt($("illustration"), id);
+  if (Site.projectArt) Site.projectArt($("illustration"), id);
 
   const nodes = data.branches.map(([stage, file], i) =>
     h("button", {type:"button", "aria-controls":"decision", onclick:() => explore(i)},

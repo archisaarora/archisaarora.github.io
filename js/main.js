@@ -145,10 +145,19 @@
   }
 
   function artwork(p) {
-    return Site.projectArt(h("span", {"aria-hidden":"true"}), p.id);
+    const art = h("span.art", {"aria-hidden":"true"});
+    if (Site.projectArt) return Site.projectArt(art, p.id);
+    // Older cached core.js only supported the original sprite order.
+    const index = D.projects.indexOf(p);
+    if (index < 5) art.style.backgroundPosition = index * 25 + "% center";
+    else art.style.background = "url(assets/" + p.id + ".svg) center/contain no-repeat";
+    return art;
   }
-  const sheets = D.featured.map((id, i) => {
-    const p = D.projects.find(item => item.id === id);
+  // Pre-carousel data files have projects but no featured list.
+  const featured = D.featured
+    ? D.featured.map(id => D.projects.find(p => p.id === id)).filter(Boolean)
+    : D.projects.slice(0, 5);
+  const sheets = featured.map((p, i) => {
     const {frame, demoStage} = demoFrame(p);
     const el = h("article.sheet" + (p.wide ? ".wide" : ""), { id: "sheet-" + p.id, role: "tabpanel", "aria-labelledby": "tab-" + p.id, hidden: true },
       h("div.sheet-text", null,
@@ -176,7 +185,7 @@
     s.api.start && s.api.start();
   }
   const stopDemo = (s) => s.api && s.api.stop && s.api.stop();
-  D.projects.filter(p => !D.featured.includes(p.id)).forEach(p => {
+  D.projects.filter(p => !featured.includes(p)).forEach(p => {
     const demo = {p, ...demoFrame(p)};
     const preview = h("details.sheet", null, h("summary", {text:"Try the demo"}), demo.frame);
     new IntersectionObserver(([entry]) => {

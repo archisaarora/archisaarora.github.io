@@ -671,3 +671,9 @@ body { background-image:url(../assets/paper.svg); }
   .digit-demo div { grid-template-columns:1fr 1fr; }
   .digit-demo output { grid-column:1/-1; }
 }
+
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  html, .bough, .replay, .digit-demo > canvas {
+    cursor:url("../assets/paintbrush.svg") 2 30, auto;
+  }
+}

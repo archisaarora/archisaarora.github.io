@@ -2,10 +2,10 @@
 const builds = {
   "slot-bert": {
     repo:"slot-bert-video-segmentation",
-    intro:"Does a model need to learn what an object looks like to follow it across frames? In our three-person Penn study, I built the slot autoencoder, its recurrent version and the training loop.",
+    intro:"Does a model need to learn what an object looks like to follow it across frames? In our three-person Penn study, I co-implemented the slot autoencoder and its recurrent version, built the PyTorch training loop and implemented five-fold cross-validation and an oracle benchmark.",
     branches:[
       ["Experiment design","PROTOCOL.md","How do you isolate one idea?","We kept the patch count and number of segments fixed, then changed one component at a time. We froze the protocol before scoring 606 held-out MOVi-A videos."],
-      ["Object memory","src/slotcourse/models/slots.py","What happens between frames?","My recurrent model carries the previous frame’s object representations into the next frame. That single change raised video mask overlap from 2.6 to 26.4 mBO-V."],
+      ["Object memory","src/slotcourse/models/slots.py","What happens between frames?","Our recurrent model carries the previous frame’s object representations into the next frame. That single change raised video mask overlap from 2.6 to 26.4 mBO-V."],
       ["Control","src/slotcourse/baselines/kmeans.py","Could clustering use that same memory?","Our temporal K-means baseline starts with the previous cluster centers. It scored 34.2 without training. Comparing against fresh clusters alone would have overstated the value of learning."],
       ["Evaluation","src/slotcourse/metrics.py","Why score a whole video?","A mask can look right in every frame while its identity keeps changing. Video-level overlap rewards consistent identities. The results describe synthetic scenes and may differ on real footage."]
     ]
@@ -14,7 +14,7 @@ const builds = {
     intro:"Our team built a way for Penn students to share guest dining swipes. I worked across the Next.js interface, Supabase backend and tests. Students scheduled at least ten meals.",
     branches:[
       ["Sign in","Supabase Auth","Who can join?","A one-time code verifies a Penn email address. After sign-in, students choose whether to share a swipe or request one. Those roles determine which side of the matching flow they see."],
-      ["Requests","PostgreSQL","Where do permissions belong?","I used more than 35 row-level security policies and database triggers. A client can change its interface, but it still has to pass database checks. The extra work is testing each role and request state."],
+      ["Requests","PostgreSQL","Where do permissions belong?","Our database enforces access through row-level security policies backed by triggers. A client can change its interface, but it still has to pass database checks. The extra work is testing each role and request state."],
       ["Meetup","Next.js · Leaflet","When does a request become a plan?","Acceptance opens a private chat. Either person can suggest a dining hall and time. Once they agree, a map and calendar export help them follow through without retyping the details."],
       ["Verification","Vitest · PGlite · Playwright","Why use two kinds of tests?","PGlite runs database checks in memory during development. Playwright exercises the browser flow, where a correct database update can still leave a student looking at the wrong screen."]
     ]

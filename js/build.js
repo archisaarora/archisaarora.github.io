@@ -36,7 +36,7 @@
   const resources = $("resources");
   if (p.stack) {
     resources.append(h("ul", null, p.stack.map(t => h("li", {text:Array.isArray(t) ? t.join(" · ") : t}))),
-      h("p", {text:p.summary}), h("ul", null, p.built.map(text => h("li", {text}))));
+      h("p", {text:p.summary}), h("ul", null, (p.built || p.resumePoints).map(text => h("li", {text}))));
   }
   const links = [...(p.links || [])];
   if (data.repo && !links.some(l => l.href === repo)) links.push({text:"Project repository", href:repo});

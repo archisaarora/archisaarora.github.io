@@ -520,7 +520,12 @@
         h("span.record-toggle", null, mark(),
           h("span.more", {text:x.moreLabel || "See what else I did"}),
           h("span.less", {text:"Show less"})));
-      group.append(h("div.record", null, toggle, panel));
+      const record = h("div.record", null, toggle, panel);
+      if (x.spotlight) record.append(h("a.text-link.record-spotlight", {
+        href:x.spotlight, target:"_blank", rel:"noopener noreferrer",
+        text:"Read my Smarttwigs spotlight on LinkedIn ↗"
+      }));
+      group.append(record);
     });
     $("path-groups").append(group);
   }

@@ -201,6 +201,7 @@ window.PORTFOLIO = {
   experience: [
     {
       kind: "work", org: "Smarttwigs", role: "Software Engineering Intern", when: "May to November 2026", dates: "May 2026 – Nov 2026",
+      spotlight: "https://lnkd.in/p/gSK_Bdzh",
       points: [
         "Architected a unified identity model, migrating 18 MySQL tables through 90 versioned changesets with zero data loss.",
         "Led photo and video posting from product decisions to App Store release using Cloudflare Stream and adaptive HLS.",

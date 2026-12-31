@@ -445,11 +445,11 @@ body { background-image:url(../assets/paper.svg); }
 .record-spotlight {
   position:relative; isolation:isolate; display:inline-flex; align-items:center;
   gap:8px; padding:10px 22px; max-width:100%; margin-bottom:18px;
-  color:#294334; font:italic 600 17px/1.25 var(--serif); text-decoration:none;
+  color:#893341; font:italic 600 17px/1.25 var(--serif); text-decoration:none;
 }
 .record-spotlight::before {
-  content:""; position:absolute; inset:-3px 0; z-index:-1;
-  background:linear-gradient(105deg,#aec7a5,#d9e3be 53%,#b6cda9);
+  content:""; position:absolute; inset:2px 0; z-index:-1;
+  background:linear-gradient(105deg,#efb5ac80,#f8d9d280 53%,#efb5ac70);
   mask:url(../assets/brush.svg) center/100% 100% no-repeat;
   transition:transform .2s;
 }

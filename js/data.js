@@ -10,7 +10,7 @@ window.PORTFOLIO = {
     email: "archisaarora@gmail.com",
     github: "https://github.com/archisaarora",
     linkedin: "https://linkedin.com/in/archisaarora",
-    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=74b4a63"
+    resumePdf: "assets/Archisa_Arora_Resume.pdf?v=d82ea1f"
   },
 
   /* The first screen. Keep these short: the projects below do the talking. */
@@ -217,7 +217,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      kind: "school", org: "University of Pennsylvania", when: "Expected May 2028", dates: "Expected May 2028", role: "BSE in Computer Science, Minor in Statistics and Data Science",
+      kind: "school", org: "University of Pennsylvania", when: "Started in 2025", dates: "Started in 2025", role: "BSE in Computer Science, Minor in Statistics and Data Science",
       moreLabel: "See my campus activities",
       points: [
         "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++.",
@@ -244,7 +244,7 @@ window.PORTFOLIO = {
     education: [
       {
         title: "BSE in Computer Science, Minor in Statistics and Data Science",
-        org: "University of Pennsylvania", when: "Expected May 2028",
+        org: "University of Pennsylvania", when: "Started in 2025",
         detail: "Coursework: Data Structures & Algorithms, Computer Systems, Applied Machine Learning, Linear Algebra, Statistics for Data Science, Probability, Automata & Time Complexity, Java, C++."
       },
       {

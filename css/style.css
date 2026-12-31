@@ -442,7 +442,24 @@ body { background-image:url(../assets/paper.svg); }
 .records h3::after { content:""; flex:1; height:1px; background:var(--rule); }
 .records h3 + .record { border:0; }
 .record { border-top:1px solid var(--rule); }
-.record-spotlight { display:inline-block; margin-bottom:18px; color:var(--cherry); }
+.record-spotlight {
+  position:relative; isolation:isolate; display:inline-flex; align-items:center;
+  gap:8px; padding:10px 22px; max-width:100%; margin-bottom:18px;
+  color:#294334; font:italic 600 17px/1.25 var(--serif); text-decoration:none;
+}
+.record-spotlight::before {
+  content:""; position:absolute; inset:-3px 0; z-index:-1;
+  background:linear-gradient(105deg,#aec7a5,#d9e3be 53%,#b6cda9);
+  mask:url(../assets/brush.svg) center/100% 100% no-repeat;
+  transition:transform .2s;
+}
+.record-spotlight span:last-child::after {
+  content:""; display:inline-block; width:9px; height:9px; margin-left:6px;
+  background:linear-gradient(135deg,transparent 43%,currentColor 44% 56%,transparent 57%);
+  border-top:1.5px solid; border-right:1.5px solid;
+}
+.record-spotlight .mark { flex:none; width:17px; height:17px; }
+.record-spotlight:is(:hover,:focus-visible)::before { transform:scale(1.03,1.08); }
 .record-summary {
   display:grid; gap:5px; padding:18px 0; width:100%; text-align:left;
   font:inherit; color:inherit; border:0; background:none; cursor:pointer;
